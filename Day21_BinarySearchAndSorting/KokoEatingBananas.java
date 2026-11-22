@@ -1,4 +1,22 @@
 package Day21_BinarySearchAndSorting;
 
 public class KokoEatingBananas {
+
+    public static int minEatingSpeedNaive(int[] piles, int h) {
+        if (piles == null || piles.length == 0) return 0;
+        int max = 1;
+        for (int p : piles) max = Math.max(max, p);
+        for (int speed = 1; speed <= max; speed++) {
+            if (canFinish(piles, speed, h)) return speed;
+        }
+        return max;
+    }
+
+    private static boolean canFinish(int[] piles, int speed, int h) {
+        long hours = 0;
+        for (int p : piles) {
+            hours += (p + speed - 1L) / speed;
+        }
+        return hours <= h;
+    }
 }
