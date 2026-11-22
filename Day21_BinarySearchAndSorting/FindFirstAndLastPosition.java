@@ -44,5 +44,8 @@ public class FindFirstAndLastPosition {
     public static void main(String[] args) {
         int[] nums = {5, 7, 7, 8, 8, 10};
         assert Arrays.equals(searchRangeNaive(nums, 8), new int[]{3, 4}) : "Naive failed";
+        assert Arrays.equals(searchRangeOptimal(nums, 8), new int[]{3, 4}) : "Optimal target 8 failed";
+        assert Arrays.equals(searchRangeOptimal(nums, 6), new int[]{-1, -1}) : "Missing failed";
+        assert Arrays.equals(searchRangeOptimal(new int[]{2, 2, 2, 2}, 2), new int[]{0, 3}) : "All duplicates";
     }
 }
