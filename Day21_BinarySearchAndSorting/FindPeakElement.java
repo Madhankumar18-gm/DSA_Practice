@@ -27,5 +27,9 @@ public class FindPeakElement {
     public static void main(String[] args) {
         int[] a1 = {1, 2, 3, 1};
         assert findPeakNaive(a1) == 2 : "Naive peak is index 2";
+        assert findPeakBinary(a1) == 2 : "Binary peak index 2";
+        int[] a2 = {1, 2, 1, 3, 5, 6, 4};
+        int p = findPeakBinary(a2);
+        assert p == 1 || p == 5 : "Valid peak index";
     }
 }
