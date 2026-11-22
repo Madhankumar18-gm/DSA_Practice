@@ -47,5 +47,7 @@ public class FindFirstAndLastPosition {
         assert Arrays.equals(searchRangeOptimal(nums, 8), new int[]{3, 4}) : "Optimal target 8 failed";
         assert Arrays.equals(searchRangeOptimal(nums, 6), new int[]{-1, -1}) : "Missing failed";
         assert Arrays.equals(searchRangeOptimal(new int[]{2, 2, 2, 2}, 2), new int[]{0, 3}) : "All duplicates";
+        assert Arrays.equals(searchRangeOptimal(new int[]{}, 0), new int[]{-1, -1}) : "Empty array";
+        assert Arrays.equals(searchRangeOptimal(null, 0), new int[]{-1, -1}) : "Null array";
     }
 }
