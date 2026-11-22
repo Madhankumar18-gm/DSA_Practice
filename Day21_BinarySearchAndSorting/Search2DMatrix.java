@@ -33,5 +33,8 @@ public class Search2DMatrix {
         assert searchMatrixBinary(mat, 3) : "Binary should find 3";
         assert !searchMatrixBinary(mat, 13) : "Binary should not find 13";
         assert searchMatrixBinary(mat, 60) : "Last element";
+        assert !searchMatrixBinary(new int[][]{}, 1) : "Empty matrix";
+        assert !searchMatrixBinary(null, 1) : "Null matrix";
+        assert searchMatrixBinary(new int[][]{{5}}, 5) : "1x1 match";
     }
 }
