@@ -1,5 +1,12 @@
 package Day21_BinarySearchAndSorting;
 
+/**
+ * Count Inversions in an Array (Pairs i < j with arr[i] > arr[j])
+ *
+ * Complexity:
+ * - Brute Force Double Loop: O(N^2) time, O(1) space.
+ * - Merge Sort Augmentation: O(N log N) time, O(N) auxiliary space.
+ */
 public class InversionCountMergeSort {
 
     public static long countInversionsNaive(int[] arr) {
@@ -54,5 +61,7 @@ public class InversionCountMergeSort {
         assert countInversionsMergeSort(new int[]{5, 4, 3, 2, 1}) == 10 : "Reverse sorted failed";
         assert countInversionsMergeSort(new int[]{1, 2, 3, 4}) == 0 : "Already sorted = 0";
         assert countInversionsMergeSort(null) == 0 : "Null array";
+
+        System.out.println("Execution completed successfully for InversionCountMergeSort.");
     }
 }
