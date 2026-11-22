@@ -19,4 +19,9 @@ public class KokoEatingBananas {
         }
         return hours <= h;
     }
+
+    public static void main(String[] args) {
+        int[] p1 = {3, 6, 7, 11};
+        assert minEatingSpeedNaive(p1, 8) == 4 : "Naive failed";
+    }
 }
