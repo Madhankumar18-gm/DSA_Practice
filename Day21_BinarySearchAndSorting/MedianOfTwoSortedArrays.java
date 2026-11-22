@@ -1,5 +1,12 @@
 package Day21_BinarySearchAndSorting;
 
+/**
+ * LeetCode 4: Median of Two Sorted Arrays
+ *
+ * Complexity:
+ * - Merge Two Arrays: O(M + N) time, O(M + N) space.
+ * - Binary Search Partition on Shorter Array: O(log(min(M, N))) time, O(1) space.
+ */
 public class MedianOfTwoSortedArrays {
 
     public static double findMedianMerge(int[] nums1, int[] nums2) {
@@ -50,5 +57,7 @@ public class MedianOfTwoSortedArrays {
         assert Math.abs(findMedianOptimal(new int[]{1, 2}, new int[]{3, 4}) - 2.5) < 1e-9 : "Optimal even failed";
         assert Math.abs(findMedianOptimal(new int[]{}, new int[]{1}) - 1.0) < 1e-9 : "One empty array";
         assert Math.abs(findMedianOptimal(new int[]{0, 0}, new int[]{0, 0}) - 0.0) < 1e-9 : "All zeros";
+
+        System.out.println("Execution completed successfully for MedianOfTwoSortedArrays.");
     }
 }
