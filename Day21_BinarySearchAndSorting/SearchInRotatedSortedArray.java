@@ -39,5 +39,8 @@ public class SearchInRotatedSortedArray {
         assert searchOptimal(nums1, 0) == 4 : "Optimal failed target 0";
         assert searchOptimal(nums1, 3) == -1 : "Optimal failed missing";
         assert searchOptimal(new int[]{5, 1, 3}, 5) == 0 : "Pivot left failed";
+        assert searchOptimal(new int[]{1}, 0) == -1 : "Single missing";
+        assert searchOptimal(new int[]{1}, 1) == 0 : "Single found";
+        assert searchOptimal(null, 5) == -1 : "Null input";
     }
 }
