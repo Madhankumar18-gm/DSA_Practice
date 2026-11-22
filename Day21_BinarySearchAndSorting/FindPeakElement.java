@@ -1,5 +1,12 @@
 package Day21_BinarySearchAndSorting;
 
+/**
+ * LeetCode 162: Find Peak Element
+ *
+ * Complexity:
+ * - Linear Scan: O(N) time, O(1) space.
+ * - Slope Binary Search: O(log N) time, O(1) space.
+ */
 public class FindPeakElement {
 
     public static int findPeakNaive(int[] nums) {
@@ -34,5 +41,7 @@ public class FindPeakElement {
         assert findPeakBinary(new int[]{10}) == 0 : "Single element";
         assert findPeakBinary(new int[]{1, 2, 3, 4}) == 3 : "Strictly increasing";
         assert findPeakBinary(null) == -1 : "Null input";
+
+        System.out.println("Execution completed successfully for FindPeakElement.");
     }
 }
