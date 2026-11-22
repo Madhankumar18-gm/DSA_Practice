@@ -48,5 +48,7 @@ public class MedianOfTwoSortedArrays {
         assert Math.abs(findMedianMerge(new int[]{1, 3}, new int[]{2}) - 2.0) < 1e-9 : "Merge odd failed";
         assert Math.abs(findMedianOptimal(new int[]{1, 3}, new int[]{2}) - 2.0) < 1e-9 : "Optimal odd failed";
         assert Math.abs(findMedianOptimal(new int[]{1, 2}, new int[]{3, 4}) - 2.5) < 1e-9 : "Optimal even failed";
+        assert Math.abs(findMedianOptimal(new int[]{}, new int[]{1}) - 1.0) < 1e-9 : "One empty array";
+        assert Math.abs(findMedianOptimal(new int[]{0, 0}, new int[]{0, 0}) - 0.0) < 1e-9 : "All zeros";
     }
 }
