@@ -15,4 +15,9 @@ public class FindFirstAndLastPosition {
         }
         return new int[]{first, last};
     }
+
+    public static void main(String[] args) {
+        int[] nums = {5, 7, 7, 8, 8, 10};
+        assert Arrays.equals(searchRangeNaive(nums, 8), new int[]{3, 4}) : "Naive failed";
+    }
 }
