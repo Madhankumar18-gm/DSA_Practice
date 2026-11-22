@@ -40,5 +40,8 @@ public class KokoEatingBananas {
     public static void main(String[] args) {
         int[] p1 = {3, 6, 7, 11};
         assert minEatingSpeedNaive(p1, 8) == 4 : "Naive failed";
+        assert minEatingSpeedOptimal(p1, 8) == 4 : "Optimal failed";
+        assert minEatingSpeedOptimal(new int[]{30, 11, 23, 4, 20}, 5) == 30 : "Exact pile count hours";
+        assert minEatingSpeedOptimal(new int[]{30, 11, 23, 4, 20}, 6) == 23 : "One spare hour";
     }
 }
