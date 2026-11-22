@@ -31,5 +31,8 @@ public class FindPeakElement {
         int[] a2 = {1, 2, 1, 3, 5, 6, 4};
         int p = findPeakBinary(a2);
         assert p == 1 || p == 5 : "Valid peak index";
+        assert findPeakBinary(new int[]{10}) == 0 : "Single element";
+        assert findPeakBinary(new int[]{1, 2, 3, 4}) == 3 : "Strictly increasing";
+        assert findPeakBinary(null) == -1 : "Null input";
     }
 }
