@@ -1,5 +1,12 @@
 package Day21_BinarySearchAndSorting;
 
+/**
+ * LeetCode 1011: Capacity To Ship Packages Within D Days
+ *
+ * Complexity:
+ * - Greedy Feasibility Check: O(N) per candidate capacity.
+ * - Binary Search Range [max(W), sum(W)]: O(N log(sum(W))) time, O(1) space.
+ */
 public class CapacityToShipPackages {
 
     public static int shipWithinDaysLinear(int[] weights, int days) {
@@ -52,5 +59,7 @@ public class CapacityToShipPackages {
         assert shipWithinDaysBinary(new int[]{3, 2, 2, 4, 1, 4}, 3) == 6 : "Test 2 failed";
         assert shipWithinDaysBinary(new int[]{1, 2, 3, 1, 1}, 4) == 3 : "Test 3 failed";
         assert shipWithinDaysBinary(null, 3) == 0 : "Null input";
+
+        System.out.println("Execution completed successfully for CapacityToShipPackages.");
     }
 }
