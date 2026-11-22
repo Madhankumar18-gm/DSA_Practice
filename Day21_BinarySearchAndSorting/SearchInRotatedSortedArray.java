@@ -36,5 +36,8 @@ public class SearchInRotatedSortedArray {
     public static void main(String[] args) {
         int[] nums1 = {4, 5, 6, 7, 0, 1, 2};
         assert searchNaive(nums1, 0) == 4 : "Naive failed";
+        assert searchOptimal(nums1, 0) == 4 : "Optimal failed target 0";
+        assert searchOptimal(nums1, 3) == -1 : "Optimal failed missing";
+        assert searchOptimal(new int[]{5, 1, 3}, 5) == 0 : "Pivot left failed";
     }
 }
