@@ -1,5 +1,12 @@
 package Day21_BinarySearchAndSorting;
 
+/**
+ * LeetCode 875: Koko Eating Bananas
+ *
+ * Complexity:
+ * - Linear Search on Speed: O(N * max(piles)) time, O(1) space.
+ * - Binary Search on Answer: O(N log(max(piles))) time, O(1) space.
+ */
 public class KokoEatingBananas {
 
     public static int minEatingSpeedNaive(int[] piles, int h) {
@@ -45,5 +52,7 @@ public class KokoEatingBananas {
         assert minEatingSpeedOptimal(new int[]{30, 11, 23, 4, 20}, 6) == 23 : "One spare hour";
         assert minEatingSpeedOptimal(new int[]{805306368, 805306368, 805306368}, 1000000000) == 3 : "Overflow prevention";
         assert minEatingSpeedOptimal(null, 5) == 0 : "Null input";
+
+        System.out.println("Execution completed successfully for KokoEatingBananas.");
     }
 }
