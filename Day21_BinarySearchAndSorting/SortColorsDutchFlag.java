@@ -2,6 +2,13 @@ package Day21_BinarySearchAndSorting;
 
 import java.util.Arrays;
 
+/**
+ * LeetCode 75: Sort Colors (Dutch National Flag Algorithm)
+ *
+ * Complexity:
+ * - Two-Pass Counting Sort: O(2N) time, O(1) space.
+ * - One-Pass 3-Pointer Partitioning: O(N) time, O(1) space.
+ */
 public class SortColorsDutchFlag {
 
     public static void sortColorsCounting(int[] nums) {
@@ -50,5 +57,7 @@ public class SortColorsDutchFlag {
         sortColorsDutchFlag(single);
         assert single[0] == 1 : "Single element";
         sortColorsDutchFlag(null);
+
+        System.out.println("Execution completed successfully for SortColorsDutchFlag.");
     }
 }
