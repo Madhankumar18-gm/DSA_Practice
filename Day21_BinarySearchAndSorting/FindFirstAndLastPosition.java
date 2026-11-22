@@ -2,6 +2,13 @@ package Day21_BinarySearchAndSorting;
 
 import java.util.Arrays;
 
+/**
+ * LeetCode 34: Find First and Last Position of Element in Sorted Array
+ *
+ * Complexity:
+ * - Linear Scan: O(N) time, O(1) space.
+ * - Dual Binary Search: O(log N) time, O(1) space.
+ */
 public class FindFirstAndLastPosition {
 
     public static int[] searchRangeNaive(int[] nums, int target) {
@@ -49,5 +56,7 @@ public class FindFirstAndLastPosition {
         assert Arrays.equals(searchRangeOptimal(new int[]{2, 2, 2, 2}, 2), new int[]{0, 3}) : "All duplicates";
         assert Arrays.equals(searchRangeOptimal(new int[]{}, 0), new int[]{-1, -1}) : "Empty array";
         assert Arrays.equals(searchRangeOptimal(null, 0), new int[]{-1, -1}) : "Null array";
+
+        System.out.println("Execution completed successfully for FindFirstAndLastPosition.");
     }
 }
