@@ -52,5 +52,7 @@ public class InversionCountMergeSort {
         assert countInversionsNaive(a1) == 3 : "Naive inversion count should be 3";
         assert countInversionsMergeSort(a1) == 3 : "MergeSort inversion count should be 3";
         assert countInversionsMergeSort(new int[]{5, 4, 3, 2, 1}) == 10 : "Reverse sorted failed";
+        assert countInversionsMergeSort(new int[]{1, 2, 3, 4}) == 0 : "Already sorted = 0";
+        assert countInversionsMergeSort(null) == 0 : "Null array";
     }
 }
