@@ -46,5 +46,9 @@ public class SortColorsDutchFlag {
         int[] a3 = {2, 0, 1};
         sortColorsDutchFlag(a3);
         assert Arrays.equals(a3, new int[]{0, 1, 2}) : "Three elements failed";
+        int[] single = {1};
+        sortColorsDutchFlag(single);
+        assert single[0] == 1 : "Single element";
+        sortColorsDutchFlag(null);
     }
 }
