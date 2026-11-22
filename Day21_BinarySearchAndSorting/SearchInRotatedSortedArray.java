@@ -1,5 +1,12 @@
 package Day21_BinarySearchAndSorting;
 
+/**
+ * LeetCode 33: Search in Rotated Sorted Array
+ *
+ * Complexity:
+ * - Linear Scan: O(N) time, O(1) space.
+ * - Modified Binary Search: O(log N) time, O(1) space.
+ */
 public class SearchInRotatedSortedArray {
 
     public static int searchNaive(int[] nums, int target) {
@@ -42,5 +49,7 @@ public class SearchInRotatedSortedArray {
         assert searchOptimal(new int[]{1}, 0) == -1 : "Single missing";
         assert searchOptimal(new int[]{1}, 1) == 0 : "Single found";
         assert searchOptimal(null, 5) == -1 : "Null input";
+
+        System.out.println("Execution completed successfully for SearchInRotatedSortedArray.");
     }
 }
