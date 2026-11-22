@@ -1,5 +1,12 @@
 package Day21_BinarySearchAndSorting;
 
+/**
+ * LeetCode 74: Search a 2D Matrix
+ *
+ * Complexity:
+ * - Row-wise Scan: O(M + N) time, O(1) space.
+ * - Virtual 1D Binary Search: O(log(M * N)) time, O(1) space.
+ */
 public class Search2DMatrix {
 
     public static boolean searchMatrixStaircase(int[][] matrix, int target) {
@@ -36,5 +43,7 @@ public class Search2DMatrix {
         assert !searchMatrixBinary(new int[][]{}, 1) : "Empty matrix";
         assert !searchMatrixBinary(null, 1) : "Null matrix";
         assert searchMatrixBinary(new int[][]{{5}}, 5) : "1x1 match";
+
+        System.out.println("Execution completed successfully for Search2DMatrix.");
     }
 }
