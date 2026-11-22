@@ -9,4 +9,9 @@ public class FindPeakElement {
         }
         return nums.length - 1;
     }
+
+    public static void main(String[] args) {
+        int[] a1 = {1, 2, 3, 1};
+        assert findPeakNaive(a1) == 2 : "Naive peak is index 2";
+    }
 }
