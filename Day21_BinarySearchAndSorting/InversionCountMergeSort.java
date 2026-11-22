@@ -12,4 +12,9 @@ public class InversionCountMergeSort {
         }
         return inv;
     }
+
+    public static void main(String[] args) {
+        int[] a1 = {2, 4, 1, 3, 5};
+        assert countInversionsNaive(a1) == 3 : "Naive inversion count should be 3";
+    }
 }
