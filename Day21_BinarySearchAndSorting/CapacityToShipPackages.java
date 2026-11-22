@@ -26,4 +26,9 @@ public class CapacityToShipPackages {
         }
         return usedDays <= days;
     }
+
+    public static void main(String[] args) {
+        int[] w1 = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        assert shipWithinDaysLinear(w1, 5) == 15 : "Linear failed";
+    }
 }
