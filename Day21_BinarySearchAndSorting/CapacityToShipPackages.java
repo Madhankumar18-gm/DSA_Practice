@@ -27,8 +27,28 @@ public class CapacityToShipPackages {
         return usedDays <= days;
     }
 
+    public static int shipWithinDaysBinary(int[] weights, int days) {
+        if (weights == null || weights.length == 0) return 0;
+        int left = 0, right = 0;
+        for (int w : weights) {
+            left = Math.max(left, w);
+            right += w;
+        }
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            if (canShip(weights, days, mid)) {
+                right = mid;
+            } else {
+                left = mid + 1;
+            }
+        }
+        return left;
+    }
+
     public static void main(String[] args) {
         int[] w1 = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
         assert shipWithinDaysLinear(w1, 5) == 15 : "Linear failed";
+        assert shipWithinDaysBinary(w1, 5) == 15 : "Binary failed";
+        assert shipWithinDaysBinary(new int[]{3, 2, 2, 4, 1, 4}, 3) == 6 : "Test 2 failed";
     }
 }
