@@ -50,5 +50,7 @@ public class CapacityToShipPackages {
         assert shipWithinDaysLinear(w1, 5) == 15 : "Linear failed";
         assert shipWithinDaysBinary(w1, 5) == 15 : "Binary failed";
         assert shipWithinDaysBinary(new int[]{3, 2, 2, 4, 1, 4}, 3) == 6 : "Test 2 failed";
+        assert shipWithinDaysBinary(new int[]{1, 2, 3, 1, 1}, 4) == 3 : "Test 3 failed";
+        assert shipWithinDaysBinary(null, 3) == 0 : "Null input";
     }
 }
