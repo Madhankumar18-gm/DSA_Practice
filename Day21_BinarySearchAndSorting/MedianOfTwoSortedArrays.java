@@ -15,4 +15,8 @@ public class MedianOfTwoSortedArrays {
         if (total % 2 == 1) return merged[total / 2];
         return (merged[total / 2 - 1] + merged[total / 2]) / 2.0;
     }
+
+    public static void main(String[] args) {
+        assert Math.abs(findMedianMerge(new int[]{1, 3}, new int[]{2}) - 2.0) < 1e-9 : "Merge odd failed";
+    }
 }
