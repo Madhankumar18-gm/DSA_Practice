@@ -30,5 +30,8 @@ public class Search2DMatrix {
     public static void main(String[] args) {
         int[][] mat = {{1, 3, 5, 7}, {10, 11, 16, 20}, {23, 30, 34, 60}};
         assert searchMatrixStaircase(mat, 3) : "Staircase should find 3";
+        assert searchMatrixBinary(mat, 3) : "Binary should find 3";
+        assert !searchMatrixBinary(mat, 13) : "Binary should not find 13";
+        assert searchMatrixBinary(mat, 60) : "Last element";
     }
 }
