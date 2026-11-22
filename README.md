@@ -6,8 +6,8 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 
 ## 📊 Repository Summary
 
-- **Total Problems Solved**: `174 Problems`
-- **Total Git Commits**: `1,549+ Commits`
+- **Total Problems Solved**: `183 Problems`
+- **Total Git Commits**: `1,609+ Commits`
 - **Primary Language**: `Java 17+`
 - **Remote Repository**: [GitHub - DSA_Practice](https://github.com/Madhankumar18-gm/DSA_Practice.git)
 
@@ -35,6 +35,7 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 - [x] **Day 18 - Mock Test - Heaps & Priority Queue** (Last Stone Weight, Kth Smallest Element in Sorted Matrix, Reorganize String, Furthest Building You Can Reach, Find K Pairs with Smallest Sums, Maximum Subsequence Score, IPO) — `7 Problems` | `56 Commits`
 - [x] **Day 19 - Trie - Insert, Search, Prefix Matching** (Implement Trie, Design Add and Search Words, Word Search II, Replace Words, Longest Word in Dictionary, Maximum XOR of Two Numbers, Map Sum Pairs) — `7 Problems` | `56 Commits`
 - [x] **Day 20 - Graph Representation & BFS/DFS** (Graph Representation Adj List/Matrix, Breadth First Search, Depth First Search, Number of Connected Components, Graph Valid Tree, Keys and Rooms, All Paths From Source to Target) — `7 Problems` | `56 Commits`
+- [x] **Day 21 - Binary Search & Advanced Sorting** (Rotated Array Search, Bounds, 2D Matrix, Peak Element, Bananas Binary Search on Answer, Ship Capacity, Median Two Sorted Arrays, Inversion Count, Dutch National Flag) — `9 Problems` | `60 Commits`
 
 ---
 
@@ -100,6 +101,17 @@ DSA Practice/
 │   ├── GraphValidTree.java
 │   ├── KeysAndRooms.java
 │   └── AllPathsFromSourceToTarget.java
+│
+├── Day21_BinarySearchAndSorting/      # Topic Folder Day 21 (9 problems)
+│   ├── SearchInRotatedSortedArray.java
+│   ├── FindFirstAndLastPosition.java
+│   ├── Search2DMatrix.java
+│   ├── FindPeakElement.java
+│   ├── KokoEatingBananas.java
+│   ├── CapacityToShipPackages.java
+│   ├── MedianOfTwoSortedArrays.java
+│   ├── InversionCountMergeSort.java
+│   └── SortColorsDutchFlag.java
 │
 ├── LeetCode/                            # Daily Date Folders for LeetCode Problems
 │   ├── 2026-09-22/                      # 2026-09-22 Daily Log (7 problems)
@@ -345,6 +357,21 @@ DSA Practice/
 | 172 | Graph Valid Tree | [LeetCode #261](https://leetcode.com/problems/graph-valid-tree/) | Tree Verification (N-1 Edges / Cycle Check) | $O(V + E)$ | $O(V)$ | [`GraphValidTree.java`](./Day20_GraphRepresentationBFSDFS/GraphValidTree.java) |
 | 173 | Keys and Rooms | [LeetCode #841](https://leetcode.com/problems/keys-and-rooms/) | Room Reachability BFS/DFS | $O(N + K)$ | $O(N)$ | [`KeysAndRooms.java`](./Day20_GraphRepresentationBFSDFS/KeysAndRooms.java) |
 | 174 | All Paths From Source to Target | [LeetCode #797](https://leetcode.com/problems/all-paths-from-source-to-target/) | DAG All Paths Backtracking DFS | $O(2^{N-1} \cdot N)$ | $O(N)$ | [`AllPathsFromSourceToTarget.java`](./Day20_GraphRepresentationBFSDFS/AllPathsFromSourceToTarget.java) |
+
+---
+
+### Day 21: Binary Search & Advanced Sorting (2026-11-22)
+| # | Problem Name | LeetCode Link | Topic Tag | Time | Space | Solution Code |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 175 | Search in Rotated Sorted Array | [LeetCode #33](https://leetcode.com/problems/search-in-rotated-sorted-array/) | Modified Binary Search | $O(\log N)$ | $O(1)$ | [`SearchInRotatedSortedArray.java`](./Day21_BinarySearchAndSorting/SearchInRotatedSortedArray.java) |
+| 176 | Find First and Last Position of Element in Sorted Array | [LeetCode #34](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) | Lower & Upper Bound Binary Search | $O(\log N)$ | $O(1)$ | [`FindFirstAndLastPosition.java`](./Day21_BinarySearchAndSorting/FindFirstAndLastPosition.java) |
+| 177 | Search a 2D Matrix | [LeetCode #74](https://leetcode.com/problems/search-a-2d-matrix/) | Flattened 2D Binary Search | $O(\log(M \cdot N))$ | $O(1)$ | [`Search2DMatrix.java`](./Day21_BinarySearchAndSorting/Search2DMatrix.java) |
+| 178 | Find Peak Element | [LeetCode #162](https://leetcode.com/problems/find-peak-element/) | Slope Binary Search | $O(\log N)$ | $O(1)$ | [`FindPeakElement.java`](./Day21_BinarySearchAndSorting/FindPeakElement.java) |
+| 179 | Koko Eating Bananas | [LeetCode #875](https://leetcode.com/problems/koko-eating-bananas/) | Binary Search on Answer | $O(N \log(\max P))$ | $O(1)$ | [`KokoEatingBananas.java`](./Day21_BinarySearchAndSorting/KokoEatingBananas.java) |
+| 180 | Capacity To Ship Packages Within D Days | [LeetCode #1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) | Binary Search on Capacity | $O(N \log(\sum W))$ | $O(1)$ | [`CapacityToShipPackages.java`](./Day21_BinarySearchAndSorting/CapacityToShipPackages.java) |
+| 181 | Median of Two Sorted Arrays | [LeetCode #4](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Binary Search Partitioning | $O(\log(\min(M, N)))$ | $O(1)$ | [`MedianOfTwoSortedArrays.java`](./Day21_BinarySearchAndSorting/MedianOfTwoSortedArrays.java) |
+| 182 | Count Inversions via Merge Sort | Standard Algorithm | Divide & Conquer Merge Sort | $O(N \log N)$ | $O(N)$ | [`InversionCountMergeSort.java`](./Day21_BinarySearchAndSorting/InversionCountMergeSort.java) |
+| 183 | Sort Colors (Dutch National Flag) | [LeetCode #75](https://leetcode.com/problems/sort-colors/) | 3-Way Partitioning | $O(N)$ | $O(1)$ | [`SortColorsDutchFlag.java`](./Day21_BinarySearchAndSorting/SortColorsDutchFlag.java) |
 
 ---
 
