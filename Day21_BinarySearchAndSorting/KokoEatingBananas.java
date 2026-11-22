@@ -43,5 +43,7 @@ public class KokoEatingBananas {
         assert minEatingSpeedOptimal(p1, 8) == 4 : "Optimal failed";
         assert minEatingSpeedOptimal(new int[]{30, 11, 23, 4, 20}, 5) == 30 : "Exact pile count hours";
         assert minEatingSpeedOptimal(new int[]{30, 11, 23, 4, 20}, 6) == 23 : "One spare hour";
+        assert minEatingSpeedOptimal(new int[]{805306368, 805306368, 805306368}, 1000000000) == 3 : "Overflow prevention";
+        assert minEatingSpeedOptimal(null, 5) == 0 : "Null input";
     }
 }
