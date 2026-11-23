@@ -18,7 +18,22 @@ public class LongestSubarrayWithSumAtMostK {
         return minLen == Integer.MAX_VALUE ? 0 : minLen;
     }
 
+    public static int minSubArrayLenOptimal(int target, int[] nums) {
+        if (nums == null || nums.length == 0) return 0;
+        int left = 0, sum = 0, minLen = Integer.MAX_VALUE;
+        for (int right = 0; right < nums.length; right++) {
+            sum += nums[right];
+            while (sum >= target) {
+                minLen = Math.min(minLen, right - left + 1);
+                sum -= nums[left++];
+            }
+        }
+        return minLen == Integer.MAX_VALUE ? 0 : minLen;
+    }
+
     public static void main(String[] args) {
         assert minSubArrayLenNaive(7, new int[]{2, 3, 1, 2, 4, 3}) == 2 : "Naive failed";
+        assert minSubArrayLenOptimal(7, new int[]{2, 3, 1, 2, 4, 3}) == 2 : "Optimal failed";
+        assert minSubArrayLenOptimal(4, new int[]{1, 4, 4}) == 1 : "Single element meets target";
     }
 }
