@@ -35,5 +35,7 @@ public class MaxConsecutiveOnesIII {
         assert longestOnesOptimal(a1, 2) == 6 : "Optimal failed";
         int[] a2 = {0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1};
         assert longestOnesOptimal(a2, 3) == 10 : "Long array failed";
+        assert longestOnesOptimal(new int[]{0, 0, 0}, 0) == 0 : "All zeros k=0";
+        assert longestOnesOptimal(null, 2) == 0 : "Null array";
     }
 }
