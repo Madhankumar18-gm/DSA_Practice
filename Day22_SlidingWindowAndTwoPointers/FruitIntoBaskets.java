@@ -19,6 +19,23 @@ public class FruitIntoBaskets {
         return max;
     }
 
+    public static int totalFruitOptimal(int[] fruits) {
+        if (fruits == null || fruits.length == 0) return 0;
+        Map<Integer, Integer> counts = new HashMap<>();
+        int left = 0, maxFruits = 0;
+        for (int right = 0; right < fruits.length; right++) {
+            counts.put(fruits[right], counts.getOrDefault(fruits[right], 0) + 1);
+            while (counts.size() > 2) {
+                int f = fruits[left++];
+                int c = counts.get(f) - 1;
+                if (c == 0) counts.remove(f);
+                else counts.put(f, c);
+            }
+            maxFruits = Math.max(maxFruits, right - left + 1);
+        }
+        return maxFruits;
+    }
+
     public static void main(String[] args) {
         assert totalFruitNaive(new int[]{1, 2, 1}) == 3 : "Naive failed";
     }
