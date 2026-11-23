@@ -17,4 +17,8 @@ public class LongestSubarrayWithSumAtMostK {
         }
         return minLen == Integer.MAX_VALUE ? 0 : minLen;
     }
+
+    public static void main(String[] args) {
+        assert minSubArrayLenNaive(7, new int[]{2, 3, 1, 2, 4, 3}) == 2 : "Naive failed";
+    }
 }
