@@ -35,5 +35,7 @@ public class LongestSubarrayWithSumAtMostK {
         assert minSubArrayLenNaive(7, new int[]{2, 3, 1, 2, 4, 3}) == 2 : "Naive failed";
         assert minSubArrayLenOptimal(7, new int[]{2, 3, 1, 2, 4, 3}) == 2 : "Optimal failed";
         assert minSubArrayLenOptimal(4, new int[]{1, 4, 4}) == 1 : "Single element meets target";
+        assert minSubArrayLenOptimal(11, new int[]{1, 1, 1, 1, 1}) == 0 : "Insufficient sum";
+        assert minSubArrayLenOptimal(5, null) == 0 : "Null array";
     }
 }
