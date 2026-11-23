@@ -15,4 +15,9 @@ public class MaxConsecutiveOnesIII {
         }
         return best;
     }
+
+    public static void main(String[] args) {
+        int[] a1 = {1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0};
+        assert longestOnesNaive(a1, 2) == 6 : "Naive failed";
+    }
 }
