@@ -3,6 +3,13 @@ package Day22_SlidingWindowAndTwoPointers;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * LeetCode 76: Minimum Window Substring
+ *
+ * Complexity:
+ * - HashMap Frequency Check: O(|S| * |T|) brute force.
+ * - Sliding Window Two-Pointer: O(|S| + |T|) time, O(1) alphabet array space.
+ */
 public class MinimumWindowSubstring {
 
     public static String minWindowNaive(String s, String t) {
@@ -65,5 +72,7 @@ public class MinimumWindowSubstring {
         assert "a".equals(minWindowOptimal("a", "a")) : "Single char match";
         assert "".equals(minWindowOptimal("a", "aa")) : "Insufficient length";
         assert "".equals(minWindowOptimal(null, "a")) : "Null input";
+
+        System.out.println("Execution completed successfully for MinimumWindowSubstring.");
     }
 }
