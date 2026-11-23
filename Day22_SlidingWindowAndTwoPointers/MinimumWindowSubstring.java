@@ -61,5 +61,7 @@ public class MinimumWindowSubstring {
 
     public static void main(String[] args) {
         assert "BANC".equals(minWindowNaive("ADOBECODEBANC", "ABC")) : "Naive failed";
+        assert "BANC".equals(minWindowOptimal("ADOBECODEBANC", "ABC")) : "Optimal failed";
+        assert "a".equals(minWindowOptimal("a", "a")) : "Single char match";
     }
 }
