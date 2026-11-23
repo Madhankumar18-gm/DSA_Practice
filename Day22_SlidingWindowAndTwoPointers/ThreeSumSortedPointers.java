@@ -24,4 +24,9 @@ public class ThreeSumSortedPointers {
         }
         return new ArrayList<>(res);
     }
+
+    public static void main(String[] args) {
+        int[] a1 = {-1, 0, 1, 2, -1, -4};
+        assert threeSumNaive(a1).size() == 2 : "Naive size 2";
+    }
 }
