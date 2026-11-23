@@ -38,5 +38,7 @@ public class FruitIntoBaskets {
 
     public static void main(String[] args) {
         assert totalFruitNaive(new int[]{1, 2, 1}) == 3 : "Naive failed";
+        assert totalFruitOptimal(new int[]{0, 1, 2, 2}) == 3 : "Test 2 failed";
+        assert totalFruitOptimal(new int[]{1, 2, 3, 2, 2}) == 4 : "Test 3 failed";
     }
 }
