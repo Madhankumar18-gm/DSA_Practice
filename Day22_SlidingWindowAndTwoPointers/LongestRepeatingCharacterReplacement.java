@@ -36,5 +36,7 @@ public class LongestRepeatingCharacterReplacement {
         assert characterReplacementNaive("ABAB", 2) == 4 : "Naive failed";
         assert characterReplacementOptimal("ABAB", 2) == 4 : "Optimal ABAB failed";
         assert characterReplacementOptimal("AABABBA", 1) == 4 : "Optimal AABABBA failed";
+        assert characterReplacementOptimal("AAAA", 0) == 4 : "Zero replacements";
+        assert characterReplacementOptimal(null, 2) == 0 : "Null string";
     }
 }
