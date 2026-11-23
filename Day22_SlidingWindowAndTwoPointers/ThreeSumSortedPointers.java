@@ -58,5 +58,7 @@ public class ThreeSumSortedPointers {
         List<List<Integer>> opt = threeSumOptimal(a1);
         assert opt.size() == 2 : "Optimal size 2";
         assert threeSumOptimal(new int[]{0, 0, 0}).size() == 1 : "All zeros";
+        assert threeSumOptimal(new int[]{0, 1, 1}).isEmpty() : "No zero triplets";
+        assert threeSumOptimal(null).isEmpty() : "Null input";
     }
 }
