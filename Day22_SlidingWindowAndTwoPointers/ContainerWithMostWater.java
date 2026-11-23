@@ -1,5 +1,12 @@
 package Day22_SlidingWindowAndTwoPointers;
 
+/**
+ * LeetCode 11: Container With Most Water
+ *
+ * Complexity:
+ * - Brute Force All Pairs: O(N^2) time, O(1) space.
+ * - Greedy Two Pointers: O(N) time, O(1) space.
+ */
 public class ContainerWithMostWater {
 
     public static int maxAreaNaive(int[] height) {
@@ -33,5 +40,7 @@ public class ContainerWithMostWater {
         assert maxAreaOptimal(new int[]{1, 1}) == 1 : "Two lines";
         assert maxAreaOptimal(new int[]{5}) == 0 : "Single line";
         assert maxAreaOptimal(null) == 0 : "Null array";
+
+        System.out.println("Execution completed successfully for ContainerWithMostWater.");
     }
 }
