@@ -18,6 +18,20 @@ public class LongestRepeatingCharacterReplacement {
         return best;
     }
 
+    public static int characterReplacementOptimal(String s, int k) {
+        if (s == null || s.isEmpty()) return 0;
+        int[] freq = new int[26];
+        int left = 0, maxFreq = 0, maxLen = 0;
+        for (int right = 0; right < s.length(); right++) {
+            maxFreq = Math.max(maxFreq, ++freq[s.charAt(right) - 'A']);
+            while ((right - left + 1) - maxFreq > k) {
+                freq[s.charAt(left++) - 'A']--;
+            }
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+        return maxLen;
+    }
+
     public static void main(String[] args) {
         assert characterReplacementNaive("ABAB", 2) == 4 : "Naive failed";
     }
