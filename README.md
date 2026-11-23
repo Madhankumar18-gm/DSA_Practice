@@ -6,8 +6,8 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 
 ## 📊 Repository Summary
 
-- **Total Problems Solved**: `183 Problems`
-- **Total Git Commits**: `1,609+ Commits`
+- **Total Problems Solved**: `192 Problems`
+- **Total Git Commits**: `1,669+ Commits`
 - **Primary Language**: `Java 17+`
 - **Remote Repository**: [GitHub - DSA_Practice](https://github.com/Madhankumar18-gm/DSA_Practice.git)
 
@@ -36,6 +36,7 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 - [x] **Day 19 - Trie - Insert, Search, Prefix Matching** (Implement Trie, Design Add and Search Words, Word Search II, Replace Words, Longest Word in Dictionary, Maximum XOR of Two Numbers, Map Sum Pairs) — `7 Problems` | `56 Commits`
 - [x] **Day 20 - Graph Representation & BFS/DFS** (Graph Representation Adj List/Matrix, Breadth First Search, Depth First Search, Number of Connected Components, Graph Valid Tree, Keys and Rooms, All Paths From Source to Target) — `7 Problems` | `56 Commits`
 - [x] **Day 21 - Binary Search & Advanced Sorting** (Rotated Array Search, Bounds, 2D Matrix, Peak Element, Bananas Binary Search on Answer, Ship Capacity, Median Two Sorted Arrays, Inversion Count, Dutch National Flag) — `9 Problems` | `60 Commits`
+- [x] **Day 22 - Sliding Window & Two Pointers** (Minimum Window Substring, Character Replacement, Permutation in String, Fruit Into Baskets, Max Consecutive Ones III, Subarrays with K Distinct, Container With Most Water, 3Sum, Longest Subarray Sum <= K) — `9 Problems` | `60 Commits`
 
 ---
 
@@ -112,6 +113,17 @@ DSA Practice/
 │   ├── MedianOfTwoSortedArrays.java
 │   ├── InversionCountMergeSort.java
 │   └── SortColorsDutchFlag.java
+│
+├── Day22_SlidingWindowAndTwoPointers/ # Topic Folder Day 22 (9 problems)
+│   ├── MinimumWindowSubstring.java
+│   ├── LongestRepeatingCharacterReplacement.java
+│   ├── PermutationInString.java
+│   ├── FruitIntoBaskets.java
+│   ├── MaxConsecutiveOnesIII.java
+│   ├── SubarraysWithKDifferentIntegers.java
+│   ├── ContainerWithMostWater.java
+│   ├── ThreeSumSortedPointers.java
+│   └── LongestSubarrayWithSumAtMostK.java
 │
 ├── LeetCode/                            # Daily Date Folders for LeetCode Problems
 │   ├── 2026-09-22/                      # 2026-09-22 Daily Log (7 problems)
@@ -372,6 +384,21 @@ DSA Practice/
 | 181 | Median of Two Sorted Arrays | [LeetCode #4](https://leetcode.com/problems/median-of-two-sorted-arrays/) | Binary Search Partitioning | $O(\log(\min(M, N)))$ | $O(1)$ | [`MedianOfTwoSortedArrays.java`](./Day21_BinarySearchAndSorting/MedianOfTwoSortedArrays.java) |
 | 182 | Count Inversions via Merge Sort | Standard Algorithm | Divide & Conquer Merge Sort | $O(N \log N)$ | $O(N)$ | [`InversionCountMergeSort.java`](./Day21_BinarySearchAndSorting/InversionCountMergeSort.java) |
 | 183 | Sort Colors (Dutch National Flag) | [LeetCode #75](https://leetcode.com/problems/sort-colors/) | 3-Way Partitioning | $O(N)$ | $O(1)$ | [`SortColorsDutchFlag.java`](./Day21_BinarySearchAndSorting/SortColorsDutchFlag.java) |
+
+---
+
+### Day 22: Sliding Window & Two Pointers (2026-11-23)
+| # | Problem Name | LeetCode Link | Topic Tag | Time | Space | Solution Code |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 184 | Minimum Window Substring | [LeetCode #76](https://leetcode.com/problems/minimum-window-substring/) | Variable Sliding Window | $O(|S| + |T|)$ | $O(1)$ | [`MinimumWindowSubstring.java`](./Day22_SlidingWindowAndTwoPointers/MinimumWindowSubstring.java) |
+| 185 | Longest Repeating Character Replacement | [LeetCode #424](https://leetcode.com/problems/longest-repeating-character-replacement/) | Sliding Window Max Frequency | $O(N)$ | $O(1)$ | [`LongestRepeatingCharacterReplacement.java`](./Day22_SlidingWindowAndTwoPointers/LongestRepeatingCharacterReplacement.java) |
+| 186 | Permutation in String | [LeetCode #567](https://leetcode.com/problems/permutation-in-string/) | Fixed Sliding Window | $O(N)$ | $O(1)$ | [`PermutationInString.java`](./Day22_SlidingWindowAndTwoPointers/PermutationInString.java) |
+| 187 | Fruit Into Baskets | [LeetCode #904](https://leetcode.com/problems/fruit-into-baskets/) | At Most 2 Distinct Sliding Window | $O(N)$ | $O(1)$ | [`FruitIntoBaskets.java`](./Day22_SlidingWindowAndTwoPointers/FruitIntoBaskets.java) |
+| 188 | Max Consecutive Ones III | [LeetCode #1004](https://leetcode.com/problems/max-consecutive-ones-iii/) | Sliding Window Zero Budget | $O(N)$ | $O(1)$ | [`MaxConsecutiveOnesIII.java`](./Day22_SlidingWindowAndTwoPointers/MaxConsecutiveOnesIII.java) |
+| 189 | Subarrays with K Different Integers | [LeetCode #992](https://leetcode.com/problems/subarrays-with-k-different-integers/) | AtMost(K) - AtMost(K-1) | $O(N)$ | $O(N)$ | [`SubarraysWithKDifferentIntegers.java`](./Day22_SlidingWindowAndTwoPointers/SubarraysWithKDifferentIntegers.java) |
+| 190 | Container With Most Water | [LeetCode #11](https://leetcode.com/problems/container-with-most-water/) | Greedy Converging Two Pointers | $O(N)$ | $O(1)$ | [`ContainerWithMostWater.java`](./Day22_SlidingWindowAndTwoPointers/ContainerWithMostWater.java) |
+| 191 | 3Sum | [LeetCode #15](https://leetcode.com/problems/3sum/) | Sorting + Two Pointers | $O(N^2)$ | $O(\log N)$ | [`ThreeSumSortedPointers.java`](./Day22_SlidingWindowAndTwoPointers/ThreeSumSortedPointers.java) |
+| 192 | [LeetCode 209 Var] Minimum Size Subarray Sum / Prefix Window | [LeetCode #209](https://leetcode.com/problems/minimum-size-subarray-sum/) | Shrinking Sliding Window / Binary Search Prefix | $O(N)$ | $O(1)$ | [`LongestSubarrayWithSumAtMostK.java`](./Day22_SlidingWindowAndTwoPointers/LongestSubarrayWithSumAtMostK.java) |
 
 ---
 
