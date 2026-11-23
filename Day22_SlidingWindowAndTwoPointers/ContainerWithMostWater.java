@@ -13,8 +13,23 @@ public class ContainerWithMostWater {
         return max;
     }
 
+    public static int maxAreaOptimal(int[] height) {
+        if (height == null || height.length < 2) return 0;
+        int left = 0, right = height.length - 1, max = 0;
+        while (left < right) {
+            int w = right - left;
+            int h = Math.min(height[left], height[right]);
+            max = Math.max(max, w * h);
+            if (height[left] < height[right]) left++;
+            else right--;
+        }
+        return max;
+    }
+
     public static void main(String[] args) {
         int[] h1 = {1, 8, 6, 2, 5, 4, 8, 3, 7};
         assert maxAreaNaive(h1) == 49 : "Naive failed";
+        assert maxAreaOptimal(h1) == 49 : "Optimal failed";
+        assert maxAreaOptimal(new int[]{1, 1}) == 1 : "Two lines";
     }
 }
