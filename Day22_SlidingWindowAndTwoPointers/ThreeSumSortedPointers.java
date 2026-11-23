@@ -6,6 +6,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * LeetCode 15: 3Sum
+ *
+ * Complexity:
+ * - Brute Force HashSet: O(N^3) time.
+ * - Sort + Converging Two Pointers: O(N^2) time, O(log N) sorting space.
+ */
 public class ThreeSumSortedPointers {
 
     public static List<List<Integer>> threeSumNaive(int[] nums) {
@@ -60,5 +67,7 @@ public class ThreeSumSortedPointers {
         assert threeSumOptimal(new int[]{0, 0, 0}).size() == 1 : "All zeros";
         assert threeSumOptimal(new int[]{0, 1, 1}).isEmpty() : "No zero triplets";
         assert threeSumOptimal(null).isEmpty() : "Null input";
+
+        System.out.println("Execution completed successfully for ThreeSumSortedPointers.");
     }
 }
