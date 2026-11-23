@@ -18,4 +18,8 @@ public class FruitIntoBaskets {
         }
         return max;
     }
+
+    public static void main(String[] args) {
+        assert totalFruitNaive(new int[]{1, 2, 1}) == 3 : "Naive failed";
+    }
 }
