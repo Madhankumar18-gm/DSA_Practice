@@ -1,5 +1,12 @@
 package Day22_SlidingWindowAndTwoPointers;
 
+/**
+ * LeetCode 1004: Max Consecutive Ones III
+ *
+ * Complexity:
+ * - Brute Force Zero Counting: O(N^2) time.
+ * - Sliding Window Zero Budget: O(N) time, O(1) space.
+ */
 public class MaxConsecutiveOnesIII {
 
     public static int longestOnesNaive(int[] nums, int k) {
@@ -37,5 +44,7 @@ public class MaxConsecutiveOnesIII {
         assert longestOnesOptimal(a2, 3) == 10 : "Long array failed";
         assert longestOnesOptimal(new int[]{0, 0, 0}, 0) == 0 : "All zeros k=0";
         assert longestOnesOptimal(null, 2) == 0 : "Null array";
+
+        System.out.println("Execution completed successfully for MaxConsecutiveOnesIII.");
     }
 }
