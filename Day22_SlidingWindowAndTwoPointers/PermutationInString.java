@@ -17,4 +17,8 @@ public class PermutationInString {
         }
         return false;
     }
+
+    public static void main(String[] args) {
+        assert checkInclusionSorting("ab", "eidbaooo") : "Sorting check failed";
+    }
 }
