@@ -31,5 +31,7 @@ public class ContainerWithMostWater {
         assert maxAreaNaive(h1) == 49 : "Naive failed";
         assert maxAreaOptimal(h1) == 49 : "Optimal failed";
         assert maxAreaOptimal(new int[]{1, 1}) == 1 : "Two lines";
+        assert maxAreaOptimal(new int[]{5}) == 0 : "Single line";
+        assert maxAreaOptimal(null) == 0 : "Null array";
     }
 }
