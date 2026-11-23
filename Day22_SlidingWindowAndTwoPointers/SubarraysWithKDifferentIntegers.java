@@ -46,5 +46,7 @@ public class SubarraysWithKDifferentIntegers {
         assert subarraysWithKDistinctNaive(a1, 2) == 7 : "Naive failed";
         assert subarraysWithKDistinctOptimal(a1, 2) == 7 : "Optimal k=2 failed";
         assert subarraysWithKDistinctOptimal(new int[]{1, 2, 1, 3, 4}, 3) == 3 : "Optimal k=3 failed";
+        assert subarraysWithKDistinctOptimal(new int[]{1, 1, 1}, 1) == 6 : "All identical k=1";
+        assert subarraysWithKDistinctOptimal(null, 2) == 0 : "Null array";
     }
 }
