@@ -31,4 +31,8 @@ public class MinimumWindowSubstring {
         }
         return true;
     }
+
+    public static void main(String[] args) {
+        assert "BANC".equals(minWindowNaive("ADOBECODEBANC", "ABC")) : "Naive failed";
+    }
 }
