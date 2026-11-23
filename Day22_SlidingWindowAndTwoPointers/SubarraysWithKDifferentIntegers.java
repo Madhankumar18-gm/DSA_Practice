@@ -3,6 +3,13 @@ package Day22_SlidingWindowAndTwoPointers;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * LeetCode 992: Subarrays with K Different Integers
+ *
+ * Complexity:
+ * - Brute Force Enumeration: O(N^2) time.
+ * - Two-Pass AtMost(K) - AtMost(K-1) Sliding Window: O(N) time, O(N) space.
+ */
 public class SubarraysWithKDifferentIntegers {
 
     public static int subarraysWithKDistinctNaive(int[] nums, int k) {
@@ -48,5 +55,7 @@ public class SubarraysWithKDifferentIntegers {
         assert subarraysWithKDistinctOptimal(new int[]{1, 2, 1, 3, 4}, 3) == 3 : "Optimal k=3 failed";
         assert subarraysWithKDistinctOptimal(new int[]{1, 1, 1}, 1) == 6 : "All identical k=1";
         assert subarraysWithKDistinctOptimal(null, 2) == 0 : "Null array";
+
+        System.out.println("Execution completed successfully for SubarraysWithKDifferentIntegers.");
     }
 }
