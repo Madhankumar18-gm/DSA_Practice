@@ -1,5 +1,12 @@
 package Day22_SlidingWindowAndTwoPointers;
 
+/**
+ * LeetCode 424: Longest Repeating Character Replacement
+ *
+ * Complexity:
+ * - Brute Force Check Substrings: O(N^2) time.
+ * - Monotonic Non-Shrinking Sliding Window: O(N) time, O(1) space.
+ */
 public class LongestRepeatingCharacterReplacement {
 
     public static int characterReplacementNaive(String s, int k) {
@@ -38,5 +45,7 @@ public class LongestRepeatingCharacterReplacement {
         assert characterReplacementOptimal("AABABBA", 1) == 4 : "Optimal AABABBA failed";
         assert characterReplacementOptimal("AAAA", 0) == 4 : "Zero replacements";
         assert characterReplacementOptimal(null, 2) == 0 : "Null string";
+
+        System.out.println("Execution completed successfully for LongestRepeatingCharacterReplacement.");
     }
 }
