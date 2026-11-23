@@ -47,5 +47,7 @@ public class PermutationInString {
 
     public static void main(String[] args) {
         assert checkInclusionSorting("ab", "eidbaooo") : "Sorting check failed";
+        assert checkInclusionOptimal("ab", "eidbaooo") : "Optimal true case";
+        assert !checkInclusionOptimal("ab", "eidboaoo") : "Optimal false case";
     }
 }
