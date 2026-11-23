@@ -49,5 +49,7 @@ public class PermutationInString {
         assert checkInclusionSorting("ab", "eidbaooo") : "Sorting check failed";
         assert checkInclusionOptimal("ab", "eidbaooo") : "Optimal true case";
         assert !checkInclusionOptimal("ab", "eidboaoo") : "Optimal false case";
+        assert checkInclusionOptimal("a", "a") : "Exact single char";
+        assert !checkInclusionOptimal("abcd", "ab") : "Longer s1 than s2";
     }
 }
