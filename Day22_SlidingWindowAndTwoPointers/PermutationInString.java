@@ -18,6 +18,33 @@ public class PermutationInString {
         return false;
     }
 
+    public static boolean checkInclusionOptimal(String s1, String s2) {
+        if (s1 == null || s2 == null || s1.length() > s2.length()) return false;
+        int[] need = new int[26];
+        int[] win = new int[26];
+        for (int i = 0; i < s1.length(); i++) {
+            need[s1.charAt(i) - 'a']++;
+            win[s2.charAt(i) - 'a']++;
+        }
+        int matches = 0;
+        for (int i = 0; i < 26; i++) {
+            if (need[i] == win[i]) matches++;
+        }
+        for (int i = s1.length(); i < s2.length(); i++) {
+            if (matches == 26) return true;
+            int rIdx = s2.charAt(i) - 'a';
+            int lIdx = s2.charAt(i - s1.length()) - 'a';
+            win[rIdx]++;
+            if (win[rIdx] == need[rIdx]) matches++;
+            else if (win[rIdx] == need[rIdx] + 1) matches--;
+
+            win[lIdx]--;
+            if (win[lIdx] == need[lIdx]) matches++;
+            else if (win[lIdx] == need[lIdx] - 1) matches--;
+        }
+        return matches == 26;
+    }
+
     public static void main(String[] args) {
         assert checkInclusionSorting("ab", "eidbaooo") : "Sorting check failed";
     }
