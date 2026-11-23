@@ -34,5 +34,7 @@ public class LongestRepeatingCharacterReplacement {
 
     public static void main(String[] args) {
         assert characterReplacementNaive("ABAB", 2) == 4 : "Naive failed";
+        assert characterReplacementOptimal("ABAB", 2) == 4 : "Optimal ABAB failed";
+        assert characterReplacementOptimal("AABABBA", 1) == 4 : "Optimal AABABBA failed";
     }
 }
