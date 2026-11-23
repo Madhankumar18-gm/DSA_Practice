@@ -16,6 +16,19 @@ public class MaxConsecutiveOnesIII {
         return best;
     }
 
+    public static int longestOnesOptimal(int[] nums, int k) {
+        if (nums == null || nums.length == 0) return 0;
+        int left = 0, zeros = 0, best = 0;
+        for (int right = 0; right < nums.length; right++) {
+            if (nums[right] == 0) zeros++;
+            while (zeros > k) {
+                if (nums[left++] == 0) zeros--;
+            }
+            best = Math.max(best, right - left + 1);
+        }
+        return best;
+    }
+
     public static void main(String[] args) {
         int[] a1 = {1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0};
         assert longestOnesNaive(a1, 2) == 6 : "Naive failed";
