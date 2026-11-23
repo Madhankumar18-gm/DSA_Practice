@@ -17,4 +17,8 @@ public class LongestRepeatingCharacterReplacement {
         }
         return best;
     }
+
+    public static void main(String[] args) {
+        assert characterReplacementNaive("ABAB", 2) == 4 : "Naive failed";
+    }
 }
