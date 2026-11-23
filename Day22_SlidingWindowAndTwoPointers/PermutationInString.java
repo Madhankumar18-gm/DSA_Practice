@@ -2,6 +2,13 @@ package Day22_SlidingWindowAndTwoPointers;
 
 import java.util.Arrays;
 
+/**
+ * LeetCode 567: Permutation in String
+ *
+ * Complexity:
+ * - Substring Sorting: O(N * K log K) time.
+ * - Fixed Window Character Frequency Match: O(N) time, O(1) space.
+ */
 public class PermutationInString {
 
     public static boolean checkInclusionSorting(String s1, String s2) {
@@ -51,5 +58,7 @@ public class PermutationInString {
         assert !checkInclusionOptimal("ab", "eidboaoo") : "Optimal false case";
         assert checkInclusionOptimal("a", "a") : "Exact single char";
         assert !checkInclusionOptimal("abcd", "ab") : "Longer s1 than s2";
+
+        System.out.println("Execution completed successfully for PermutationInString.");
     }
 }
