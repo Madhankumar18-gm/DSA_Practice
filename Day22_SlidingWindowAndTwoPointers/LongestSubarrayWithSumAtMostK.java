@@ -1,5 +1,12 @@
 package Day22_SlidingWindowAndTwoPointers;
 
+/**
+ * LeetCode 209: Minimum Size Subarray Sum
+ *
+ * Complexity:
+ * - Prefix Sum + Binary Search: O(N log N) time, O(N) space.
+ * - Positive-Array Sliding Window: O(N) time, O(1) space.
+ */
 public class LongestSubarrayWithSumAtMostK {
 
     public static int minSubArrayLenNaive(int target, int[] nums) {
@@ -37,5 +44,7 @@ public class LongestSubarrayWithSumAtMostK {
         assert minSubArrayLenOptimal(4, new int[]{1, 4, 4}) == 1 : "Single element meets target";
         assert minSubArrayLenOptimal(11, new int[]{1, 1, 1, 1, 1}) == 0 : "Insufficient sum";
         assert minSubArrayLenOptimal(5, null) == 0 : "Null array";
+
+        System.out.println("Execution completed successfully for LongestSubarrayWithSumAtMostK.");
     }
 }
