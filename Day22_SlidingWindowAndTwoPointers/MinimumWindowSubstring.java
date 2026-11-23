@@ -32,6 +32,33 @@ public class MinimumWindowSubstring {
         return true;
     }
 
+    public static String minWindowOptimal(String s, String t) {
+        if (s == null || t == null || s.length() < t.length() || t.isEmpty()) return "";
+        int[] need = new int[128];
+        int required = 0;
+        for (char c : t.toCharArray()) {
+            if (need[c] == 0) required++;
+            need[c]++;
+        }
+        int[] window = new int[128];
+        int formed = 0, left = 0, minLen = Integer.MAX_VALUE, minStart = 0;
+        for (int right = 0; right < s.length(); right++) {
+            char c = s.charAt(right);
+            window[c]++;
+            if (need[c] > 0 && window[c] == need[c]) formed++;
+            while (formed == required) {
+                if (right - left + 1 < minLen) {
+                    minLen = right - left + 1;
+                    minStart = left;
+                }
+                char lc = s.charAt(left++);
+                if (need[lc] > 0 && window[lc] == need[lc]) formed--;
+                window[lc]--;
+            }
+        }
+        return minLen == Integer.MAX_VALUE ? "" : s.substring(minStart, minStart + minLen);
+    }
+
     public static void main(String[] args) {
         assert "BANC".equals(minWindowNaive("ADOBECODEBANC", "ABC")) : "Naive failed";
     }
