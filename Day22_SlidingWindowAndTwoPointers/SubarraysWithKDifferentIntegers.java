@@ -18,4 +18,9 @@ public class SubarraysWithKDifferentIntegers {
         }
         return total;
     }
+
+    public static void main(String[] args) {
+        int[] a1 = {1, 2, 1, 2, 3};
+        assert subarraysWithKDistinctNaive(a1, 2) == 7 : "Naive failed";
+    }
 }
