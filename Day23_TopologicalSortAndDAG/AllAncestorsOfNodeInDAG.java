@@ -33,9 +33,35 @@ public class AllAncestorsOfNodeInDAG {
         return res;
     }
 
+    public static List<List<Integer>> getAncestorsDFS(int n, int[][] edges) {
+        List<List<Integer>> res = new ArrayList<>();
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            res.add(new ArrayList<>());
+            adj.add(new ArrayList<>());
+        }
+        for (int[] e : edges) adj.get(e[0]).add(e[1]);
+        for (int ancestor = 0; ancestor < n; ancestor++) {
+            dfsMark(ancestor, ancestor, adj, res, new boolean[n]);
+        }
+        return res;
+    }
+
+    private static void dfsMark(int ancestor, int curr, List<List<Integer>> adj, List<List<Integer>> res, boolean[] vis) {
+        vis[curr] = true;
+        for (int next : adj.get(curr)) {
+            if (!vis[next]) {
+                res.get(next).add(ancestor);
+                dfsMark(ancestor, next, adj, res, vis);
+            }
+        }
+    }
+
     public static void main(String[] args) {
         int[][] e1 = {{0, 3}, {0, 4}, {1, 3}, {2, 4}, {2, 7}, {3, 5}, {3, 6}, {3, 7}, {4, 6}};
         List<List<Integer>> a1 = getAncestorsTopo(8, e1);
         assert a1.get(6).equals(Arrays.asList(0, 1, 2, 3, 4)) : "Node 6 ancestors failed";
+        List<List<Integer>> a2 = getAncestorsDFS(8, e1);
+        assert a1.equals(a2) : "DFS and Topo mismatch";
     }
 }
