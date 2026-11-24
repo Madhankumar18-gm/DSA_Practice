@@ -41,6 +41,46 @@ public class AlienDictionary {
         return false;
     }
 
+    public static String alienOrderKahn(String[] words) {
+        if (words == null || words.length == 0) return "";
+        Map<Character, Set<Character>> adj = new HashMap<>();
+        Map<Character, Integer> indegree = new HashMap<>();
+        for (String w : words) {
+            for (char c : w.toCharArray()) {
+                adj.putIfAbsent(c, new HashSet<>());
+                indegree.putIfAbsent(c, 0);
+            }
+        }
+        for (int i = 0; i < words.length - 1; i++) {
+            String w1 = words[i], w2 = words[i + 1];
+            if (w1.length() > w2.length() && w1.startsWith(w2)) return "";
+            int len = Math.min(w1.length(), w2.length());
+            for (int j = 0; j < len; j++) {
+                char c1 = w1.charAt(j), c2 = w2.charAt(j);
+                if (c1 != c2) {
+                    if (adj.get(c1).add(c2)) {
+                        indegree.put(c2, indegree.get(c2) + 1);
+                    }
+                    break;
+                }
+            }
+        }
+        Queue<Character> q = new ArrayDeque<>();
+        for (Map.Entry<Character, Integer> e : indegree.entrySet()) {
+            if (e.getValue() == 0) q.offer(e.getKey());
+        }
+        StringBuilder sb = new StringBuilder();
+        while (!q.isEmpty()) {
+            char u = q.poll();
+            sb.append(u);
+            for (char v : adj.get(u)) {
+                indegree.put(v, indegree.get(v) - 1);
+                if (indegree.get(v) == 0) q.offer(v);
+            }
+        }
+        return sb.length() == indegree.size() ? sb.toString() : "";
+    }
+
     public static void main(String[] args) {
         String[] w1 = {"wrt", "wrf", "er", "ett", "rftt"};
         assert "wertf".equals(alienOrderDFS(w1)) : "DFS failed";
