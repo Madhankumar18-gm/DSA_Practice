@@ -2,6 +2,13 @@ package Day23_TopologicalSortAndDAG;
 
 import java.util.*;
 
+/**
+ * LeetCode 1136: Parallel Courses
+ *
+ * Complexity:
+ * - Level-Order Kahn's BFS: O(V + E) time, O(V + E) space.
+ * - DFS Longest Path Memoization: O(V + E) time, O(V + E) space.
+ */
 public class ParallelCourses {
 
     public static int minimumSemestersDFS(int n, int[][] relations) {
@@ -73,5 +80,7 @@ public class ParallelCourses {
         assert minimumSemestersBFS(3, new int[][]{{1, 2}, {2, 3}}) == 3 : "Chain failed";
         assert minimumSemestersBFS(3, new int[][]{{1, 2}, {2, 3}, {3, 1}}) == -1 : "Cycle returns -1";
         assert minimumSemestersBFS(4, null) == 1 : "All independent";
+
+        System.out.println("Execution completed successfully for ParallelCourses.");
     }
 }
