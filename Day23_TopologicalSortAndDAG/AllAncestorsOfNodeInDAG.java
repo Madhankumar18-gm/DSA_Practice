@@ -63,5 +63,7 @@ public class AllAncestorsOfNodeInDAG {
         assert a1.get(6).equals(Arrays.asList(0, 1, 2, 3, 4)) : "Node 6 ancestors failed";
         List<List<Integer>> a2 = getAncestorsDFS(8, e1);
         assert a1.equals(a2) : "DFS and Topo mismatch";
+        List<List<Integer>> isolated = getAncestorsDFS(3, new int[][]{});
+        assert isolated.get(0).isEmpty() && isolated.get(2).isEmpty() : "Isolated nodes";
     }
 }
