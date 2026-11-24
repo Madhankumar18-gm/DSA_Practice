@@ -57,5 +57,6 @@ public class LoudAndRich {
         int[] expected = {5, 5, 2, 5, 4, 5, 6, 7};
         assert Arrays.equals(loudAndRichDFS(richer, quiet), expected) : "DFS failed";
         assert Arrays.equals(loudAndRichKahn(richer, quiet), expected) : "Kahn failed";
+        assert Arrays.equals(loudAndRichKahn(new int[][]{}, new int[]{0}), new int[]{0}) : "Single person";
     }
 }
