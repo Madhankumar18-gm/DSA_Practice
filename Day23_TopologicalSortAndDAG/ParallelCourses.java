@@ -37,6 +37,36 @@ public class ParallelCourses {
         return depth[u];
     }
 
+    public static int minimumSemestersBFS(int n, int[][] relations) {
+        if (n <= 0) return 0;
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i <= n; i++) adj.add(new ArrayList<>());
+        int[] indegree = new int[n + 1];
+        if (relations != null) {
+            for (int[] r : relations) {
+                adj.get(r[0]).add(r[1]);
+                indegree[r[1]]++;
+            }
+        }
+        Queue<Integer> q = new ArrayDeque<>();
+        for (int i = 1; i <= n; i++) {
+            if (indegree[i] == 0) q.offer(i);
+        }
+        int semesters = 0, studied = 0;
+        while (!q.isEmpty()) {
+            semesters++;
+            int sz = q.size();
+            for (int i = 0; i < sz; i++) {
+                int u = q.poll();
+                studied++;
+                for (int v : adj.get(u)) {
+                    if (--indegree[v] == 0) q.offer(v);
+                }
+            }
+        }
+        return studied == n ? semesters : -1;
+    }
+
     public static void main(String[] args) {
         assert minimumSemestersDFS(3, new int[][]{{1, 3}, {2, 3}}) == 2 : "DFS failed";
     }
