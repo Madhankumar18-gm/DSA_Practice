@@ -24,4 +24,9 @@ public class FindEventualSafeStates {
         state[u] = 2;
         return true;
     }
+
+    public static void main(String[] args) {
+        int[][] g1 = {{1, 2}, {2, 3}, {5}, {0}, {5}, {}, {}};
+        assert Arrays.asList(2, 4, 5, 6).equals(eventualSafeNodesDFS(g1)) : "DFS failed";
+    }
 }
