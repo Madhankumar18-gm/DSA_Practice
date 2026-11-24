@@ -58,5 +58,7 @@ public class SequenceReconstruction {
         assert !sequenceReconstructionPairs(nums, s1) : "Ambiguous sequence should be false";
         List<List<Integer>> s2 = Arrays.asList(Arrays.asList(1, 2), Arrays.asList(1, 3), Arrays.asList(2, 3));
         assert sequenceReconstructionKahn(nums, s2) : "Unique sequence failed";
+        assert sequenceReconstructionKahn(new int[]{1}, Collections.singletonList(Collections.singletonList(1))) : "Single element";
+        assert !sequenceReconstructionKahn(null, s2) : "Null input";
     }
 }
