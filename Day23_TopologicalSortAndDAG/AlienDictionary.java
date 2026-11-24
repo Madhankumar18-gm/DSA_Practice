@@ -40,4 +40,9 @@ public class AlienDictionary {
         sb.append(u);
         return false;
     }
+
+    public static void main(String[] args) {
+        String[] w1 = {"wrt", "wrf", "er", "ett", "rftt"};
+        assert "wertf".equals(alienOrderDFS(w1)) : "DFS failed";
+    }
 }
