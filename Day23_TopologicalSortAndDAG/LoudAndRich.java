@@ -2,6 +2,13 @@ package Day23_TopologicalSortAndDAG;
 
 import java.util.*;
 
+/**
+ * LeetCode 851: Loud and Rich
+ *
+ * Complexity:
+ * - DFS Memoization: O(N + E) time, O(N + E) space.
+ * - Kahn's BFS Propagation: O(N + E) time, O(N + E) space.
+ */
 public class LoudAndRich {
 
     public static int[] loudAndRichDFS(int[][] richer, int[] quiet) {
@@ -58,5 +65,7 @@ public class LoudAndRich {
         assert Arrays.equals(loudAndRichDFS(richer, quiet), expected) : "DFS failed";
         assert Arrays.equals(loudAndRichKahn(richer, quiet), expected) : "Kahn failed";
         assert Arrays.equals(loudAndRichKahn(new int[][]{}, new int[]{0}), new int[]{0}) : "Single person";
+
+        System.out.println("Execution completed successfully for LoudAndRich.");
     }
 }
