@@ -32,4 +32,10 @@ public class AllAncestorsOfNodeInDAG {
         for (Set<Integer> s : sets) res.add(new ArrayList<>(s));
         return res;
     }
+
+    public static void main(String[] args) {
+        int[][] e1 = {{0, 3}, {0, 4}, {1, 3}, {2, 4}, {2, 7}, {3, 5}, {3, 6}, {3, 7}, {4, 6}};
+        List<List<Integer>> a1 = getAncestorsTopo(8, e1);
+        assert a1.get(6).equals(Arrays.asList(0, 1, 2, 3, 4)) : "Node 6 ancestors failed";
+    }
 }
