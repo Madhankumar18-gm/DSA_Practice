@@ -2,6 +2,13 @@ package Day23_TopologicalSortAndDAG;
 
 import java.util.*;
 
+/**
+ * LeetCode 802: Find Eventual Safe States
+ *
+ * Complexity:
+ * - Three-Color DFS Cycle Check: O(V + E) time, O(V) recursion space.
+ * - Reverse Graph Kahn's BFS: O(V + E) time, O(V + E) space.
+ */
 public class FindEventualSafeStates {
 
     public static List<Integer> eventualSafeNodesDFS(int[][] graph) {
@@ -62,5 +69,7 @@ public class FindEventualSafeStates {
         assert Collections.singletonList(4).equals(eventualSafeNodesBFS(g2)) : "Only node 4 safe";
         assert eventualSafeNodesBFS(new int[][]{}).isEmpty() : "Empty graph";
         assert eventualSafeNodesBFS(null).isEmpty() : "Null graph";
+
+        System.out.println("Execution completed successfully for FindEventualSafeStates.");
     }
 }
