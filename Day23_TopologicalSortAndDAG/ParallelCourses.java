@@ -36,4 +36,8 @@ public class ParallelCourses {
         depth[u] = 1 + maxChild;
         return depth[u];
     }
+
+    public static void main(String[] args) {
+        assert minimumSemestersDFS(3, new int[][]{{1, 3}, {2, 3}}) == 2 : "DFS failed";
+    }
 }
