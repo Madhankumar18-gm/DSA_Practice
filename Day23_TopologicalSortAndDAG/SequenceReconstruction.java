@@ -2,6 +2,13 @@ package Day23_TopologicalSortAndDAG;
 
 import java.util.*;
 
+/**
+ * LeetCode 444: Sequence Reconstruction
+ *
+ * Complexity:
+ * - Adjacency Pair Verification: O(N + total seq elements) time.
+ * - Kahn's BFS Unique Queue Size == 1 Check: O(V + E) time, O(V + E) space.
+ */
 public class SequenceReconstruction {
 
     public static boolean sequenceReconstructionPairs(int[] nums, List<List<Integer>> sequences) {
@@ -60,5 +67,7 @@ public class SequenceReconstruction {
         assert sequenceReconstructionKahn(nums, s2) : "Unique sequence failed";
         assert sequenceReconstructionKahn(new int[]{1}, Collections.singletonList(Collections.singletonList(1))) : "Single element";
         assert !sequenceReconstructionKahn(null, s2) : "Null input";
+
+        System.out.println("Execution completed successfully for SequenceReconstruction.");
     }
 }
