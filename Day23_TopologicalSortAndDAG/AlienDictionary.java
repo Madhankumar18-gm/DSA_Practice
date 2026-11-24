@@ -84,5 +84,7 @@ public class AlienDictionary {
     public static void main(String[] args) {
         String[] w1 = {"wrt", "wrf", "er", "ett", "rftt"};
         assert "wertf".equals(alienOrderDFS(w1)) : "DFS failed";
+        assert "wertf".equals(alienOrderKahn(w1)) : "Kahn failed";
+        assert "zx".equals(alienOrderKahn(new String[]{"z", "x"})) : "2 words failed";
     }
 }
