@@ -6,8 +6,8 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 
 ## 📊 Repository Summary
 
-- **Total Problems Solved**: `192 Problems`
-- **Total Git Commits**: `1,669+ Commits`
+- **Total Problems Solved**: `201 Problems`
+- **Total Git Commits**: `1,729+ Commits`
 - **Primary Language**: `Java 17+`
 - **Remote Repository**: [GitHub - DSA_Practice](https://github.com/Madhankumar18-gm/DSA_Practice.git)
 
@@ -37,6 +37,7 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 - [x] **Day 20 - Graph Representation & BFS/DFS** (Graph Representation Adj List/Matrix, Breadth First Search, Depth First Search, Number of Connected Components, Graph Valid Tree, Keys and Rooms, All Paths From Source to Target) — `7 Problems` | `56 Commits`
 - [x] **Day 21 - Binary Search & Advanced Sorting** (Rotated Array Search, Bounds, 2D Matrix, Peak Element, Bananas Binary Search on Answer, Ship Capacity, Median Two Sorted Arrays, Inversion Count, Dutch National Flag) — `9 Problems` | `60 Commits`
 - [x] **Day 22 - Sliding Window & Two Pointers** (Minimum Window Substring, Character Replacement, Permutation in String, Fruit Into Baskets, Max Consecutive Ones III, Subarrays with K Distinct, Container With Most Water, 3Sum, Longest Subarray Sum <= K) — `9 Problems` | `60 Commits`
+- [x] **Day 23 - Topological Sort & Directed Acyclic Graphs** (Course Schedule II, Alien Dictionary, Eventual Safe States, Minimum Height Trees, Parallel Courses, Longest Increasing Path Matrix, Sequence Reconstruction, All Ancestors DAG, Loud and Rich) — `9 Problems` | `60 Commits`
 
 ---
 
@@ -124,6 +125,17 @@ DSA Practice/
 │   ├── ContainerWithMostWater.java
 │   ├── ThreeSumSortedPointers.java
 │   └── LongestSubarrayWithSumAtMostK.java
+│
+├── Day23_TopologicalSortAndDAG/       # Topic Folder Day 23 (9 problems)
+│   ├── CourseScheduleII.java
+│   ├── AlienDictionary.java
+│   ├── FindEventualSafeStates.java
+│   ├── MinimumHeightTrees.java
+│   ├── ParallelCourses.java
+│   ├── LongestIncreasingPathInMatrix.java
+│   ├── SequenceReconstruction.java
+│   ├── AllAncestorsOfNodeInDAG.java
+│   └── LoudAndRich.java
 │
 ├── LeetCode/                            # Daily Date Folders for LeetCode Problems
 │   ├── 2026-09-22/                      # 2026-09-22 Daily Log (7 problems)
@@ -399,6 +411,21 @@ DSA Practice/
 | 190 | Container With Most Water | [LeetCode #11](https://leetcode.com/problems/container-with-most-water/) | Greedy Converging Two Pointers | $O(N)$ | $O(1)$ | [`ContainerWithMostWater.java`](./Day22_SlidingWindowAndTwoPointers/ContainerWithMostWater.java) |
 | 191 | 3Sum | [LeetCode #15](https://leetcode.com/problems/3sum/) | Sorting + Two Pointers | $O(N^2)$ | $O(\log N)$ | [`ThreeSumSortedPointers.java`](./Day22_SlidingWindowAndTwoPointers/ThreeSumSortedPointers.java) |
 | 192 | [LeetCode 209 Var] Minimum Size Subarray Sum / Prefix Window | [LeetCode #209](https://leetcode.com/problems/minimum-size-subarray-sum/) | Shrinking Sliding Window / Binary Search Prefix | $O(N)$ | $O(1)$ | [`LongestSubarrayWithSumAtMostK.java`](./Day22_SlidingWindowAndTwoPointers/LongestSubarrayWithSumAtMostK.java) |
+
+---
+
+### Day 23: Topological Sort & Directed Acyclic Graphs (2026-11-24)
+| # | Problem Name | LeetCode Link | Topic Tag | Time | Space | Solution Code |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 193 | Course Schedule II | [LeetCode #210](https://leetcode.com/problems/course-schedule-ii/) | Kahn's BFS & DFS Post-Order | $O(V + E)$ | $O(V + E)$ | [`CourseScheduleII.java`](./Day23_TopologicalSortAndDAG/CourseScheduleII.java) |
+| 194 | Alien Dictionary | [LeetCode #269](https://leetcode.com/problems/alien-dictionary/) | Graph Edge Extraction + Kahn's BFS | $O(C)$ | $O(1)$ | [`AlienDictionary.java`](./Day23_TopologicalSortAndDAG/AlienDictionary.java) |
+| 195 | Find Eventual Safe States | [LeetCode #802](https://leetcode.com/problems/find-eventual-safe-states/) | Three-Color DFS / Reverse Kahn's | $O(V + E)$ | $O(V + E)$ | [`FindEventualSafeStates.java`](./Day23_TopologicalSortAndDAG/FindEventualSafeStates.java) |
+| 196 | Minimum Height Trees | [LeetCode #310](https://leetcode.com/problems/minimum-height-trees/) | Topological Leaf Trimming | $O(N)$ | $O(N)$ | [`MinimumHeightTrees.java`](./Day23_TopologicalSortAndDAG/MinimumHeightTrees.java) |
+| 197 | Parallel Courses | [LeetCode #1136](https://leetcode.com/problems/parallel-courses/) | Level-Order Kahn's BFS | $O(V + E)$ | $O(V + E)$ | [`ParallelCourses.java`](./Day23_TopologicalSortAndDAG/ParallelCourses.java) |
+| 198 | Longest Increasing Path in a Matrix | [LeetCode #329](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | 2D Grid DAG DFS + Memoization | $O(M \cdot N)$ | $O(M \cdot N)$ | [`LongestIncreasingPathInMatrix.java`](./Day23_TopologicalSortAndDAG/LongestIncreasingPathInMatrix.java) |
+| 199 | Sequence Reconstruction | [LeetCode #444](https://leetcode.com/problems/sequence-reconstruction/) | Unique Topological Order Check | $O(V + E)$ | $O(V + E)$ | [`SequenceReconstruction.java`](./Day23_TopologicalSortAndDAG/SequenceReconstruction.java) |
+| 200 | All Ancestors of a Node in a Directed Acyclic Graph | [LeetCode #2192](https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/) | DFS Propagation & Topo Sort Sets | $O(V \cdot (V + E))$ | $O(V + E)$ | [`AllAncestorsOfNodeInDAG.java`](./Day23_TopologicalSortAndDAG/AllAncestorsOfNodeInDAG.java) |
+| 201 | Loud and Rich | [LeetCode #851](https://leetcode.com/problems/loud-and-rich/) | DAG Minimum Propagation (DFS & Kahn's) | $O(N + E)$ | $O(N + E)$ | [`LoudAndRich.java`](./Day23_TopologicalSortAndDAG/LoudAndRich.java) |
 
 ---
 
