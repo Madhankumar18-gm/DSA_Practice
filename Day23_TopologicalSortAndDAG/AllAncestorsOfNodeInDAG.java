@@ -2,6 +2,13 @@ package Day23_TopologicalSortAndDAG;
 
 import java.util.*;
 
+/**
+ * LeetCode 2192: All Ancestors of a Node in a Directed Acyclic Graph
+ *
+ * Complexity:
+ * - Topological Sort + TreeSet Propagation: O(V * E + V^2 log V) time.
+ * - Sorted Source DFS Propagation: O(V * (V + E)) time, O(V + E) auxiliary space.
+ */
 public class AllAncestorsOfNodeInDAG {
 
     public static List<List<Integer>> getAncestorsTopo(int n, int[][] edges) {
@@ -65,5 +72,7 @@ public class AllAncestorsOfNodeInDAG {
         assert a1.equals(a2) : "DFS and Topo mismatch";
         List<List<Integer>> isolated = getAncestorsDFS(3, new int[][]{});
         assert isolated.get(0).isEmpty() && isolated.get(2).isEmpty() : "Isolated nodes";
+
+        System.out.println("Execution completed successfully for AllAncestorsOfNodeInDAG.");
     }
 }
