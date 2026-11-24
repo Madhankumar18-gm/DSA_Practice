@@ -57,5 +57,8 @@ public class FindEventualSafeStates {
     public static void main(String[] args) {
         int[][] g1 = {{1, 2}, {2, 3}, {5}, {0}, {5}, {}, {}};
         assert Arrays.asList(2, 4, 5, 6).equals(eventualSafeNodesDFS(g1)) : "DFS failed";
+        assert Arrays.asList(2, 4, 5, 6).equals(eventualSafeNodesBFS(g1)) : "BFS failed";
+        int[][] g2 = {{1, 2, 3, 4}, {1, 2}, {3, 4}, {0, 4}, {}};
+        assert Collections.singletonList(4).equals(eventualSafeNodesBFS(g2)) : "Only node 4 safe";
     }
 }
