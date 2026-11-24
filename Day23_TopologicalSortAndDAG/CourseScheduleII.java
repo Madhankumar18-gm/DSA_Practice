@@ -63,5 +63,7 @@ public class CourseScheduleII {
     public static void main(String[] args) {
         int[] o1 = findOrderDFS(2, new int[][]{{1, 0}});
         assert Arrays.equals(o1, new int[]{0, 1}) : "DFS basic failed";
+        int[] o2 = findOrderKahn(4, new int[][]{{1, 0}, {2, 0}, {3, 1}, {3, 2}});
+        assert o2.length == 4 && o2[0] == 0 && o2[3] == 3 : "Kahn 4-course failed";
     }
 }
