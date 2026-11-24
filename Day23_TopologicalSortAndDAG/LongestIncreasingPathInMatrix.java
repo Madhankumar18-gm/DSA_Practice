@@ -31,8 +31,44 @@ public class LongestIncreasingPathInMatrix {
         return max;
     }
 
+    public static int longestIncreasingPathKahn(int[][] matrix) {
+        if (matrix == null || matrix.length == 0) return 0;
+        int m = matrix.length, n = matrix[0].length;
+        int[][] outdegree = new int[m][n];
+        Queue<int[]> q = new ArrayDeque<>();
+        for (int r = 0; r < m; r++) {
+            for (int c = 0; c < n; c++) {
+                for (int[] d : DIRS) {
+                    int nr = r + d[0], nc = c + d[1];
+                    if (nr >= 0 && nr < m && nc >= 0 && nc < n && matrix[nr][nc] > matrix[r][c]) {
+                        outdegree[r][c]++;
+                    }
+                }
+                if (outdegree[r][c] == 0) q.offer(new int[]{r, c});
+            }
+        }
+        int levels = 0;
+        while (!q.isEmpty()) {
+            levels++;
+            int sz = q.size();
+            for (int i = 0; i < sz; i++) {
+                int[] cur = q.poll();
+                for (int[] d : DIRS) {
+                    int pr = cur[0] + d[0], pc = cur[1] + d[1];
+                    if (pr >= 0 && pr < m && pc >= 0 && pc < n && matrix[pr][pc] < matrix[cur[0]][cur[1]]) {
+                        if (--outdegree[pr][pc] == 0) q.offer(new int[]{pr, pc});
+                    }
+                }
+            }
+        }
+        return levels;
+    }
+
     public static void main(String[] args) {
         int[][] m1 = {{9, 9, 4}, {6, 6, 8}, {2, 1, 1}};
         assert longestIncreasingPathDFS(m1) == 4 : "DFS failed";
+        assert longestIncreasingPathKahn(m1) == 4 : "Kahn failed";
+        int[][] m2 = {{3, 4, 5}, {3, 2, 6}, {2, 2, 1}};
+        assert longestIncreasingPathKahn(m2) == 4 : "m2 failed";
     }
 }
