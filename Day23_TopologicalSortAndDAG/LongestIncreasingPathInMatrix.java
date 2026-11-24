@@ -2,6 +2,13 @@ package Day23_TopologicalSortAndDAG;
 
 import java.util.*;
 
+/**
+ * LeetCode 329: Longest Increasing Path in a Matrix
+ *
+ * Complexity:
+ * - DFS + Memoization on Implicit DAG: O(M * N) time, O(M * N) space.
+ * - Kahn's Out-Degree Peeling BFS: O(M * N) time, O(M * N) space.
+ */
 public class LongestIncreasingPathInMatrix {
 
     private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
@@ -72,5 +79,7 @@ public class LongestIncreasingPathInMatrix {
         assert longestIncreasingPathKahn(m2) == 4 : "m2 failed";
         assert longestIncreasingPathKahn(new int[][]{{1}}) == 1 : "Single cell";
         assert longestIncreasingPathKahn(null) == 0 : "Null grid";
+
+        System.out.println("Execution completed successfully for LongestIncreasingPathInMatrix.");
     }
 }
