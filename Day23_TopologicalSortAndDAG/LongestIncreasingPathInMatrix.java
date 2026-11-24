@@ -1,4 +1,33 @@
 package Day23_TopologicalSortAndDAG;
 
+import java.util.*;
+
 public class LongestIncreasingPathInMatrix {
+
+    private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+    public static int longestIncreasingPathDFS(int[][] matrix) {
+        if (matrix == null || matrix.length == 0) return 0;
+        int m = matrix.length, n = matrix[0].length, best = 0;
+        int[][] memo = new int[m][n];
+        for (int r = 0; r < m; r++) {
+            for (int c = 0; c < n; c++) {
+                best = Math.max(best, dfs(matrix, r, c, memo));
+            }
+        }
+        return best;
+    }
+
+    private static int dfs(int[][] mat, int r, int c, int[][] memo) {
+        if (memo[r][c] != 0) return memo[r][c];
+        int max = 1;
+        for (int[] d : DIRS) {
+            int nr = r + d[0], nc = c + d[1];
+            if (nr >= 0 && nr < mat.length && nc >= 0 && nc < mat[0].length && mat[nr][nc] > mat[r][c]) {
+                max = Math.max(max, 1 + dfs(mat, nr, nc, memo));
+            }
+        }
+        memo[r][c] = max;
+        return max;
+    }
 }
