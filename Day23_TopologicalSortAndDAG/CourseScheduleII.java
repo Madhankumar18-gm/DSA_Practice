@@ -33,6 +33,33 @@ public class CourseScheduleII {
         return false;
     }
 
+    public static int[] findOrderKahn(int numCourses, int[][] prerequisites) {
+        if (numCourses <= 0) return new int[0];
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < numCourses; i++) adj.add(new ArrayList<>());
+        int[] indegree = new int[numCourses];
+        if (prerequisites != null) {
+            for (int[] p : prerequisites) {
+                adj.get(p[1]).add(p[0]);
+                indegree[p[0]]++;
+            }
+        }
+        Queue<Integer> q = new ArrayDeque<>();
+        for (int i = 0; i < numCourses; i++) {
+            if (indegree[i] == 0) q.offer(i);
+        }
+        int[] order = new int[numCourses];
+        int idx = 0;
+        while (!q.isEmpty()) {
+            int u = q.poll();
+            order[idx++] = u;
+            for (int v : adj.get(u)) {
+                if (--indegree[v] == 0) q.offer(v);
+            }
+        }
+        return idx == numCourses ? order : new int[0];
+    }
+
     public static void main(String[] args) {
         int[] o1 = findOrderDFS(2, new int[][]{{1, 0}});
         assert Arrays.equals(o1, new int[]{0, 1}) : "DFS basic failed";
