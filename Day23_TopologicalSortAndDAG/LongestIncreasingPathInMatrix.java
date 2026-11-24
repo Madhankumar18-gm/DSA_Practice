@@ -30,4 +30,9 @@ public class LongestIncreasingPathInMatrix {
         memo[r][c] = max;
         return max;
     }
+
+    public static void main(String[] args) {
+        int[][] m1 = {{9, 9, 4}, {6, 6, 8}, {2, 1, 1}};
+        assert longestIncreasingPathDFS(m1) == 4 : "DFS failed";
+    }
 }
