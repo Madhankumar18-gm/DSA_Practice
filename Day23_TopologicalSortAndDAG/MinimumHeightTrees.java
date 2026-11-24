@@ -2,6 +2,13 @@ package Day23_TopologicalSortAndDAG;
 
 import java.util.*;
 
+/**
+ * LeetCode 310: Minimum Height Trees
+ *
+ * Complexity:
+ * - Brute Force BFS Every Root: O(N^2) time.
+ * - Topological Onion Leaf Peeling: O(N) time, O(N) space.
+ */
 public class MinimumHeightTrees {
 
     public static List<Integer> findMinHeightTreesNaive(int n, int[][] edges) {
@@ -86,5 +93,7 @@ public class MinimumHeightTrees {
         assert Arrays.asList(3, 4).equals(r2) : "2 centroids failed";
         assert Collections.singletonList(0).equals(findMinHeightTreesOptimal(1, new int[][]{})) : "Single node";
         assert findMinHeightTreesOptimal(0, new int[][]{}).isEmpty() : "Zero nodes";
+
+        System.out.println("Execution completed successfully for MinimumHeightTrees.");
     }
 }
