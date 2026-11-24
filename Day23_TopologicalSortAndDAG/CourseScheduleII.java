@@ -2,6 +2,13 @@ package Day23_TopologicalSortAndDAG;
 
 import java.util.*;
 
+/**
+ * LeetCode 210: Course Schedule II
+ *
+ * Complexity:
+ * - DFS Post-Order: O(V + E) time, O(V + E) space.
+ * - Kahn's In-Degree BFS: O(V + E) time, O(V + E) space.
+ */
 public class CourseScheduleII {
 
     public static int[] findOrderDFS(int numCourses, int[][] prerequisites) {
@@ -67,5 +74,7 @@ public class CourseScheduleII {
         assert o2.length == 4 && o2[0] == 0 && o2[3] == 3 : "Kahn 4-course failed";
         assert findOrderKahn(2, new int[][]{{1, 0}, {0, 1}}).length == 0 : "Cycle returns empty";
         assert findOrderKahn(1, new int[][]{}).length == 1 : "Single course";
+
+        System.out.println("Execution completed successfully for CourseScheduleII.");
     }
 }
