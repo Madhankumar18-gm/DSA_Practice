@@ -70,5 +70,7 @@ public class LongestIncreasingPathInMatrix {
         assert longestIncreasingPathKahn(m1) == 4 : "Kahn failed";
         int[][] m2 = {{3, 4, 5}, {3, 2, 6}, {2, 2, 1}};
         assert longestIncreasingPathKahn(m2) == 4 : "m2 failed";
+        assert longestIncreasingPathKahn(new int[][]{{1}}) == 1 : "Single cell";
+        assert longestIncreasingPathKahn(null) == 0 : "Null grid";
     }
 }
