@@ -25,6 +25,35 @@ public class FindEventualSafeStates {
         return true;
     }
 
+    public static List<Integer> eventualSafeNodesBFS(int[][] graph) {
+        List<Integer> res = new ArrayList<>();
+        if (graph == null) return res;
+        int n = graph.length;
+        List<List<Integer>> rev = new ArrayList<>();
+        for (int i = 0; i < n; i++) rev.add(new ArrayList<>());
+        int[] outdegree = new int[n];
+        for (int u = 0; u < n; u++) {
+            outdegree[u] = graph[u].length;
+            for (int v : graph[u]) rev.get(v).add(u);
+        }
+        Queue<Integer> q = new ArrayDeque<>();
+        for (int i = 0; i < n; i++) {
+            if (outdegree[i] == 0) q.offer(i);
+        }
+        boolean[] safe = new boolean[n];
+        while (!q.isEmpty()) {
+            int u = q.poll();
+            safe[u] = true;
+            for (int prev : rev.get(u)) {
+                if (--outdegree[prev] == 0) q.offer(prev);
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            if (safe[i]) res.add(i);
+        }
+        return res;
+    }
+
     public static void main(String[] args) {
         int[][] g1 = {{1, 2}, {2, 3}, {5}, {0}, {5}, {}, {}};
         assert Arrays.asList(2, 4, 5, 6).equals(eventualSafeNodesDFS(g1)) : "DFS failed";
