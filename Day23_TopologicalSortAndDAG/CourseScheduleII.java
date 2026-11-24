@@ -32,4 +32,9 @@ public class CourseScheduleII {
         post.add(u);
         return false;
     }
+
+    public static void main(String[] args) {
+        int[] o1 = findOrderDFS(2, new int[][]{{1, 0}});
+        assert Arrays.equals(o1, new int[]{0, 1}) : "DFS basic failed";
+    }
 }
