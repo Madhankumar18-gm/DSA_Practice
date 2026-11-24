@@ -1,4 +1,43 @@
 package Day23_TopologicalSortAndDAG;
 
+import java.util.*;
+
 public class AlienDictionary {
+
+    public static String alienOrderDFS(String[] words) {
+        if (words == null || words.length == 0) return "";
+        Map<Character, Set<Character>> adj = new HashMap<>();
+        for (String w : words) {
+            for (char c : w.toCharArray()) adj.putIfAbsent(c, new HashSet<>());
+        }
+        for (int i = 0; i < words.length - 1; i++) {
+            String w1 = words[i], w2 = words[i + 1];
+            if (w1.length() > w2.length() && w1.startsWith(w2)) return "";
+            int len = Math.min(w1.length(), w2.length());
+            for (int j = 0; j < len; j++) {
+                if (w1.charAt(j) != w2.charAt(j)) {
+                    adj.get(w1.charAt(j)).add(w2.charAt(j));
+                    break;
+                }
+            }
+        }
+        Map<Character, Integer> state = new HashMap<>();
+        StringBuilder sb = new StringBuilder();
+        for (char c : adj.keySet()) {
+            if (state.getOrDefault(c, 0) == 0 && dfsCycle(c, adj, state, sb)) return "";
+        }
+        return sb.reverse().toString();
+    }
+
+    private static boolean dfsCycle(char u, Map<Character, Set<Character>> adj, Map<Character, Integer> state, StringBuilder sb) {
+        state.put(u, 1);
+        for (char v : adj.get(u)) {
+            int st = state.getOrDefault(v, 0);
+            if (st == 1) return true;
+            if (st == 0 && dfsCycle(v, adj, state, sb)) return true;
+        }
+        state.put(u, 2);
+        sb.append(u);
+        return false;
+    }
 }
