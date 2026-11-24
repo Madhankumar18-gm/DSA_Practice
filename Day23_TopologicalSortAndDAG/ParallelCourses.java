@@ -71,5 +71,7 @@ public class ParallelCourses {
         assert minimumSemestersDFS(3, new int[][]{{1, 3}, {2, 3}}) == 2 : "DFS failed";
         assert minimumSemestersBFS(3, new int[][]{{1, 3}, {2, 3}}) == 2 : "BFS failed";
         assert minimumSemestersBFS(3, new int[][]{{1, 2}, {2, 3}}) == 3 : "Chain failed";
+        assert minimumSemestersBFS(3, new int[][]{{1, 2}, {2, 3}, {3, 1}}) == -1 : "Cycle returns -1";
+        assert minimumSemestersBFS(4, null) == 1 : "All independent";
     }
 }
