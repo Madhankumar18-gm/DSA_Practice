@@ -79,5 +79,10 @@ public class MinimumHeightTrees {
     public static void main(String[] args) {
         int[][] e1 = {{1, 0}, {1, 2}, {1, 3}};
         assert Collections.singletonList(1).equals(findMinHeightTreesNaive(4, e1)) : "Naive failed";
+        assert Collections.singletonList(1).equals(findMinHeightTreesOptimal(4, e1)) : "Optimal 4-node failed";
+        int[][] e2 = {{3, 0}, {3, 1}, {3, 2}, {3, 4}, {5, 4}};
+        List<Integer> r2 = findMinHeightTreesOptimal(6, e2);
+        Collections.sort(r2);
+        assert Arrays.asList(3, 4).equals(r2) : "2 centroids failed";
     }
 }
