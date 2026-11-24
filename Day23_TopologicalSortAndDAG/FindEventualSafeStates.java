@@ -60,5 +60,7 @@ public class FindEventualSafeStates {
         assert Arrays.asList(2, 4, 5, 6).equals(eventualSafeNodesBFS(g1)) : "BFS failed";
         int[][] g2 = {{1, 2, 3, 4}, {1, 2}, {3, 4}, {0, 4}, {}};
         assert Collections.singletonList(4).equals(eventualSafeNodesBFS(g2)) : "Only node 4 safe";
+        assert eventualSafeNodesBFS(new int[][]{}).isEmpty() : "Empty graph";
+        assert eventualSafeNodesBFS(null).isEmpty() : "Null graph";
     }
 }
