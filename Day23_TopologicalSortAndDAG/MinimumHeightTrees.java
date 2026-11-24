@@ -84,5 +84,7 @@ public class MinimumHeightTrees {
         List<Integer> r2 = findMinHeightTreesOptimal(6, e2);
         Collections.sort(r2);
         assert Arrays.asList(3, 4).equals(r2) : "2 centroids failed";
+        assert Collections.singletonList(0).equals(findMinHeightTreesOptimal(1, new int[][]{})) : "Single node";
+        assert findMinHeightTreesOptimal(0, new int[][]{}).isEmpty() : "Zero nodes";
     }
 }
