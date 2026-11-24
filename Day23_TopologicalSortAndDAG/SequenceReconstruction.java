@@ -22,4 +22,10 @@ public class SequenceReconstruction {
         }
         return true;
     }
+
+    public static void main(String[] args) {
+        int[] nums = {1, 2, 3};
+        List<List<Integer>> s1 = Arrays.asList(Arrays.asList(1, 2), Arrays.asList(1, 3));
+        assert !sequenceReconstructionPairs(nums, s1) : "Ambiguous sequence should be false";
+    }
 }
