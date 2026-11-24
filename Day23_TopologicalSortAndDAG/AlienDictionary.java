@@ -2,6 +2,13 @@ package Day23_TopologicalSortAndDAG;
 
 import java.util.*;
 
+/**
+ * LeetCode 269: Alien Dictionary
+ *
+ * Complexity:
+ * - DFS Topological Sort: O(C) where C is total characters across all words.
+ * - Kahn's BFS: O(C) time, O(1) space (26 alphabet characters).
+ */
 public class AlienDictionary {
 
     public static String alienOrderDFS(String[] words) {
@@ -88,5 +95,7 @@ public class AlienDictionary {
         assert "zx".equals(alienOrderKahn(new String[]{"z", "x"})) : "2 words failed";
         assert "".equals(alienOrderKahn(new String[]{"z", "x", "z"})) : "Cycle invalid";
         assert "".equals(alienOrderKahn(new String[]{"abc", "ab"})) : "Prefix invalid";
+
+        System.out.println("Execution completed successfully for AlienDictionary.");
     }
 }
