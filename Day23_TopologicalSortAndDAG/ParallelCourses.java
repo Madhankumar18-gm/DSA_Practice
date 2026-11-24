@@ -1,4 +1,39 @@
 package Day23_TopologicalSortAndDAG;
 
+import java.util.*;
+
 public class ParallelCourses {
+
+    public static int minimumSemestersDFS(int n, int[][] relations) {
+        if (n <= 0) return 0;
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i <= n; i++) adj.add(new ArrayList<>());
+        if (relations != null) {
+            for (int[] r : relations) adj.get(r[0]).add(r[1]);
+        }
+        int[] state = new int[n + 1];
+        int[] depth = new int[n + 1];
+        int maxSem = 0;
+        for (int i = 1; i <= n; i++) {
+            int len = dfsDepth(i, adj, state, depth);
+            if (len == -1) return -1;
+            maxSem = Math.max(maxSem, len);
+        }
+        return maxSem;
+    }
+
+    private static int dfsDepth(int u, List<List<Integer>> adj, int[] state, int[] depth) {
+        if (state[u] == 1) return -1;
+        if (state[u] == 2) return depth[u];
+        state[u] = 1;
+        int maxChild = 0;
+        for (int v : adj.get(u)) {
+            int d = dfsDepth(v, adj, state, depth);
+            if (d == -1) return -1;
+            maxChild = Math.max(maxChild, d);
+        }
+        state[u] = 2;
+        depth[u] = 1 + maxChild;
+        return depth[u];
+    }
 }
