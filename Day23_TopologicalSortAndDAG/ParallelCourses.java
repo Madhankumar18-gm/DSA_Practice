@@ -69,5 +69,7 @@ public class ParallelCourses {
 
     public static void main(String[] args) {
         assert minimumSemestersDFS(3, new int[][]{{1, 3}, {2, 3}}) == 2 : "DFS failed";
+        assert minimumSemestersBFS(3, new int[][]{{1, 3}, {2, 3}}) == 2 : "BFS failed";
+        assert minimumSemestersBFS(3, new int[][]{{1, 2}, {2, 3}}) == 3 : "Chain failed";
     }
 }
