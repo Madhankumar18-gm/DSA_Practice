@@ -86,5 +86,7 @@ public class AlienDictionary {
         assert "wertf".equals(alienOrderDFS(w1)) : "DFS failed";
         assert "wertf".equals(alienOrderKahn(w1)) : "Kahn failed";
         assert "zx".equals(alienOrderKahn(new String[]{"z", "x"})) : "2 words failed";
+        assert "".equals(alienOrderKahn(new String[]{"z", "x", "z"})) : "Cycle invalid";
+        assert "".equals(alienOrderKahn(new String[]{"abc", "ab"})) : "Prefix invalid";
     }
 }
