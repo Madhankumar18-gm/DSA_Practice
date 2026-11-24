@@ -1,4 +1,51 @@
 package Day23_TopologicalSortAndDAG;
 
+import java.util.*;
+
 public class MinimumHeightTrees {
+
+    public static List<Integer> findMinHeightTreesNaive(int n, int[][] edges) {
+        if (n == 1) return Collections.singletonList(0);
+        List<List<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        for (int[] e : edges) {
+            adj.get(e[0]).add(e[1]);
+            adj.get(e[1]).add(e[0]);
+        }
+        int minH = Integer.MAX_VALUE;
+        List<Integer> res = new ArrayList<>();
+        for (int root = 0; root < n; root++) {
+            int h = bfsHeight(root, n, adj);
+            if (h < minH) {
+                minH = h;
+                res.clear();
+                res.add(root);
+            } else if (h == minH) {
+                res.add(root);
+            }
+        }
+        return res;
+    }
+
+    private static int bfsHeight(int start, int n, List<List<Integer>> adj) {
+        boolean[] vis = new boolean[n];
+        Queue<Integer> q = new ArrayDeque<>();
+        q.offer(start);
+        vis[start] = true;
+        int height = -1;
+        while (!q.isEmpty()) {
+            int sz = q.size();
+            height++;
+            for (int i = 0; i < sz; i++) {
+                int u = q.poll();
+                for (int v : adj.get(u)) {
+                    if (!vis[v]) {
+                        vis[v] = true;
+                        q.offer(v);
+                    }
+                }
+            }
+        }
+        return height;
+    }
 }
