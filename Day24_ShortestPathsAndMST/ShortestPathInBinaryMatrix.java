@@ -65,5 +65,7 @@ public class ShortestPathInBinaryMatrix {
         assert shortestPathBinaryMatrixAStar(g1) == 2 : "A* 2x2 failed";
         int[][] g2 = {{0, 0, 0}, {1, 1, 0}, {1, 1, 0}};
         assert shortestPathBinaryMatrixAStar(g2) == 4 : "A* 3x3 failed";
+        assert shortestPathBinaryMatrixAStar(new int[][]{{1, 0}, {0, 0}}) == -1 : "Blocked start";
+        assert shortestPathBinaryMatrixAStar(new int[][]{{0}}) == 1 : "Single clear cell";
     }
 }
