@@ -2,6 +2,13 @@ package Day24_ShortestPathsAndMST;
 
 import java.util.*;
 
+/**
+ * LeetCode 1135: Connecting Cities With Minimum Cost
+ *
+ * Complexity:
+ * - Kruskal's MST: O(E log E) time, O(V) DSU space.
+ * - Prim's Min-Heap MST: O(E log V) time, O(V + E) space.
+ */
 public class ConnectingCitiesWithMinimumCost {
 
     public static int minimumCostKruskal(int n, int[][] connections) {
@@ -64,5 +71,7 @@ public class ConnectingCitiesWithMinimumCost {
         assert minimumCostPrim(3, c1) == 6 : "Prim failed";
         assert minimumCostPrim(4, new int[][]{{1, 2, 3}, {3, 4, 4}}) == -1 : "Disconnected MST returns -1";
         assert minimumCostPrim(1, new int[][]{}) == 0 : "Single city cost 0";
+
+        System.out.println("Execution completed successfully for ConnectingCitiesWithMinimumCost.");
     }
 }
