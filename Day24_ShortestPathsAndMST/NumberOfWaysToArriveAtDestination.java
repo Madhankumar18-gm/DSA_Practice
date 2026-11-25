@@ -41,8 +41,35 @@ public class NumberOfWaysToArriveAtDestination {
         return (int) ways[n - 1];
     }
 
+    public static long shortestTime(int n, int[][] roads) {
+        if (n <= 1) return 0;
+        List<List<int[]>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        for (int[] r : roads) {
+            adj.get(r[0]).add(new int[]{r[1], r[2]});
+            adj.get(r[1]).add(new int[]{r[0], r[2]});
+        }
+        long[] dist = new long[n];
+        Arrays.fill(dist, Long.MAX_VALUE);
+        dist[0] = 0;
+        PriorityQueue<long[]> pq = new PriorityQueue<>((a, b) -> Long.compare(a[0], b[0]));
+        pq.offer(new long[]{0L, 0});
+        while (!pq.isEmpty()) {
+            long[] cur = pq.poll();
+            if (cur[0] > dist[(int) cur[1]]) continue;
+            for (int[] e : adj.get((int) cur[1])) {
+                if (cur[0] + e[1] < dist[e[0]]) {
+                    dist[e[0]] = cur[0] + e[1];
+                    pq.offer(new long[]{dist[e[0]], e[0]});
+                }
+            }
+        }
+        return dist[n - 1];
+    }
+
     public static void main(String[] args) {
         int[][] r1 = {{0,6,7},{0,1,2},{1,2,3},{1,3,3},{6,3,3},{3,5,1},{6,5,1},{2,5,1},{0,4,5},{4,6,2}};
         assert countPathsDijkstra(7, r1) == 4 : "Ways count failed";
+        assert shortestTime(7, r1) == 7 : "Shortest time should be 7";
     }
 }
