@@ -68,5 +68,7 @@ public class MinCostToConnectAllPoints {
         assert minCostPrim(p1) == 20 : "Prim failed";
         int[][] p2 = {{3, 12}, {-2, 5}, {-4, 1}};
         assert minCostPrim(p2) == 18 : "3-point MST failed";
+        assert minCostPrim(new int[][]{{0, 0}}) == 0 : "Single point";
+        assert minCostPrim(null) == 0 : "Null input";
     }
 }
