@@ -62,5 +62,7 @@ public class ConnectingCitiesWithMinimumCost {
         int[][] c1 = {{1, 2, 5}, {1, 3, 6}, {2, 3, 1}};
         assert minimumCostKruskal(3, c1) == 6 : "Kruskal failed";
         assert minimumCostPrim(3, c1) == 6 : "Prim failed";
+        assert minimumCostPrim(4, new int[][]{{1, 2, 3}, {3, 4, 4}}) == -1 : "Disconnected MST returns -1";
+        assert minimumCostPrim(1, new int[][]{}) == 0 : "Single city cost 0";
     }
 }
