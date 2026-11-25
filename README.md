@@ -6,8 +6,8 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 
 ## 📊 Repository Summary
 
-- **Total Problems Solved**: `201 Problems`
-- **Total Git Commits**: `1,729+ Commits`
+- **Total Problems Solved**: `210 Problems`
+- **Total Git Commits**: `1,789+ Commits`
 - **Primary Language**: `Java 17+`
 - **Remote Repository**: [GitHub - DSA_Practice](https://github.com/Madhankumar18-gm/DSA_Practice.git)
 
@@ -38,6 +38,7 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 - [x] **Day 21 - Binary Search & Advanced Sorting** (Rotated Array Search, Bounds, 2D Matrix, Peak Element, Bananas Binary Search on Answer, Ship Capacity, Median Two Sorted Arrays, Inversion Count, Dutch National Flag) — `9 Problems` | `60 Commits`
 - [x] **Day 22 - Sliding Window & Two Pointers** (Minimum Window Substring, Character Replacement, Permutation in String, Fruit Into Baskets, Max Consecutive Ones III, Subarrays with K Distinct, Container With Most Water, 3Sum, Longest Subarray Sum <= K) — `9 Problems` | `60 Commits`
 - [x] **Day 23 - Topological Sort & Directed Acyclic Graphs** (Course Schedule II, Alien Dictionary, Eventual Safe States, Minimum Height Trees, Parallel Courses, Longest Increasing Path Matrix, Sequence Reconstruction, All Ancestors DAG, Loud and Rich) — `9 Problems` | `60 Commits`
+- [x] **Day 24 - Shortest Path Algorithms & Minimum Spanning Tree** (Path With Minimum Effort, Cheapest Flights Within K Stops, Find City With Smallest Neighbors (Floyd-Warshall), Min Cost Connect All Points (Prim/Kruskal), Swim in Rising Water, Path With Max Probability, Shortest Path Binary Matrix, Ways to Arrive at Destination, Connecting Cities Minimum Cost) — `9 Problems` | `60 Commits`
 
 ---
 
@@ -136,6 +137,17 @@ DSA Practice/
 │   ├── SequenceReconstruction.java
 │   ├── AllAncestorsOfNodeInDAG.java
 │   └── LoudAndRich.java
+│
+├── Day24_ShortestPathsAndMST/         # Topic Folder Day 24 (9 problems)
+│   ├── PathWithMinimumEffort.java
+│   ├── CheapestFlightsWithinKStops.java
+│   ├── FindCityWithSmallestNeighbors.java
+│   ├── MinCostToConnectAllPoints.java
+│   ├── SwimInRisingWater.java
+│   ├── PathWithMaximumProbability.java
+│   ├── ShortestPathInBinaryMatrix.java
+│   ├── NumberOfWaysToArriveAtDestination.java
+│   └── ConnectingCitiesWithMinimumCost.java
 │
 ├── LeetCode/                            # Daily Date Folders for LeetCode Problems
 │   ├── 2026-09-22/                      # 2026-09-22 Daily Log (7 problems)
@@ -426,6 +438,21 @@ DSA Practice/
 | 199 | Sequence Reconstruction | [LeetCode #444](https://leetcode.com/problems/sequence-reconstruction/) | Unique Topological Order Check | $O(V + E)$ | $O(V + E)$ | [`SequenceReconstruction.java`](./Day23_TopologicalSortAndDAG/SequenceReconstruction.java) |
 | 200 | All Ancestors of a Node in a Directed Acyclic Graph | [LeetCode #2192](https://leetcode.com/problems/all-ancestors-of-a-node-in-a-directed-acyclic-graph/) | DFS Propagation & Topo Sort Sets | $O(V \cdot (V + E))$ | $O(V + E)$ | [`AllAncestorsOfNodeInDAG.java`](./Day23_TopologicalSortAndDAG/AllAncestorsOfNodeInDAG.java) |
 | 201 | Loud and Rich | [LeetCode #851](https://leetcode.com/problems/loud-and-rich/) | DAG Minimum Propagation (DFS & Kahn's) | $O(N + E)$ | $O(N + E)$ | [`LoudAndRich.java`](./Day23_TopologicalSortAndDAG/LoudAndRich.java) |
+
+---
+
+### Day 24: Shortest Path Algorithms & Minimum Spanning Tree (2026-11-25)
+| # | Problem Name | LeetCode Link | Topic Tag | Time | Space | Solution Code |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 202 | Path With Minimum Effort | [LeetCode #1631](https://leetcode.com/problems/path-with-minimum-effort/) | Dijkstra's Min-Max / Binary Search + BFS | $O(M \cdot N \log(M \cdot N))$ | $O(M \cdot N)$ | [`PathWithMinimumEffort.java`](./Day24_ShortestPathsAndMST/PathWithMinimumEffort.java) |
+| 203 | Cheapest Flights Within K Stops | [LeetCode #787](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Bellman-Ford & Bounded BFS | $O(K \cdot E)$ | $O(V + E)$ | [`CheapestFlightsWithinKStops.java`](./Day24_ShortestPathsAndMST/CheapestFlightsWithinKStops.java) |
+| 204 | Find the City With the Smallest Number of Neighbors | [LeetCode #1334](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/) | Floyd-Warshall All-Pairs Shortest Path | $O(N^3)$ | $O(N^2)$ | [`FindCityWithSmallestNeighbors.java`](./Day24_ShortestPathsAndMST/FindCityWithSmallestNeighbors.java) |
+| 205 | Min Cost to Connect All Points | [LeetCode #1584](https://leetcode.com/problems/min-cost-to-connect-all-points/) | Prim's & Kruskal's MST | $O(N^2)$ | $O(N)$ | [`MinCostToConnectAllPoints.java`](./Day24_ShortestPathsAndMST/MinCostToConnectAllPoints.java) |
+| 206 | Swim in Rising Water | [LeetCode #778](https://leetcode.com/problems/swim-in-rising-water/) | Dijkstra Min-Heap / Binary Search DFS | $O(N^2 \log N)$ | $O(N^2)$ | [`SwimInRisingWater.java`](./Day24_ShortestPathsAndMST/SwimInRisingWater.java) |
+| 207 | Path with Maximum Probability | [LeetCode #1514](https://leetcode.com/problems/path-with-maximum-probability/) | Bellman-Ford & Max-Heap Dijkstra | $O(E \log V)$ | $O(V + E)$ | [`PathWithMaximumProbability.java`](./Day24_ShortestPathsAndMST/PathWithMaximumProbability.java) |
+| 208 | Shortest Path in Binary Matrix | [LeetCode #1091](https://leetcode.com/problems/shortest-path-in-binary-matrix/) | 8-Directional Grid BFS | $O(N^2)$ | $O(N^2)$ | [`ShortestPathInBinaryMatrix.java`](./Day24_ShortestPathsAndMST/ShortestPathInBinaryMatrix.java) |
+| 209 | Number of Ways to Arrive at Destination | [LeetCode #1976](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/) | Dijkstra Shortest Path Counting | $O(E \log V)$ | $O(V + E)$ | [`NumberOfWaysToArriveAtDestination.java`](./Day24_ShortestPathsAndMST/NumberOfWaysToArriveAtDestination.java) |
+| 210 | Connecting Cities With Minimum Cost | [LeetCode #1135](https://leetcode.com/problems/connecting-cities-with-minimum-cost/) | Kruskal's & Prim's MST | $O(E \log E)$ | $O(V + E)$ | [`ConnectingCitiesWithMinimumCost.java`](./Day24_ShortestPathsAndMST/ConnectingCitiesWithMinimumCost.java) |
 
 ---
 
