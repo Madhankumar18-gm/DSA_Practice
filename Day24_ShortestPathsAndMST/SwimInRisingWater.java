@@ -32,4 +32,9 @@ public class SwimInRisingWater {
         }
         return false;
     }
+
+    public static void main(String[] args) {
+        int[][] g1 = {{0, 2}, {1, 3}};
+        assert swimInWaterBinarySearch(g1) == 3 : "Binary search failed";
+    }
 }
