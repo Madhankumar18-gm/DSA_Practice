@@ -36,4 +36,9 @@ public class MinCostToConnectAllPoints {
         }
         return i;
     }
+
+    public static void main(String[] args) {
+        int[][] p1 = {{0, 0}, {2, 2}, {3, 10}, {5, 2}, {7, 0}};
+        assert minCostKruskal(p1) == 20 : "Kruskal failed";
+    }
 }
