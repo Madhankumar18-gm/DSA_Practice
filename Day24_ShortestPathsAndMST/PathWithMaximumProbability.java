@@ -60,5 +60,6 @@ public class PathWithMaximumProbability {
         double[] p1 = {0.5, 0.5, 0.2};
         assert Math.abs(maxProbabilityBellmanFord(3, e1, p1, 0, 2) - 0.25) < 1e-6 : "BF failed";
         assert Math.abs(maxProbabilityDijkstra(3, e1, p1, 0, 2) - 0.25) < 1e-6 : "Dijkstra failed";
+        assert maxProbabilityDijkstra(3, new int[][]{{0, 1}}, new double[]{0.5}, 0, 2) == 0.0 : "Unreachable";
     }
 }
