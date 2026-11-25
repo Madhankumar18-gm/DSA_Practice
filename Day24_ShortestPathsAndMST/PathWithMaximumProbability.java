@@ -25,4 +25,10 @@ public class PathWithMaximumProbability {
         }
         return prob[end];
     }
+
+    public static void main(String[] args) {
+        int[][] e1 = {{0, 1}, {1, 2}, {0, 2}};
+        double[] p1 = {0.5, 0.5, 0.2};
+        assert Math.abs(maxProbabilityBellmanFord(3, e1, p1, 0, 2) - 0.25) < 1e-6 : "BF failed";
+    }
 }
