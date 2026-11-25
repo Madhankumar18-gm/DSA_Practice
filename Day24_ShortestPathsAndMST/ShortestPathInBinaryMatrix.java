@@ -2,6 +2,13 @@ package Day24_ShortestPathsAndMST;
 
 import java.util.*;
 
+/**
+ * LeetCode 1091: Shortest Path in Binary Matrix
+ *
+ * Complexity:
+ * - Standard 8-Directional BFS: O(N^2) time, O(N^2) space.
+ * - A* Chebyshev Heuristic Search: Faster practical exploration on open grids.
+ */
 public class ShortestPathInBinaryMatrix {
 
     private static final int[][] DIRS8 = {
@@ -67,5 +74,7 @@ public class ShortestPathInBinaryMatrix {
         assert shortestPathBinaryMatrixAStar(g2) == 4 : "A* 3x3 failed";
         assert shortestPathBinaryMatrixAStar(new int[][]{{1, 0}, {0, 0}}) == -1 : "Blocked start";
         assert shortestPathBinaryMatrixAStar(new int[][]{{0}}) == 1 : "Single clear cell";
+
+        System.out.println("Execution completed successfully for ShortestPathInBinaryMatrix.");
     }
 }
