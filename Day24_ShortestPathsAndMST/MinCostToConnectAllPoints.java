@@ -37,6 +37,31 @@ public class MinCostToConnectAllPoints {
         return i;
     }
 
+    public static int minCostPrim(int[][] points) {
+        if (points == null || points.length <= 1) return 0;
+        int n = points.length;
+        boolean[] inMST = new boolean[n];
+        int[] minDist = new int[n];
+        Arrays.fill(minDist, Integer.MAX_VALUE);
+        minDist[0] = 0;
+        int totalCost = 0;
+        for (int iter = 0; iter < n; iter++) {
+            int u = -1;
+            for (int i = 0; i < n; i++) {
+                if (!inMST[i] && (u == -1 || minDist[i] < minDist[u])) u = i;
+            }
+            inMST[u] = true;
+            totalCost += minDist[u];
+            for (int v = 0; v < n; v++) {
+                if (!inMST[v]) {
+                    int w = Math.abs(points[u][0] - points[v][0]) + Math.abs(points[u][1] - points[v][1]);
+                    minDist[v] = Math.min(minDist[v], w);
+                }
+            }
+        }
+        return totalCost;
+    }
+
     public static void main(String[] args) {
         int[][] p1 = {{0, 0}, {2, 2}, {3, 10}, {5, 2}, {7, 0}};
         assert minCostKruskal(p1) == 20 : "Kruskal failed";
