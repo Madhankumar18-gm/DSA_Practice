@@ -2,6 +2,12 @@ package Day24_ShortestPathsAndMST;
 
 import java.util.*;
 
+/**
+ * LeetCode 1976: Number of Ways to Arrive at Destination
+ *
+ * Complexity:
+ * - Dijkstra Shortest Distance + Path DP: O(E log V) time, O(V + E) space.
+ */
 public class NumberOfWaysToArriveAtDestination {
 
     private static final int MOD = 1_000_000_007;
@@ -73,5 +79,7 @@ public class NumberOfWaysToArriveAtDestination {
         assert shortestTime(7, r1) == 7 : "Shortest time should be 7";
         assert countPathsDijkstra(2, new int[][]{{0, 1, 10}}) == 1 : "Two nodes";
         assert countPathsDijkstra(1, new int[][]{}) == 1 : "Single node";
+
+        System.out.println("Execution completed successfully for NumberOfWaysToArriveAtDestination.");
     }
 }
