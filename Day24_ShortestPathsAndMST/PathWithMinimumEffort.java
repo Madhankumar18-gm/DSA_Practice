@@ -76,5 +76,7 @@ public class PathWithMinimumEffort {
         assert minimumEffortDijkstra(h1) == 2 : "Dijkstra failed";
         int[][] h2 = {{1, 2, 1, 1, 1}, {1, 2, 1, 2, 1}, {1, 2, 1, 2, 1}, {1, 2, 1, 2, 1}, {1, 1, 1, 2, 1}};
         assert minimumEffortDijkstra(h2) == 0 : "Zero effort path failed";
+        assert minimumEffortDijkstra(new int[][]{{7}}) == 0 : "1x1 grid";
+        assert minimumEffortDijkstra(null) == 0 : "Null grid";
     }
 }
