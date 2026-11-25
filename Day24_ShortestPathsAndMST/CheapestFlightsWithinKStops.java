@@ -52,5 +52,7 @@ public class CheapestFlightsWithinKStops {
         assert findCheapestPriceBellmanFord(4, f1, 0, 3, 1) == 700 : "BF 1 stop failed";
         assert findCheapestPriceBFS(4, f1, 0, 3, 1) == 700 : "BFS 1 stop failed";
         assert findCheapestPriceBFS(4, f1, 0, 3, 2) == 400 : "BFS 2 stops failed";
+        assert findCheapestPriceBFS(3, new int[][]{{0, 1, 100}}, 0, 2, 1) == -1 : "Unreachable";
+        assert findCheapestPriceBFS(2, new int[][]{{0, 1, 50}}, 0, 0, 0) == 0 : "Same source and dest";
     }
 }
