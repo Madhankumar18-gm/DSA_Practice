@@ -29,4 +29,9 @@ public class ShortestPathInBinaryMatrix {
         }
         return -1;
     }
+
+    public static void main(String[] args) {
+        int[][] g1 = {{0, 1}, {1, 0}};
+        assert shortestPathBinaryMatrixBFS(g1) == 2 : "BFS 2x2 failed";
+    }
 }
