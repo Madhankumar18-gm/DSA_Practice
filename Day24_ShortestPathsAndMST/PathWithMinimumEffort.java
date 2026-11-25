@@ -43,6 +43,33 @@ public class PathWithMinimumEffort {
         return false;
     }
 
+    public static int minimumEffortDijkstra(int[][] heights) {
+        if (heights == null || heights.length == 0) return 0;
+        int m = heights.length, n = heights[0].length;
+        int[][] dist = new int[m][n];
+        for (int[] row : dist) Arrays.fill(row, Integer.MAX_VALUE);
+        dist[0][0] = 0;
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
+        pq.offer(new int[]{0, 0, 0});
+        while (!pq.isEmpty()) {
+            int[] cur = pq.poll();
+            int eff = cur[0], r = cur[1], c = cur[2];
+            if (eff > dist[r][c]) continue;
+            if (r == m - 1 && c == n - 1) return eff;
+            for (int[] d : DIRS) {
+                int nr = r + d[0], nc = c + d[1];
+                if (nr >= 0 && nr < m && nc >= 0 && nc < n) {
+                    int nextEff = Math.max(eff, Math.abs(heights[nr][nc] - heights[r][c]));
+                    if (nextEff < dist[nr][nc]) {
+                        dist[nr][nc] = nextEff;
+                        pq.offer(new int[]{nextEff, nr, nc});
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+
     public static void main(String[] args) {
         int[][] h1 = {{1, 2, 2}, {3, 8, 2}, {5, 3, 5}};
         assert minimumEffortBinarySearch(h1) == 2 : "Binary search failed";
