@@ -30,8 +30,40 @@ public class ShortestPathInBinaryMatrix {
         return -1;
     }
 
+    public static int shortestPathBinaryMatrixAStar(int[][] grid) {
+        if (grid == null || grid.length == 0) return -1;
+        int n = grid.length;
+        if (grid[0][0] == 1 || grid[n - 1][n - 1] == 1) return -1;
+        int[][] bestDist = new int[n][n];
+        for (int[] row : bestDist) Arrays.fill(row, Integer.MAX_VALUE);
+        bestDist[0][0] = 1;
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[3], b[3]));
+        pq.offer(new int[]{0, 0, 1, 1 + Math.max(n - 1, n - 1)});
+        while (!pq.isEmpty()) {
+            int[] cur = pq.poll();
+            int r = cur[0], c = cur[1], dist = cur[2];
+            if (r == n - 1 && c == n - 1) return dist;
+            if (dist > bestDist[r][c]) continue;
+            for (int[] d : DIRS8) {
+                int nr = r + d[0], nc = c + d[1];
+                if (nr >= 0 && nr < n && nc >= 0 && nc < n && grid[nr][nc] == 0) {
+                    int nd = dist + 1;
+                    if (nd < bestDist[nr][nc]) {
+                        bestDist[nr][nc] = nd;
+                        int h = Math.max(n - 1 - nr, n - 1 - nc);
+                        pq.offer(new int[]{nr, nc, nd, nd + h});
+                    }
+                }
+            }
+        }
+        return -1;
+    }
+
     public static void main(String[] args) {
         int[][] g1 = {{0, 1}, {1, 0}};
         assert shortestPathBinaryMatrixBFS(g1) == 2 : "BFS 2x2 failed";
+        assert shortestPathBinaryMatrixAStar(g1) == 2 : "A* 2x2 failed";
+        int[][] g2 = {{0, 0, 0}, {1, 1, 0}, {1, 1, 0}};
+        assert shortestPathBinaryMatrixAStar(g2) == 4 : "A* 3x3 failed";
     }
 }
