@@ -30,4 +30,9 @@ public class ConnectingCitiesWithMinimumCost {
         }
         return i;
     }
+
+    public static void main(String[] args) {
+        int[][] c1 = {{1, 2, 5}, {1, 3, 6}, {2, 3, 1}};
+        assert minimumCostKruskal(3, c1) == 6 : "Kruskal failed";
+    }
 }
