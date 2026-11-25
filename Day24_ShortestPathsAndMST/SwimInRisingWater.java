@@ -33,6 +33,30 @@ public class SwimInRisingWater {
         return false;
     }
 
+    public static int swimInWaterDijkstra(int[][] grid) {
+        if (grid == null || grid.length == 0) return 0;
+        int n = grid.length;
+        boolean[][] vis = new boolean[n][n];
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
+        pq.offer(new int[]{grid[0][0], 0, 0});
+        vis[0][0] = true;
+        int maxTime = 0;
+        while (!pq.isEmpty()) {
+            int[] cur = pq.poll();
+            maxTime = Math.max(maxTime, cur[0]);
+            int r = cur[1], c = cur[2];
+            if (r == n - 1 && c == n - 1) return maxTime;
+            for (int[] d : DIRS) {
+                int nr = r + d[0], nc = c + d[1];
+                if (nr >= 0 && nr < n && nc >= 0 && nc < n && !vis[nr][nc]) {
+                    vis[nr][nc] = true;
+                    pq.offer(new int[]{grid[nr][nc], nr, nc});
+                }
+            }
+        }
+        return maxTime;
+    }
+
     public static void main(String[] args) {
         int[][] g1 = {{0, 2}, {1, 3}};
         assert swimInWaterBinarySearch(g1) == 3 : "Binary search failed";
