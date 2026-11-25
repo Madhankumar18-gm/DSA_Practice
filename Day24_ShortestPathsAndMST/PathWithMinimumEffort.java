@@ -2,6 +2,13 @@ package Day24_ShortestPathsAndMST;
 
 import java.util.*;
 
+/**
+ * LeetCode 1631: Path With Minimum Effort
+ *
+ * Complexity:
+ * - Binary Search + BFS: O(M * N * log(MaxHeight)) time.
+ * - Dijkstra's Min-Max PriorityQueue: O(M * N * log(M * N)) time, O(M * N) space.
+ */
 public class PathWithMinimumEffort {
 
     private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
@@ -78,5 +85,7 @@ public class PathWithMinimumEffort {
         assert minimumEffortDijkstra(h2) == 0 : "Zero effort path failed";
         assert minimumEffortDijkstra(new int[][]{{7}}) == 0 : "1x1 grid";
         assert minimumEffortDijkstra(null) == 0 : "Null grid";
+
+        System.out.println("Execution completed successfully for PathWithMinimumEffort.");
     }
 }
