@@ -86,5 +86,6 @@ public class FindCityWithSmallestNeighbors {
         assert findTheCityDijkstra(4, e1, 4) == 3 : "Dijkstra failed";
         int[][] e2 = {{0, 1, 2}, {0, 4, 8}, {1, 2, 3}, {1, 4, 2}, {2, 3, 1}, {3, 4, 1}};
         assert findTheCityDijkstra(5, e2, 2) == 0 : "5 cities failed";
+        assert findTheCityDijkstra(2, new int[][]{}, 5) == 1 : "Tie break selects largest city index";
     }
 }
