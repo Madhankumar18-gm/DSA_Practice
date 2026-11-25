@@ -2,6 +2,13 @@ package Day24_ShortestPathsAndMST;
 
 import java.util.*;
 
+/**
+ * LeetCode 1334: Find the City With the Smallest Number of Neighbors at a Threshold Distance
+ *
+ * Complexity:
+ * - Floyd-Warshall All-Pairs: O(N^3) time, O(N^2) space.
+ * - Repeated Dijkstra: O(N * E log N) time, O(N + E) space.
+ */
 public class FindCityWithSmallestNeighbors {
 
     public static int findTheCityFloydWarshall(int n, int[][] edges, int distanceThreshold) {
@@ -87,5 +94,7 @@ public class FindCityWithSmallestNeighbors {
         int[][] e2 = {{0, 1, 2}, {0, 4, 8}, {1, 2, 3}, {1, 4, 2}, {2, 3, 1}, {3, 4, 1}};
         assert findTheCityDijkstra(5, e2, 2) == 0 : "5 cities failed";
         assert findTheCityDijkstra(2, new int[][]{}, 5) == 1 : "Tie break selects largest city index";
+
+        System.out.println("Execution completed successfully for FindCityWithSmallestNeighbors.");
     }
 }
