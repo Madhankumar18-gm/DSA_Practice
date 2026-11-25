@@ -2,6 +2,13 @@ package Day24_ShortestPathsAndMST;
 
 import java.util.*;
 
+/**
+ * LeetCode 787: Cheapest Flights Within K Stops
+ *
+ * Complexity:
+ * - Bellman-Ford (K+1 Iterations): O(K * E) time, O(V) space.
+ * - Level-Bounded BFS Relaxation: O(K * E) time, O(V + E) space.
+ */
 public class CheapestFlightsWithinKStops {
 
     public static int findCheapestPriceBellmanFord(int n, int[][] flights, int src, int dst, int k) {
@@ -54,5 +61,7 @@ public class CheapestFlightsWithinKStops {
         assert findCheapestPriceBFS(4, f1, 0, 3, 2) == 400 : "BFS 2 stops failed";
         assert findCheapestPriceBFS(3, new int[][]{{0, 1, 100}}, 0, 2, 1) == -1 : "Unreachable";
         assert findCheapestPriceBFS(2, new int[][]{{0, 1, 50}}, 0, 0, 0) == 0 : "Same source and dest";
+
+        System.out.println("Execution completed successfully for CheapestFlightsWithinKStops.");
     }
 }
