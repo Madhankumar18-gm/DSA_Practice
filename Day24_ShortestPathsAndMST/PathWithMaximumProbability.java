@@ -2,6 +2,13 @@ package Day24_ShortestPathsAndMST;
 
 import java.util.*;
 
+/**
+ * LeetCode 1514: Path with Maximum Probability
+ *
+ * Complexity:
+ * - Bellman-Ford Relaxation: O(V * E) time, O(V) space.
+ * - Max-Heap Dijkstra: O(E log V) time, O(V + E) space.
+ */
 public class PathWithMaximumProbability {
 
     public static double maxProbabilityBellmanFord(int n, int[][] edges, double[] succProb, int start, int end) {
@@ -61,5 +68,7 @@ public class PathWithMaximumProbability {
         assert Math.abs(maxProbabilityBellmanFord(3, e1, p1, 0, 2) - 0.25) < 1e-6 : "BF failed";
         assert Math.abs(maxProbabilityDijkstra(3, e1, p1, 0, 2) - 0.25) < 1e-6 : "Dijkstra failed";
         assert maxProbabilityDijkstra(3, new int[][]{{0, 1}}, new double[]{0.5}, 0, 2) == 0.0 : "Unreachable";
+
+        System.out.println("Execution completed successfully for PathWithMaximumProbability.");
     }
 }
