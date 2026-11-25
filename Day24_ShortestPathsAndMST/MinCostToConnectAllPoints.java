@@ -65,5 +65,8 @@ public class MinCostToConnectAllPoints {
     public static void main(String[] args) {
         int[][] p1 = {{0, 0}, {2, 2}, {3, 10}, {5, 2}, {7, 0}};
         assert minCostKruskal(p1) == 20 : "Kruskal failed";
+        assert minCostPrim(p1) == 20 : "Prim failed";
+        int[][] p2 = {{3, 12}, {-2, 5}, {-4, 1}};
+        assert minCostPrim(p2) == 18 : "3-point MST failed";
     }
 }
