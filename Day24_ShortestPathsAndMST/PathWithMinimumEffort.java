@@ -73,5 +73,8 @@ public class PathWithMinimumEffort {
     public static void main(String[] args) {
         int[][] h1 = {{1, 2, 2}, {3, 8, 2}, {5, 3, 5}};
         assert minimumEffortBinarySearch(h1) == 2 : "Binary search failed";
+        assert minimumEffortDijkstra(h1) == 2 : "Dijkstra failed";
+        int[][] h2 = {{1, 2, 1, 1, 1}, {1, 2, 1, 2, 1}, {1, 2, 1, 2, 1}, {1, 2, 1, 2, 1}, {1, 1, 1, 2, 1}};
+        assert minimumEffortDijkstra(h2) == 0 : "Zero effort path failed";
     }
 }
