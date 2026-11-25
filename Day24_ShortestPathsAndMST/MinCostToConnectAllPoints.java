@@ -2,6 +2,13 @@ package Day24_ShortestPathsAndMST;
 
 import java.util.*;
 
+/**
+ * LeetCode 1584: Min Cost to Connect All Points
+ *
+ * Complexity:
+ * - Kruskal's MST + DSU: O(N^2 log N) time, O(N^2) space.
+ * - Prim's MST Dense Optimized: O(N^2) time, O(N) space.
+ */
 public class MinCostToConnectAllPoints {
 
     public static int minCostKruskal(int[][] points) {
@@ -70,5 +77,7 @@ public class MinCostToConnectAllPoints {
         assert minCostPrim(p2) == 18 : "3-point MST failed";
         assert minCostPrim(new int[][]{{0, 0}}) == 0 : "Single point";
         assert minCostPrim(null) == 0 : "Null input";
+
+        System.out.println("Execution completed successfully for MinCostToConnectAllPoints.");
     }
 }
