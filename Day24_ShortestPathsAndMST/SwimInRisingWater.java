@@ -2,6 +2,13 @@ package Day24_ShortestPathsAndMST;
 
 import java.util.*;
 
+/**
+ * LeetCode 778: Swim in Rising Water
+ *
+ * Complexity:
+ * - Binary Search + DFS: O(N^2 log N) time, O(N^2) space.
+ * - Min-Heap Dijkstra: O(N^2 log N) time, O(N^2) space.
+ */
 public class SwimInRisingWater {
 
     private static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
@@ -65,5 +72,7 @@ public class SwimInRisingWater {
         assert swimInWaterDijkstra(g2) == 16 : "Snake grid failed";
         assert swimInWaterDijkstra(new int[][]{{0}}) == 0 : "1x1 grid";
         assert swimInWaterDijkstra(null) == 0 : "Null grid";
+
+        System.out.println("Execution completed successfully for SwimInRisingWater.");
     }
 }
