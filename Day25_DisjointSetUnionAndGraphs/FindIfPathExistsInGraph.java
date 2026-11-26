@@ -2,6 +2,13 @@ package Day25_DisjointSetUnionAndGraphs;
 
 import java.util.*;
 
+/**
+ * LeetCode 1971: Find if Path Exists in Graph
+ *
+ * Complexity:
+ * - BFS Queue Traversal: O(V + E) time, O(V + E) space.
+ * - Disjoint Set Union: O(E * alpha(V)) time, O(V) space.
+ */
 public class FindIfPathExistsInGraph {
 
     public static boolean validPathBFS(int n, int[][] edges, int source, int destination) {
@@ -49,5 +56,7 @@ public class FindIfPathExistsInGraph {
         assert validPathBFS(3, new int[][]{{0, 1}, {1, 2}, {2, 0}}, 0, 2) : "BFS failed";
         assert !validPathDSU(6, new int[][]{{0,1},{0,2},{3,5},{5,4},{4,3}}, 0, 5) : "Disconnected failed";
         assert validPathDSU(1, new int[][]{}, 0, 0) : "Same source and dest";
+
+        System.out.println("Execution completed successfully for FindIfPathExistsInGraph.");
     }
 }
