@@ -24,4 +24,9 @@ public class RedundantConnection {
         }
         return false;
     }
+
+    public static void main(String[] args) {
+        int[][] e1 = {{1, 2}, {1, 3}, {2, 3}};
+        assert Arrays.equals(findRedundantConnectionDFS(e1), new int[]{2, 3}) : "DFS failed";
+    }
 }
