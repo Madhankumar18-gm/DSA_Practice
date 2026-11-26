@@ -34,11 +34,48 @@ public class EvaluateDivision {
         return -1.0;
     }
 
+    public static double[] calcEquationBFS(List<List<String>> equations, double[] values, List<List<String>> queries) {
+        Map<String, Map<String, Double>> graph = new HashMap<>();
+        for (int i = 0; i < equations.size(); i++) {
+            String u = equations.get(i).get(0), v = equations.get(i).get(1);
+            double w = values[i];
+            graph.computeIfAbsent(u, k -> new HashMap<>()).put(v, w);
+            graph.computeIfAbsent(v, k -> new HashMap<>()).put(u, 1.0 / w);
+        }
+        double[] ans = new double[queries.size()];
+        for (int i = 0; i < queries.size(); i++) {
+            ans[i] = bfsRatio(queries.get(i).get(0), queries.get(i).get(1), graph);
+        }
+        return ans;
+    }
+
+    private static double bfsRatio(String src, String dst, Map<String, Map<String, Double>> g) {
+        if (!g.containsKey(src) || !g.containsKey(dst)) return -1.0;
+        Queue<String> nq = new ArrayDeque<>();
+        Queue<Double> pq = new ArrayDeque<>();
+        Set<String> vis = new HashSet<>();
+        nq.offer(src); pq.offer(1.0); vis.add(src);
+        while (!nq.isEmpty()) {
+            String u = nq.poll();
+            double p = pq.poll();
+            if (u.equals(dst)) return p;
+            for (Map.Entry<String, Double> e : g.get(u).entrySet()) {
+                if (vis.add(e.getKey())) {
+                    nq.offer(e.getKey());
+                    pq.offer(p * e.getValue());
+                }
+            }
+        }
+        return -1.0;
+    }
+
     public static void main(String[] args) {
         List<List<String>> eq = Arrays.asList(Arrays.asList("a", "b"), Arrays.asList("b", "c"));
         double[] val = {2.0, 3.0};
         List<List<String>> q = Arrays.asList(Arrays.asList("a", "c"), Arrays.asList("b", "a"), Arrays.asList("a", "e"));
         double[] res1 = calcEquationDFS(eq, val, q);
         assert Math.abs(res1[0] - 6.0) < 1e-6 && res1[2] == -1.0 : "DFS failed";
+        double[] res2 = calcEquationBFS(eq, val, q);
+        assert Math.abs(res2[0] - 6.0) < 1e-6 && Math.abs(res2[1] - 0.5) < 1e-6 : "BFS failed";
     }
 }
