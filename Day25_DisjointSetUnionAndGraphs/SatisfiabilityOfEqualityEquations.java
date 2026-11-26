@@ -2,6 +2,13 @@ package Day25_DisjointSetUnionAndGraphs;
 
 import java.util.*;
 
+/**
+ * LeetCode 990: Satisfiability of Equality Equations
+ *
+ * Complexity:
+ * - Graph DFS Component Coloring: O(N + 26) time.
+ * - 26-Variable Disjoint Set Union: O(N * alpha(26)) = O(N) time, O(1) space.
+ */
 public class SatisfiabilityOfEqualityEquations {
 
     public static boolean equationsPossibleDFS(String[] equations) {
@@ -63,5 +70,7 @@ public class SatisfiabilityOfEqualityEquations {
         assert !equationsPossibleDSU(new String[]{"a==b", "b==c", "a!=c"}) : "Transitive contradiction";
         assert !equationsPossibleDSU(new String[]{"a!=a"}) : "Self inequality false";
         assert equationsPossibleDSU(new String[]{"c==c"}) : "Self equality true";
+
+        System.out.println("Execution completed successfully for SatisfiabilityOfEqualityEquations.");
     }
 }
