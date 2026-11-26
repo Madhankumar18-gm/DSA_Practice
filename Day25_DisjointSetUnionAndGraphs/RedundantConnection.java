@@ -25,6 +25,31 @@ public class RedundantConnection {
         return false;
     }
 
+    public static int[] findRedundantConnectionDSU(int[][] edges) {
+        int n = edges.length;
+        int[] parent = new int[n + 1];
+        int[] rank = new int[n + 1];
+        for (int i = 1; i <= n; i++) parent[i] = i;
+        for (int[] e : edges) {
+            if (!union(parent, rank, e[0], e[1])) return e;
+        }
+        return new int[0];
+    }
+
+    private static int find(int[] p, int x) {
+        if (p[x] != x) p[x] = find(p, p[x]);
+        return p[x];
+    }
+
+    private static boolean union(int[] p, int[] rank, int a, int b) {
+        int ra = find(p, a), rb = find(p, b);
+        if (ra == rb) return false;
+        if (rank[ra] < rank[rb]) p[ra] = rb;
+        else if (rank[rb] < rank[ra]) p[rb] = ra;
+        else { p[rb] = ra; rank[ra]++; }
+        return true;
+    }
+
     public static void main(String[] args) {
         int[][] e1 = {{1, 2}, {1, 3}, {2, 3}};
         assert Arrays.equals(findRedundantConnectionDFS(e1), new int[]{2, 3}) : "DFS failed";
