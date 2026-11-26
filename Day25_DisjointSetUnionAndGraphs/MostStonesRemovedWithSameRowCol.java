@@ -54,5 +54,8 @@ public class MostStonesRemovedWithSameRowCol {
     public static void main(String[] args) {
         int[][] s1 = {{0,0},{0,1},{1,0},{1,2},{2,1},{2,2}};
         assert removeStonesDFS(s1) == 5 : "DFS failed";
+        assert removeStonesDSU(s1) == 5 : "DSU failed";
+        int[][] s2 = {{0,0},{0,2},{1,1},{2,0},{2,2}};
+        assert removeStonesDSU(s2) == 3 : "5 stones 2 components";
     }
 }
