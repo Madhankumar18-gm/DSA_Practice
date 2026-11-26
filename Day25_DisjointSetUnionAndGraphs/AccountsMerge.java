@@ -2,6 +2,13 @@ package Day25_DisjointSetUnionAndGraphs;
 
 import java.util.*;
 
+/**
+ * LeetCode 721: Accounts Merge
+ *
+ * Complexity:
+ * - DFS Bipartite Email Graph: O(N * K log(N * K)) time.
+ * - DSU Email Ownership Merging: O(N * K * alpha(N) + N * K log(N * K)) time, O(N * K) space.
+ */
 public class AccountsMerge {
 
     public static List<List<String>> accountsMergeDFS(List<List<String>> accounts) {
@@ -86,5 +93,7 @@ public class AccountsMerge {
         List<List<String>> dsuRes = accountsMergeDSU(acc);
         assert dsuRes.size() == 3 : "DSU should merge into 3 accounts";
         assert accountsMergeDSU(Collections.emptyList()).isEmpty() : "Empty input";
+
+        System.out.println("Execution completed successfully for AccountsMerge.");
     }
 }
