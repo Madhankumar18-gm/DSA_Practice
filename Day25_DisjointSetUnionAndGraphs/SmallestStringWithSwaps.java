@@ -36,4 +36,9 @@ public class SmallestStringWithSwaps {
             if (!vis[v]) dfsComp(v, s, adj, vis, idx, ch);
         }
     }
+
+    public static void main(String[] args) {
+        List<List<Integer>> p1 = Arrays.asList(Arrays.asList(0, 3), Arrays.asList(1, 2));
+        assert "bacd".equals(smallestStringDFS("dcab", p1)) : "DFS failed";
+    }
 }
