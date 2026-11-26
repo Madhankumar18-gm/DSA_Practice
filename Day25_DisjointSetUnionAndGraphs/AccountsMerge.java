@@ -1,4 +1,40 @@
 package Day25_DisjointSetUnionAndGraphs;
 
+import java.util.*;
+
 public class AccountsMerge {
+
+    public static List<List<String>> accountsMergeDFS(List<List<String>> accounts) {
+        Map<String, List<String>> graph = new HashMap<>();
+        Map<String, String> emailToName = new HashMap<>();
+        for (List<String> acc : accounts) {
+            String name = acc.get(0);
+            String first = acc.get(1);
+            for (int i = 1; i < acc.size(); i++) {
+                String email = acc.get(i);
+                emailToName.put(email, name);
+                graph.computeIfAbsent(first, k -> new ArrayList<>()).add(email);
+                graph.computeIfAbsent(email, k -> new ArrayList<>()).add(first);
+            }
+        }
+        Set<String> vis = new HashSet<>();
+        List<List<String>> res = new ArrayList<>();
+        for (String email : emailToName.keySet()) {
+            if (vis.add(email)) {
+                List<String> comp = new ArrayList<>();
+                dfsCollect(email, graph, vis, comp);
+                Collections.sort(comp);
+                comp.add(0, emailToName.get(email));
+                res.add(comp);
+            }
+        }
+        return res;
+    }
+
+    private static void dfsCollect(String email, Map<String, List<String>> g, Set<String> vis, List<String> comp) {
+        comp.add(email);
+        for (String next : g.getOrDefault(email, Collections.emptyList())) {
+            if (vis.add(next)) dfsCollect(next, g, vis, comp);
+        }
+    }
 }
