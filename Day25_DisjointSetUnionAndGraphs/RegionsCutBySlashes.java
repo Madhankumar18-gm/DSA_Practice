@@ -81,5 +81,6 @@ public class RegionsCutBySlashes {
         assert regionsBySlashesUpscaleDFS(new String[]{" /", "/ "}) == 2 : "DFS failed";
         assert regionsBySlashesDSU(new String[]{" /", "/ "}) == 2 : "DSU 2 regions failed";
         assert regionsBySlashesDSU(new String[]{"/\\", "\\/"}) == 5 : "Diamond 5 regions failed";
+        assert regionsBySlashesDSU(new String[]{" "}) == 1 : "Empty 1x1";
     }
 }
