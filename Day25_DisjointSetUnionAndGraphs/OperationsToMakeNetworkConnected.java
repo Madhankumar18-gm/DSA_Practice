@@ -2,6 +2,13 @@ package Day25_DisjointSetUnionAndGraphs;
 
 import java.util.*;
 
+/**
+ * LeetCode 1319: Number of Operations to Make Network Connected
+ *
+ * Complexity:
+ * - DFS Component Count: O(V + E) time, O(V + E) space.
+ * - Union-Find: O(E * alpha(V)) time, O(V) space.
+ */
 public class OperationsToMakeNetworkConnected {
 
     public static int makeConnectedDFS(int n, int[][] connections) {
@@ -54,5 +61,7 @@ public class OperationsToMakeNetworkConnected {
         assert makeConnectedDFS(4, new int[][]{{0, 1}, {0, 2}, {1, 2}}) == 1 : "DFS 4 nodes";
         assert makeConnectedDSU(6, new int[][]{{0,1},{0,2},{0,3},{1,2},{1,3}}) == 2 : "DSU 6 nodes";
         assert makeConnectedDSU(6, new int[][]{{0,1},{0,2},{0,3},{1,2}}) == -1 : "Insufficient cables";
+
+        System.out.println("Execution completed successfully for OperationsToMakeNetworkConnected.");
     }
 }
