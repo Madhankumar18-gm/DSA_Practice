@@ -2,6 +2,13 @@ package Day25_DisjointSetUnionAndGraphs;
 
 import java.util.*;
 
+/**
+ * LeetCode 684: Redundant Connection
+ *
+ * Complexity:
+ * - DFS Path Check Per Edge: O(N^2) time, O(N) space.
+ * - Disjoint Set Union (Path Compression + Rank): O(N * alpha(N)) time, O(N) space.
+ */
 public class RedundantConnection {
 
     public static int[] findRedundantConnectionDFS(int[][] edges) {
@@ -57,5 +64,7 @@ public class RedundantConnection {
         int[][] e2 = {{1, 2}, {2, 3}, {3, 4}, {1, 4}, {1, 5}};
         assert Arrays.equals(findRedundantConnectionDSU(e2), new int[]{1, 4}) : "Cycle [1,4] failed";
         assert Arrays.equals(findRedundantConnectionDSU(new int[][]{{1, 2}, {1, 2}}), new int[]{1, 2}) : "Parallel edge";
+
+        System.out.println("Execution completed successfully for RedundantConnection.");
     }
 }
