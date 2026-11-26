@@ -59,5 +59,7 @@ public class SatisfiabilityOfEqualityEquations {
 
     public static void main(String[] args) {
         assert !equationsPossibleDFS(new String[]{"a==b", "b!=a"}) : "Contradiction failed";
+        assert equationsPossibleDSU(new String[]{"b==a", "a==b"}) : "Consistent failed";
+        assert !equationsPossibleDSU(new String[]{"a==b", "b==c", "a!=c"}) : "Transitive contradiction";
     }
 }
