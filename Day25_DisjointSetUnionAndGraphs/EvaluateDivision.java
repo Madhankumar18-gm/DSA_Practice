@@ -2,6 +2,12 @@ package Day25_DisjointSetUnionAndGraphs;
 
 import java.util.*;
 
+/**
+ * LeetCode 399: Evaluate Division
+ *
+ * Complexity:
+ * - Graph DFS Ratio Search: O(Q * (V + E)) time, O(V + E) space.
+ */
 public class EvaluateDivision {
 
     public static double[] calcEquationDFS(List<List<String>> equations, double[] values, List<List<String>> queries) {
@@ -79,5 +85,7 @@ public class EvaluateDivision {
         assert Math.abs(res2[0] - 6.0) < 1e-6 && Math.abs(res2[1] - 0.5) < 1e-6 : "BFS failed";
         double[] self = calcEquationBFS(eq, val, Collections.singletonList(Arrays.asList("a", "a")));
         assert Math.abs(self[0] - 1.0) < 1e-6 : "Self division = 1";
+
+        System.out.println("Execution completed successfully for EvaluateDivision.");
     }
 }
