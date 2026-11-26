@@ -42,7 +42,44 @@ public class RegionsCutBySlashes {
         floodFill(g, r, c - 1);
     }
 
+    public static int regionsBySlashesDSU(String[] grid) {
+        int n = grid.length;
+        int total = 4 * n * n;
+        int[] parent = new int[total];
+        for (int i = 0; i < total; i++) parent[i] = i;
+        int[] comps = {total};
+        for (int r = 0; r < n; r++) {
+            for (int c = 0; c < n; c++) {
+                int base = 4 * (r * n + c);
+                char ch = grid[r].charAt(c);
+                if (ch != '/') {
+                    unionReg(parent, base + 0, base + 1, comps);
+                    unionReg(parent, base + 2, base + 3, comps);
+                }
+                if (ch != '\\') {
+                    unionReg(parent, base + 0, base + 3, comps);
+                    unionReg(parent, base + 1, base + 2, comps);
+                }
+                if (r + 1 < n) unionReg(parent, base + 2, 4 * ((r + 1) * n + c) + 0, comps);
+                if (c + 1 < n) unionReg(parent, base + 1, 4 * (r * n + c + 1) + 3, comps);
+            }
+        }
+        return comps[0];
+    }
+
+    private static int findReg(int[] p, int i) {
+        if (p[i] != i) p[i] = findReg(p, p[i]);
+        return p[i];
+    }
+
+    private static void unionReg(int[] p, int a, int b, int[] comps) {
+        int ra = findReg(p, a), rb = findReg(p, b);
+        if (ra != rb) { p[ra] = rb; comps[0]--; }
+    }
+
     public static void main(String[] args) {
         assert regionsBySlashesUpscaleDFS(new String[]{" /", "/ "}) == 2 : "DFS failed";
+        assert regionsBySlashesDSU(new String[]{" /", "/ "}) == 2 : "DSU 2 regions failed";
+        assert regionsBySlashesDSU(new String[]{"/\\", "\\/"}) == 5 : "Diamond 5 regions failed";
     }
 }
