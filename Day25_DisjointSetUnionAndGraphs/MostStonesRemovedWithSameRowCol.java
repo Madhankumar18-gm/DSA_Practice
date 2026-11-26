@@ -57,5 +57,7 @@ public class MostStonesRemovedWithSameRowCol {
         assert removeStonesDSU(s1) == 5 : "DSU failed";
         int[][] s2 = {{0,0},{0,2},{1,1},{2,0},{2,2}};
         assert removeStonesDSU(s2) == 3 : "5 stones 2 components";
+        assert removeStonesDSU(new int[][]{{0, 0}}) == 0 : "Single stone";
+        assert removeStonesDSU(null) == 0 : "Null stones";
     }
 }
