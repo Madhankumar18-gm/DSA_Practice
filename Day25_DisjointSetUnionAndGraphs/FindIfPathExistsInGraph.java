@@ -29,7 +29,24 @@ public class FindIfPathExistsInGraph {
         return false;
     }
 
+    public static boolean validPathDSU(int n, int[][] edges, int source, int destination) {
+        if (source == destination) return true;
+        int[] parent = new int[n];
+        for (int i = 0; i < n; i++) parent[i] = i;
+        for (int[] e : edges) {
+            int ru = findP(parent, e[0]), rv = findP(parent, e[1]);
+            if (ru != rv) parent[ru] = rv;
+        }
+        return findP(parent, source) == findP(parent, destination);
+    }
+
+    private static int findP(int[] p, int i) {
+        if (p[i] != i) p[i] = findP(p, p[i]);
+        return p[i];
+    }
+
     public static void main(String[] args) {
         assert validPathBFS(3, new int[][]{{0, 1}, {1, 2}, {2, 0}}, 0, 2) : "BFS failed";
+        assert !validPathDSU(6, new int[][]{{0,1},{0,2},{3,5},{5,4},{4,3}}, 0, 5) : "Disconnected failed";
     }
 }
