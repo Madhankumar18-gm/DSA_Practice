@@ -52,5 +52,6 @@ public class OperationsToMakeNetworkConnected {
 
     public static void main(String[] args) {
         assert makeConnectedDFS(4, new int[][]{{0, 1}, {0, 2}, {1, 2}}) == 1 : "DFS 4 nodes";
+        assert makeConnectedDSU(6, new int[][]{{0,1},{0,2},{0,3},{1,2},{1,3}}) == 2 : "DSU 6 nodes";
     }
 }
