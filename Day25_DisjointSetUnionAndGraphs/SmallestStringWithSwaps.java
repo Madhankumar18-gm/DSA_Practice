@@ -69,5 +69,6 @@ public class SmallestStringWithSwaps {
         assert "bacd".equals(smallestStringDSU("dcab", p1)) : "DSU failed";
         List<List<Integer>> p2 = Arrays.asList(Arrays.asList(0, 3), Arrays.asList(1, 2), Arrays.asList(0, 2));
         assert "abcd".equals(smallestStringDSU("dcab", p2)) : "Full connected failed";
+        assert "cba".equals(smallestStringDSU("cba", Collections.emptyList())) : "No swaps";
     }
 }
