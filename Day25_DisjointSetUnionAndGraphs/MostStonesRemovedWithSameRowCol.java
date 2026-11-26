@@ -26,4 +26,9 @@ public class MostStonesRemovedWithSameRowCol {
             }
         }
     }
+
+    public static void main(String[] args) {
+        int[][] s1 = {{0,0},{0,1},{1,0},{1,2},{2,1},{2,2}};
+        assert removeStonesDFS(s1) == 5 : "DFS failed";
+    }
 }
