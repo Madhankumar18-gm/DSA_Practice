@@ -37,4 +37,14 @@ public class AccountsMerge {
             if (vis.add(next)) dfsCollect(next, g, vis, comp);
         }
     }
+
+    public static void main(String[] args) {
+        List<List<String>> acc = Arrays.asList(
+            Arrays.asList("John", "johnsmith@mail.com", "john_newyork@mail.com"),
+            Arrays.asList("John", "johnsmith@mail.com", "john00@mail.com"),
+            Arrays.asList("Mary", "mary@mail.com"),
+            Arrays.asList("John", "johnnybravo@mail.com")
+        );
+        assert accountsMergeDFS(acc).size() == 3 : "DFS should merge into 3 accounts";
+    }
 }
