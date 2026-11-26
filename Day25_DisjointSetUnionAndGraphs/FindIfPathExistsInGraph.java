@@ -28,4 +28,8 @@ public class FindIfPathExistsInGraph {
         }
         return false;
     }
+
+    public static void main(String[] args) {
+        assert validPathBFS(3, new int[][]{{0, 1}, {1, 2}, {2, 0}}, 0, 2) : "BFS failed";
+    }
 }
