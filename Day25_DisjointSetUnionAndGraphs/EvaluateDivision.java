@@ -33,4 +33,12 @@ public class EvaluateDivision {
         }
         return -1.0;
     }
+
+    public static void main(String[] args) {
+        List<List<String>> eq = Arrays.asList(Arrays.asList("a", "b"), Arrays.asList("b", "c"));
+        double[] val = {2.0, 3.0};
+        List<List<String>> q = Arrays.asList(Arrays.asList("a", "c"), Arrays.asList("b", "a"), Arrays.asList("a", "e"));
+        double[] res1 = calcEquationDFS(eq, val, q);
+        assert Math.abs(res1[0] - 6.0) < 1e-6 && res1[2] == -1.0 : "DFS failed";
+    }
 }
