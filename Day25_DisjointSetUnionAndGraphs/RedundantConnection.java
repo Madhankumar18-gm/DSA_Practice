@@ -53,5 +53,8 @@ public class RedundantConnection {
     public static void main(String[] args) {
         int[][] e1 = {{1, 2}, {1, 3}, {2, 3}};
         assert Arrays.equals(findRedundantConnectionDFS(e1), new int[]{2, 3}) : "DFS failed";
+        assert Arrays.equals(findRedundantConnectionDSU(e1), new int[]{2, 3}) : "DSU failed";
+        int[][] e2 = {{1, 2}, {2, 3}, {3, 4}, {1, 4}, {1, 5}};
+        assert Arrays.equals(findRedundantConnectionDSU(e2), new int[]{1, 4}) : "Cycle [1,4] failed";
     }
 }
