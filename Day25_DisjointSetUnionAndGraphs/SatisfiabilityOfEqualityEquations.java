@@ -34,6 +34,29 @@ public class SatisfiabilityOfEqualityEquations {
         }
     }
 
+    public static boolean equationsPossibleDSU(String[] equations) {
+        int[] parent = new int[26];
+        for (int i = 0; i < 26; i++) parent[i] = i;
+        for (String eq : equations) {
+            if (eq.charAt(1) == '=') {
+                int ra = findVar(parent, eq.charAt(0) - 'a');
+                int rb = findVar(parent, eq.charAt(3) - 'a');
+                parent[ra] = rb;
+            }
+        }
+        for (String eq : equations) {
+            if (eq.charAt(1) == '!') {
+                if (findVar(parent, eq.charAt(0) - 'a') == findVar(parent, eq.charAt(3) - 'a')) return false;
+            }
+        }
+        return true;
+    }
+
+    private static int findVar(int[] p, int x) {
+        if (p[x] != x) p[x] = findVar(p, p[x]);
+        return p[x];
+    }
+
     public static void main(String[] args) {
         assert !equationsPossibleDFS(new String[]{"a==b", "b!=a"}) : "Contradiction failed";
     }
