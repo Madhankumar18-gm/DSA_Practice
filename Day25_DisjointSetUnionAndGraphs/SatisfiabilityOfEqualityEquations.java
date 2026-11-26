@@ -33,4 +33,8 @@ public class SatisfiabilityOfEqualityEquations {
             if (color[v] == 0) colorComponent(v, c, adj, color);
         }
     }
+
+    public static void main(String[] args) {
+        assert !equationsPossibleDFS(new String[]{"a==b", "b!=a"}) : "Contradiction failed";
+    }
 }
