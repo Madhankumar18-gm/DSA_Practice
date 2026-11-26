@@ -83,5 +83,7 @@ public class AccountsMerge {
             Arrays.asList("John", "johnnybravo@mail.com")
         );
         assert accountsMergeDFS(acc).size() == 3 : "DFS should merge into 3 accounts";
+        List<List<String>> dsuRes = accountsMergeDSU(acc);
+        assert dsuRes.size() == 3 : "DSU should merge into 3 accounts";
     }
 }
