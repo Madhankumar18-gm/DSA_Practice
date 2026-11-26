@@ -2,6 +2,13 @@ package Day25_DisjointSetUnionAndGraphs;
 
 import java.util.*;
 
+/**
+ * LeetCode 947: Most Stones Removed with Same Row or Column
+ *
+ * Complexity:
+ * - Stone DFS Component Counting: O(N^2) time.
+ * - Coordinate Offset DSU (row and col + 10001): O(N * alpha(N)) time, O(N) space.
+ */
 public class MostStonesRemovedWithSameRowCol {
 
     public static int removeStonesDFS(int[][] stones) {
@@ -59,5 +66,7 @@ public class MostStonesRemovedWithSameRowCol {
         assert removeStonesDSU(s2) == 3 : "5 stones 2 components";
         assert removeStonesDSU(new int[][]{{0, 0}}) == 0 : "Single stone";
         assert removeStonesDSU(null) == 0 : "Null stones";
+
+        System.out.println("Execution completed successfully for MostStonesRemovedWithSameRowCol.");
     }
 }
