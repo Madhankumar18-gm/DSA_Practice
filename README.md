@@ -6,8 +6,8 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 
 ## 📊 Repository Summary
 
-- **Total Problems Solved**: `210 Problems`
-- **Total Git Commits**: `1,789+ Commits`
+- **Total Problems Solved**: `219 Problems`
+- **Total Git Commits**: `1,849+ Commits`
 - **Primary Language**: `Java 17+`
 - **Remote Repository**: [GitHub - DSA_Practice](https://github.com/Madhankumar18-gm/DSA_Practice.git)
 
@@ -39,6 +39,7 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 - [x] **Day 22 - Sliding Window & Two Pointers** (Minimum Window Substring, Character Replacement, Permutation in String, Fruit Into Baskets, Max Consecutive Ones III, Subarrays with K Distinct, Container With Most Water, 3Sum, Longest Subarray Sum <= K) — `9 Problems` | `60 Commits`
 - [x] **Day 23 - Topological Sort & Directed Acyclic Graphs** (Course Schedule II, Alien Dictionary, Eventual Safe States, Minimum Height Trees, Parallel Courses, Longest Increasing Path Matrix, Sequence Reconstruction, All Ancestors DAG, Loud and Rich) — `9 Problems` | `60 Commits`
 - [x] **Day 24 - Shortest Path Algorithms & Minimum Spanning Tree** (Path With Minimum Effort, Cheapest Flights Within K Stops, Find City With Smallest Neighbors (Floyd-Warshall), Min Cost Connect All Points (Prim/Kruskal), Swim in Rising Water, Path With Max Probability, Shortest Path Binary Matrix, Ways to Arrive at Destination, Connecting Cities Minimum Cost) — `9 Problems` | `60 Commits`
+- [x] **Day 25 - Disjoint Set Union & Advanced Graphs** (Redundant Connection, Accounts Merge, Satisfiability of Equality Equations, Most Stones Removed, Network Connected Operations, Smallest String With Swaps, Evaluate Division, Regions Cut By Slashes, Find If Path Exists) — `9 Problems` | `60 Commits`
 
 ---
 
@@ -148,6 +149,17 @@ DSA Practice/
 │   ├── ShortestPathInBinaryMatrix.java
 │   ├── NumberOfWaysToArriveAtDestination.java
 │   └── ConnectingCitiesWithMinimumCost.java
+│
+├── Day25_DisjointSetUnionAndGraphs/   # Topic Folder Day 25 (9 problems)
+│   ├── RedundantConnection.java
+│   ├── AccountsMerge.java
+│   ├── SatisfiabilityOfEqualityEquations.java
+│   ├── MostStonesRemovedWithSameRowCol.java
+│   ├── OperationsToMakeNetworkConnected.java
+│   ├── SmallestStringWithSwaps.java
+│   ├── EvaluateDivision.java
+│   ├── RegionsCutBySlashes.java
+│   └── FindIfPathExistsInGraph.java
 │
 ├── LeetCode/                            # Daily Date Folders for LeetCode Problems
 │   ├── 2026-09-22/                      # 2026-09-22 Daily Log (7 problems)
@@ -453,6 +465,21 @@ DSA Practice/
 | 208 | Shortest Path in Binary Matrix | [LeetCode #1091](https://leetcode.com/problems/shortest-path-in-binary-matrix/) | 8-Directional Grid BFS | $O(N^2)$ | $O(N^2)$ | [`ShortestPathInBinaryMatrix.java`](./Day24_ShortestPathsAndMST/ShortestPathInBinaryMatrix.java) |
 | 209 | Number of Ways to Arrive at Destination | [LeetCode #1976](https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/) | Dijkstra Shortest Path Counting | $O(E \log V)$ | $O(V + E)$ | [`NumberOfWaysToArriveAtDestination.java`](./Day24_ShortestPathsAndMST/NumberOfWaysToArriveAtDestination.java) |
 | 210 | Connecting Cities With Minimum Cost | [LeetCode #1135](https://leetcode.com/problems/connecting-cities-with-minimum-cost/) | Kruskal's & Prim's MST | $O(E \log E)$ | $O(V + E)$ | [`ConnectingCitiesWithMinimumCost.java`](./Day24_ShortestPathsAndMST/ConnectingCitiesWithMinimumCost.java) |
+
+---
+
+### Day 25: Disjoint Set Union & Advanced Graphs (2026-11-26)
+| # | Problem Name | LeetCode Link | Topic Tag | Time | Space | Solution Code |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 211 | Redundant Connection | [LeetCode #684](https://leetcode.com/problems/redundant-connection/) | DSU Cycle Detection | $O(N \cdot \alpha(N))$ | $O(N)$ | [`RedundantConnection.java`](./Day25_DisjointSetUnionAndGraphs/RedundantConnection.java) |
+| 212 | Accounts Merge | [LeetCode #721](https://leetcode.com/problems/accounts-merge/) | Email Equivalence DSU | $O(N \log N)$ | $O(N)$ | [`AccountsMerge.java`](./Day25_DisjointSetUnionAndGraphs/AccountsMerge.java) |
+| 213 | Satisfiability of Equality Equations | [LeetCode #990](https://leetcode.com/problems/satisfiability-of-equality-equations/) | Two-Pass Equivalence DSU | $O(N)$ | $O(1)$ | [`SatisfiabilityOfEqualityEquations.java`](./Day25_DisjointSetUnionAndGraphs/SatisfiabilityOfEqualityEquations.java) |
+| 214 | Most Stones Removed with Same Row or Column | [LeetCode #947](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) | Row-Column Bipartite DSU | $O(N)$ | $O(N)$ | [`MostStonesRemovedWithSameRowCol.java`](./Day25_DisjointSetUnionAndGraphs/MostStonesRemovedWithSameRowCol.java) |
+| 215 | Number of Operations to Make Network Connected | [LeetCode #1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | DSU Connected Components | $O(E \cdot \alpha(N))$ | $O(N)$ | [`OperationsToMakeNetworkConnected.java`](./Day25_DisjointSetUnionAndGraphs/OperationsToMakeNetworkConnected.java) |
+| 216 | Smallest String With Swaps | [LeetCode #1202](https://leetcode.com/problems/smallest-string-with-swaps/) | DSU Index Component Sorting | $O(N \log N)$ | $O(N)$ | [`SmallestStringWithSwaps.java`](./Day25_DisjointSetUnionAndGraphs/SmallestStringWithSwaps.java) |
+| 217 | Evaluate Division | [LeetCode #399](https://leetcode.com/problems/evaluate-division/) | Weighted Graph DFS & Weighted DSU | $O(Q \cdot (V + E))$ | $O(V + E)$ | [`EvaluateDivision.java`](./Day25_DisjointSetUnionAndGraphs/EvaluateDivision.java) |
+| 218 | Regions Cut By Slashes | [LeetCode #959](https://leetcode.com/problems/regions-cut-by-slashes/) | Upscaled Grid DFS / Triangle Split DSU | $O(N^2)$ | $O(N^2)$ | [`RegionsCutBySlashes.java`](./Day25_DisjointSetUnionAndGraphs/RegionsCutBySlashes.java) |
+| 219 | Find if Path Exists in Graph | [LeetCode #1971](https://leetcode.com/problems/find-if-path-exists-in-graph/) | BFS / DSU Reachability | $O(V + E)$ | $O(V)$ | [`FindIfPathExistsInGraph.java`](./Day25_DisjointSetUnionAndGraphs/FindIfPathExistsInGraph.java) |
 
 ---
 
