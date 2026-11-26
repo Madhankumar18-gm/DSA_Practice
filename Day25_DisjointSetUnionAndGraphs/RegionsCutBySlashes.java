@@ -2,6 +2,13 @@ package Day25_DisjointSetUnionAndGraphs;
 
 import java.util.*;
 
+/**
+ * LeetCode 959: Regions Cut By Slashes
+ *
+ * Complexity:
+ * - 3x3 Upscaled Pixel Grid DFS: O(9 * N^2) time and space.
+ * - 4-Triangle Cell Split DSU: O(N^2 * alpha(N)) time, O(N^2) space.
+ */
 public class RegionsCutBySlashes {
 
     public static int regionsBySlashesUpscaleDFS(String[] grid) {
@@ -82,5 +89,7 @@ public class RegionsCutBySlashes {
         assert regionsBySlashesDSU(new String[]{" /", "/ "}) == 2 : "DSU 2 regions failed";
         assert regionsBySlashesDSU(new String[]{"/\\", "\\/"}) == 5 : "Diamond 5 regions failed";
         assert regionsBySlashesDSU(new String[]{" "}) == 1 : "Empty 1x1";
+
+        System.out.println("Execution completed successfully for RegionsCutBySlashes.");
     }
 }
