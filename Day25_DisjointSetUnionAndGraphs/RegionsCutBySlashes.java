@@ -41,4 +41,8 @@ public class RegionsCutBySlashes {
         floodFill(g, r, c + 1);
         floodFill(g, r, c - 1);
     }
+
+    public static void main(String[] args) {
+        assert regionsBySlashesUpscaleDFS(new String[]{" /", "/ "}) == 2 : "DFS failed";
+    }
 }
