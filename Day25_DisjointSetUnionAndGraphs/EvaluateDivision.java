@@ -77,5 +77,7 @@ public class EvaluateDivision {
         assert Math.abs(res1[0] - 6.0) < 1e-6 && res1[2] == -1.0 : "DFS failed";
         double[] res2 = calcEquationBFS(eq, val, q);
         assert Math.abs(res2[0] - 6.0) < 1e-6 && Math.abs(res2[1] - 0.5) < 1e-6 : "BFS failed";
+        double[] self = calcEquationBFS(eq, val, Collections.singletonList(Arrays.asList("a", "a")));
+        assert Math.abs(self[0] - 1.0) < 1e-6 : "Self division = 1";
     }
 }
