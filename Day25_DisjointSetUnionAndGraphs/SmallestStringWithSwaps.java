@@ -37,8 +37,37 @@ public class SmallestStringWithSwaps {
         }
     }
 
+    public static String smallestStringDSU(String s, List<List<Integer>> pairs) {
+        if (s == null || pairs == null) return s;
+        int n = s.length();
+        int[] parent = new int[n];
+        for (int i = 0; i < n; i++) parent[i] = i;
+        for (List<Integer> p : pairs) {
+            int ru = findIdx(parent, p.get(0)), rv = findIdx(parent, p.get(1));
+            if (ru != rv) parent[ru] = rv;
+        }
+        Map<Integer, PriorityQueue<Character>> comps = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            int root = findIdx(parent, i);
+            comps.computeIfAbsent(root, k -> new PriorityQueue<>()).offer(s.charAt(i));
+        }
+        char[] res = new char[n];
+        for (int i = 0; i < n; i++) {
+            res[i] = comps.get(findIdx(parent, i)).poll();
+        }
+        return new String(res);
+    }
+
+    private static int findIdx(int[] p, int i) {
+        if (p[i] != i) p[i] = findIdx(p, p[i]);
+        return p[i];
+    }
+
     public static void main(String[] args) {
         List<List<Integer>> p1 = Arrays.asList(Arrays.asList(0, 3), Arrays.asList(1, 2));
         assert "bacd".equals(smallestStringDFS("dcab", p1)) : "DFS failed";
+        assert "bacd".equals(smallestStringDSU("dcab", p1)) : "DSU failed";
+        List<List<Integer>> p2 = Arrays.asList(Arrays.asList(0, 3), Arrays.asList(1, 2), Arrays.asList(0, 2));
+        assert "abcd".equals(smallestStringDSU("dcab", p2)) : "Full connected failed";
     }
 }
