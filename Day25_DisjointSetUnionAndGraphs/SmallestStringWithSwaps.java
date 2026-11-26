@@ -2,6 +2,12 @@ package Day25_DisjointSetUnionAndGraphs;
 
 import java.util.*;
 
+/**
+ * LeetCode 1202: Smallest String With Swaps
+ *
+ * Complexity:
+ * - DSU + PriorityQueue / Bucket Sort per Component: O(N log N) time, O(N) space.
+ */
 public class SmallestStringWithSwaps {
 
     public static String smallestStringDFS(String s, List<List<Integer>> pairs) {
@@ -70,5 +76,7 @@ public class SmallestStringWithSwaps {
         List<List<Integer>> p2 = Arrays.asList(Arrays.asList(0, 3), Arrays.asList(1, 2), Arrays.asList(0, 2));
         assert "abcd".equals(smallestStringDSU("dcab", p2)) : "Full connected failed";
         assert "cba".equals(smallestStringDSU("cba", Collections.emptyList())) : "No swaps";
+
+        System.out.println("Execution completed successfully for SmallestStringWithSwaps.");
     }
 }
