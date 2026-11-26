@@ -38,6 +38,43 @@ public class AccountsMerge {
         }
     }
 
+    public static List<List<String>> accountsMergeDSU(List<List<String>> accounts) {
+        int n = accounts.size();
+        int[] parent = new int[n];
+        for (int i = 0; i < n; i++) parent[i] = i;
+        Map<String, Integer> emailOwner = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            for (int j = 1; j < accounts.get(i).size(); j++) {
+                String email = accounts.get(i).get(j);
+                Integer prev = emailOwner.putIfAbsent(email, i);
+                if (prev != null) unionAcc(parent, i, prev);
+            }
+        }
+        Map<Integer, TreeSet<String>> grouped = new HashMap<>();
+        for (Map.Entry<String, Integer> e : emailOwner.entrySet()) {
+            int root = findAcc(parent, e.getValue());
+            grouped.computeIfAbsent(root, k -> new TreeSet<>()).add(e.getKey());
+        }
+        List<List<String>> res = new ArrayList<>();
+        for (Map.Entry<Integer, TreeSet<String>> e : grouped.entrySet()) {
+            List<String> list = new ArrayList<>();
+            list.add(accounts.get(e.getKey()).get(0));
+            list.addAll(e.getValue());
+            res.add(list);
+        }
+        return res;
+    }
+
+    private static int findAcc(int[] p, int i) {
+        if (p[i] != i) p[i] = findAcc(p, p[i]);
+        return p[i];
+    }
+
+    private static void unionAcc(int[] p, int a, int b) {
+        int ra = findAcc(p, a), rb = findAcc(p, b);
+        if (ra != rb) p[ra] = rb;
+    }
+
     public static void main(String[] args) {
         List<List<String>> acc = Arrays.asList(
             Arrays.asList("John", "johnsmith@mail.com", "john_newyork@mail.com"),
