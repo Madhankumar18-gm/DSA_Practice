@@ -27,6 +27,30 @@ public class MostStonesRemovedWithSameRowCol {
         }
     }
 
+    public static int removeStonesDSU(int[][] stones) {
+        if (stones == null || stones.length == 0) return 0;
+        Map<Integer, Integer> parent = new HashMap<>();
+        for (int[] s : stones) {
+            unionRC(parent, s[0], s[1] + 10001);
+        }
+        Set<Integer> roots = new HashSet<>();
+        for (int[] s : stones) {
+            roots.add(findRC(parent, s[0]));
+        }
+        return stones.length - roots.size();
+    }
+
+    private static int findRC(Map<Integer, Integer> p, int x) {
+        p.putIfAbsent(x, x);
+        if (p.get(x) != x) p.put(x, findRC(p, p.get(x)));
+        return p.get(x);
+    }
+
+    private static void unionRC(Map<Integer, Integer> p, int a, int b) {
+        int ra = findRC(p, a), rb = findRC(p, b);
+        if (ra != rb) p.put(ra, rb);
+    }
+
     public static void main(String[] args) {
         int[][] s1 = {{0,0},{0,1},{1,0},{1,2},{2,1},{2,2}};
         assert removeStonesDFS(s1) == 5 : "DFS failed";
