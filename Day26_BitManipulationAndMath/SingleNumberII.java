@@ -1,4 +1,17 @@
 package Day26_BitManipulationAndMath;
 
 public class SingleNumberII {
+
+    public static int singleNumberBitCount(int[] nums) {
+        if (nums == null || nums.length == 0) return 0;
+        int ans = 0;
+        for (int b = 0; b < 32; b++) {
+            int sum = 0;
+            for (int num : nums) {
+                sum += (num >> b) & 1;
+            }
+            if (sum % 3 != 0) ans |= (1 << b);
+        }
+        return ans;
+    }
 }
