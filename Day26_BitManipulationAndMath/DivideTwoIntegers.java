@@ -38,5 +38,7 @@ public class DivideTwoIntegers {
         assert divideLinear(10, 3) == 3 : "Linear 10/3 failed";
         assert divideBitShift(10, 3) == 3 : "Shift 10/3 failed";
         assert divideBitShift(7, -3) == -2 : "Shift 7/-3 failed";
+        assert divideBitShift(Integer.MIN_VALUE, -1) == Integer.MAX_VALUE : "Overflow clamp";
+        assert divideBitShift(0, 5) == 0 : "Zero dividend";
     }
 }
