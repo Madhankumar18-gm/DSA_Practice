@@ -1,5 +1,12 @@
 package Day26_BitManipulationAndMath;
 
+/**
+ * LeetCode 201: Bitwise AND of Numbers Range
+ *
+ * Complexity:
+ * - Bit Shift Common Prefix: O(1) time (at most 32 shifts), O(1) space.
+ * - Brian Kernighan n & (n - 1): O(1) time, O(1) space.
+ */
 public class BitwiseAndOfNumbersRange {
 
     public static int rangeBitwiseAndShift(int left, int right) {
@@ -25,5 +32,7 @@ public class BitwiseAndOfNumbersRange {
         assert rangeBitwiseAndKernighan(1, 2147483647) == 0 : "Full range failed";
         assert rangeBitwiseAndKernighan(0, 0) == 0 : "Zero range";
         assert rangeBitwiseAndKernighan(12, 12) == 12 : "Equal bounds";
+
+        System.out.println("Execution completed successfully for BitwiseAndOfNumbersRange.");
     }
 }
