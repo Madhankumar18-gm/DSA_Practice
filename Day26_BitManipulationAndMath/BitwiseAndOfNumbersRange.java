@@ -12,6 +12,13 @@ public class BitwiseAndOfNumbersRange {
         return left << shift;
     }
 
+    public static int rangeBitwiseAndKernighan(int left, int right) {
+        while (left < right) {
+            right = right & (right - 1);
+        }
+        return right;
+    }
+
     public static void main(String[] args) {
         assert rangeBitwiseAndShift(5, 7) == 4 : "Shift [5,7] failed";
     }
