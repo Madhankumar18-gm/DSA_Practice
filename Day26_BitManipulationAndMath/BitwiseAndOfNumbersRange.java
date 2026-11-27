@@ -11,4 +11,8 @@ public class BitwiseAndOfNumbersRange {
         }
         return left << shift;
     }
+
+    public static void main(String[] args) {
+        assert rangeBitwiseAndShift(5, 7) == 4 : "Shift [5,7] failed";
+    }
 }
