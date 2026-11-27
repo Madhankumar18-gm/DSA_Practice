@@ -43,5 +43,7 @@ public class CountPrimesSieve {
         assert countPrimesTrial(10) == 4 : "Trial 10 failed";
         assert countPrimesSieve(10) == 4 : "Sieve 10 failed";
         assert countPrimesSieve(100) == 25 : "Sieve 100 failed";
+        assert countPrimesSieve(0) == 0 : "n=0";
+        assert countPrimesSieve(2) == 0 : "Strictly less than 2";
     }
 }
