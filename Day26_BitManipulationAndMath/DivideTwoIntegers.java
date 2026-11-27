@@ -1,5 +1,11 @@
 package Day26_BitManipulationAndMath;
 
+/**
+ * LeetCode 29: Divide Two Integers (Without *, /, %)
+ *
+ * Complexity:
+ * - Exponential Bit-Shift Doubling: O((log N)^2) time, O(1) space.
+ */
 public class DivideTwoIntegers {
 
     public static int divideLinear(int dividend, int divisor) {
@@ -40,5 +46,7 @@ public class DivideTwoIntegers {
         assert divideBitShift(7, -3) == -2 : "Shift 7/-3 failed";
         assert divideBitShift(Integer.MIN_VALUE, -1) == Integer.MAX_VALUE : "Overflow clamp";
         assert divideBitShift(0, 5) == 0 : "Zero dividend";
+
+        System.out.println("Execution completed successfully for DivideTwoIntegers.");
     }
 }
