@@ -1,5 +1,12 @@
 package Day26_BitManipulationAndMath;
 
+/**
+ * LeetCode 137: Single Number II
+ *
+ * Complexity:
+ * - 32-Bit Position Counting: O(32 * N) time, O(1) space.
+ * - Digital Logic Circuit (ones, twos): O(N) time, O(1) space.
+ */
 public class SingleNumberII {
 
     public static int singleNumberBitCount(int[] nums) {
@@ -30,5 +37,7 @@ public class SingleNumberII {
         assert singleNumberStateMachine(new int[]{0, 1, 0, 1, 0, 1, 99}) == 99 : "StateMachine failed";
         assert singleNumberStateMachine(new int[]{-2, -2, 1, -2}) == 1 : "Negative numbers failed";
         assert singleNumberStateMachine(new int[]{42}) == 42 : "Single element";
+
+        System.out.println("Execution completed successfully for SingleNumberII.");
     }
 }
