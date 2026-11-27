@@ -1,5 +1,12 @@
 package Day26_BitManipulationAndMath;
 
+/**
+ * LeetCode 190: Reverse Bits
+ *
+ * Complexity:
+ * - 32-Iteration Shift Loop: O(1) time (32 iterations), O(1) space.
+ * - Parallel Divide-and-Conquer Bit Swap: O(1) time (5 bit operations), O(1) space.
+ */
 public class ReverseBits {
 
     public static int reverseBitsLoop(int n) {
@@ -26,5 +33,7 @@ public class ReverseBits {
         assert reverseBitsMask(-3) == -1073741825 : "Negative unsigned failed";
         assert reverseBitsMask(0) == 0 : "Zero";
         assert reverseBitsMask(-1) == -1 : "All 1s";
+
+        System.out.println("Execution completed successfully for ReverseBits.");
     }
 }
