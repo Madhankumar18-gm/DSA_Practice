@@ -27,5 +27,6 @@ public class SingleNumberII {
 
     public static void main(String[] args) {
         assert singleNumberBitCount(new int[]{2, 2, 3, 2}) == 3 : "BitCount failed";
+        assert singleNumberStateMachine(new int[]{0, 1, 0, 1, 0, 1, 99}) == 99 : "StateMachine failed";
     }
 }
