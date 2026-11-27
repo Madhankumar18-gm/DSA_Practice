@@ -20,7 +20,28 @@ public class CountPrimesSieve {
         return true;
     }
 
+    public static int countPrimesSieve(int n) {
+        if (n <= 2) return 0;
+        boolean[] isPrime = new boolean[n];
+        Arrays.fill(isPrime, true);
+        isPrime[0] = isPrime[1] = false;
+        for (int p = 2; (long) p * p < n; p++) {
+            if (isPrime[p]) {
+                for (int mult = p * p; mult < n; mult += p) {
+                    isPrime[mult] = false;
+                }
+            }
+        }
+        int count = 0;
+        for (boolean b : isPrime) {
+            if (b) count++;
+        }
+        return count;
+    }
+
     public static void main(String[] args) {
         assert countPrimesTrial(10) == 4 : "Trial 10 failed";
+        assert countPrimesSieve(10) == 4 : "Sieve 10 failed";
+        assert countPrimesSieve(100) == 25 : "Sieve 100 failed";
     }
 }
