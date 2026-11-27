@@ -10,4 +10,8 @@ public class ReverseBits {
         }
         return res;
     }
+
+    public static void main(String[] args) {
+        assert reverseBitsLoop(43261596) == 964176192 : "Loop reverse failed";
+    }
 }
