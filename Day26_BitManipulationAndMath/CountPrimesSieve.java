@@ -2,6 +2,13 @@ package Day26_BitManipulationAndMath;
 
 import java.util.Arrays;
 
+/**
+ * LeetCode 204: Count Primes
+ *
+ * Complexity:
+ * - Trial Division: O(N sqrt(N)) time, O(1) space.
+ * - Sieve of Eratosthenes: O(N log log N) time, O(N) space.
+ */
 public class CountPrimesSieve {
 
     public static int countPrimesTrial(int n) {
@@ -45,5 +52,7 @@ public class CountPrimesSieve {
         assert countPrimesSieve(100) == 25 : "Sieve 100 failed";
         assert countPrimesSieve(0) == 0 : "n=0";
         assert countPrimesSieve(2) == 0 : "Strictly less than 2";
+
+        System.out.println("Execution completed successfully for CountPrimesSieve.");
     }
 }
