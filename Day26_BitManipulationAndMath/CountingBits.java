@@ -17,6 +17,14 @@ public class CountingBits {
         return ans;
     }
 
+    public static int[] countBitsDP(int n) {
+        int[] dp = new int[n + 1];
+        for (int i = 1; i <= n; i++) {
+            dp[i] = dp[i >> 1] + (i & 1);
+        }
+        return dp;
+    }
+
     public static void main(String[] args) {
         assert Arrays.equals(countBitsNaive(2), new int[]{0, 1, 1}) : "Naive n=2 failed";
     }
