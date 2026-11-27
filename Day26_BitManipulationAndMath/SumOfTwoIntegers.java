@@ -1,5 +1,11 @@
 package Day26_BitManipulationAndMath;
 
+/**
+ * LeetCode 371: Sum of Two Integers (Without + or - Operators)
+ *
+ * Complexity:
+ * - Recursive / Iterative Half-Adder: O(1) time (at most 32 carries), O(1) space.
+ */
 public class SumOfTwoIntegers {
 
     public static int getSumRecursive(int a, int b) {
@@ -21,5 +27,7 @@ public class SumOfTwoIntegers {
         assert getSumIterative(-5, 12) == 7 : "Negative + Positive failed";
         assert getSumIterative(-4, -6) == -10 : "Both negative";
         assert getSumIterative(0, 0) == 0 : "Zeros";
+
+        System.out.println("Execution completed successfully for SumOfTwoIntegers.");
     }
 }
