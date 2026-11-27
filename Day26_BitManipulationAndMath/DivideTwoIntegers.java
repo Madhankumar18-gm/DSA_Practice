@@ -16,7 +16,27 @@ public class DivideTwoIntegers {
         return neg ? -q : q;
     }
 
+    public static int divideBitShift(int dividend, int divisor) {
+        if (dividend == Integer.MIN_VALUE && divisor == -1) return Integer.MAX_VALUE;
+        boolean neg = (dividend < 0) ^ (divisor < 0);
+        long a = Math.abs((long) dividend);
+        long b = Math.abs((long) divisor);
+        int res = 0;
+        while (a >= b) {
+            long temp = b, mult = 1;
+            while (a >= (temp << 1)) {
+                temp <<= 1;
+                mult <<= 1;
+            }
+            a -= temp;
+            res += mult;
+        }
+        return neg ? -res : res;
+    }
+
     public static void main(String[] args) {
         assert divideLinear(10, 3) == 3 : "Linear 10/3 failed";
+        assert divideBitShift(10, 3) == 3 : "Shift 10/3 failed";
+        assert divideBitShift(7, -3) == -2 : "Shift 7/-3 failed";
     }
 }
