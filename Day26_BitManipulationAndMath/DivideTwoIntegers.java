@@ -15,4 +15,8 @@ public class DivideTwoIntegers {
         }
         return neg ? -q : q;
     }
+
+    public static void main(String[] args) {
+        assert divideLinear(10, 3) == 3 : "Linear 10/3 failed";
+    }
 }
