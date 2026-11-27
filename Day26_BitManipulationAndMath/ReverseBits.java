@@ -22,5 +22,7 @@ public class ReverseBits {
 
     public static void main(String[] args) {
         assert reverseBitsLoop(43261596) == 964176192 : "Loop reverse failed";
+        assert reverseBitsMask(43261596) == 964176192 : "Mask reverse failed";
+        assert reverseBitsMask(-3) == -1073741825 : "Negative unsigned failed";
     }
 }
