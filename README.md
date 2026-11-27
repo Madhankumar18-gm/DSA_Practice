@@ -6,8 +6,8 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 
 ## 📊 Repository Summary
 
-- **Total Problems Solved**: `219 Problems`
-- **Total Git Commits**: `1,849+ Commits`
+- **Total Problems Solved**: `228 Problems`
+- **Total Git Commits**: `1,909+ Commits`
 - **Primary Language**: `Java 17+`
 - **Remote Repository**: [GitHub - DSA_Practice](https://github.com/Madhankumar18-gm/DSA_Practice.git)
 
@@ -40,6 +40,7 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 - [x] **Day 23 - Topological Sort & Directed Acyclic Graphs** (Course Schedule II, Alien Dictionary, Eventual Safe States, Minimum Height Trees, Parallel Courses, Longest Increasing Path Matrix, Sequence Reconstruction, All Ancestors DAG, Loud and Rich) — `9 Problems` | `60 Commits`
 - [x] **Day 24 - Shortest Path Algorithms & Minimum Spanning Tree** (Path With Minimum Effort, Cheapest Flights Within K Stops, Find City With Smallest Neighbors (Floyd-Warshall), Min Cost Connect All Points (Prim/Kruskal), Swim in Rising Water, Path With Max Probability, Shortest Path Binary Matrix, Ways to Arrive at Destination, Connecting Cities Minimum Cost) — `9 Problems` | `60 Commits`
 - [x] **Day 25 - Disjoint Set Union & Advanced Graphs** (Redundant Connection, Accounts Merge, Satisfiability of Equality Equations, Most Stones Removed, Network Connected Operations, Smallest String With Swaps, Evaluate Division, Regions Cut By Slashes, Find If Path Exists) — `9 Problems` | `60 Commits`
+- [x] **Day 26 - Bit Manipulation & Number Theory** (Single Number II, Single Number III, Counting Bits, Reverse Bits, Bitwise AND Range, Sum of Two Integers, Divide Two Integers, Count Primes Sieve, Binary Exponentiation Pow(x, n)) — `9 Problems` | `60 Commits`
 
 ---
 
@@ -160,6 +161,17 @@ DSA Practice/
 │   ├── EvaluateDivision.java
 │   ├── RegionsCutBySlashes.java
 │   └── FindIfPathExistsInGraph.java
+│
+├── Day26_BitManipulationAndMath/      # Topic Folder Day 26 (9 problems)
+│   ├── SingleNumberII.java
+│   ├── SingleNumberIII.java
+│   ├── CountingBits.java
+│   ├── ReverseBits.java
+│   ├── BitwiseAndOfNumbersRange.java
+│   ├── SumOfTwoIntegers.java
+│   ├── DivideTwoIntegers.java
+│   ├── CountPrimesSieve.java
+│   └── BinaryExponentiationPow.java
 │
 ├── LeetCode/                            # Daily Date Folders for LeetCode Problems
 │   ├── 2026-09-22/                      # 2026-09-22 Daily Log (7 problems)
@@ -480,6 +492,21 @@ DSA Practice/
 | 217 | Evaluate Division | [LeetCode #399](https://leetcode.com/problems/evaluate-division/) | Weighted Graph DFS & Weighted DSU | $O(Q \cdot (V + E))$ | $O(V + E)$ | [`EvaluateDivision.java`](./Day25_DisjointSetUnionAndGraphs/EvaluateDivision.java) |
 | 218 | Regions Cut By Slashes | [LeetCode #959](https://leetcode.com/problems/regions-cut-by-slashes/) | Upscaled Grid DFS / Triangle Split DSU | $O(N^2)$ | $O(N^2)$ | [`RegionsCutBySlashes.java`](./Day25_DisjointSetUnionAndGraphs/RegionsCutBySlashes.java) |
 | 219 | Find if Path Exists in Graph | [LeetCode #1971](https://leetcode.com/problems/find-if-path-exists-in-graph/) | BFS / DSU Reachability | $O(V + E)$ | $O(V)$ | [`FindIfPathExistsInGraph.java`](./Day25_DisjointSetUnionAndGraphs/FindIfPathExistsInGraph.java) |
+
+---
+
+### Day 26: Bit Manipulation & Number Theory (2026-11-27)
+| # | Problem Name | LeetCode Link | Topic Tag | Time | Space | Solution Code |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 220 | Single Number II | [LeetCode #137](https://leetcode.com/problems/single-number-ii/) | Bitwise Mod-3 State Machine | $O(N)$ | $O(1)$ | [`SingleNumberII.java`](./Day26_BitManipulationAndMath/SingleNumberII.java) |
+| 221 | Single Number III | [LeetCode #260](https://leetcode.com/problems/single-number-iii/) | XOR Rightmost Set Bit Partition | $O(N)$ | $O(1)$ | [`SingleNumberIII.java`](./Day26_BitManipulationAndMath/SingleNumberIII.java) |
+| 222 | Counting Bits | [LeetCode #338](https://leetcode.com/problems/counting-bits/) | Bitwise Dynamic Programming | $O(N)$ | $O(N)$ | [`CountingBits.java`](./Day26_BitManipulationAndMath/CountingBits.java) |
+| 223 | Reverse Bits | [LeetCode #190](https://leetcode.com/problems/reverse-bits/) | Bit Shift & Divide-and-Conquer Masks | $O(1)$ | $O(1)$ | [`ReverseBits.java`](./Day26_BitManipulationAndMath/ReverseBits.java) |
+| 224 | Bitwise AND of Numbers Range | [LeetCode #201](https://leetcode.com/problems/bitwise-and-of-numbers-range/) | Common Binary Prefix & Kernighan's Trick | $O(1)$ | $O(1)$ | [`BitwiseAndOfNumbersRange.java`](./Day26_BitManipulationAndMath/BitwiseAndOfNumbersRange.java) |
+| 225 | Sum of Two Integers | [LeetCode #371](https://leetcode.com/problems/sum-of-two-integers/) | Bitwise Half-Adder Circuit | $O(1)$ | $O(1)$ | [`SumOfTwoIntegers.java`](./Day26_BitManipulationAndMath/SumOfTwoIntegers.java) |
+| 226 | Divide Two Integers | [LeetCode #29](https://leetcode.com/problems/divide-two-integers/) | Exponential Bit-Shift Doubling | $O(\log^2 N)$ | $O(1)$ | [`DivideTwoIntegers.java`](./Day26_BitManipulationAndMath/DivideTwoIntegers.java) |
+| 227 | Count Primes (Sieve of Eratosthenes) | [LeetCode #204](https://leetcode.com/problems/count-primes/) | Sieve of Eratosthenes | $O(N \log \log N)$ | $O(N)$ | [`CountPrimesSieve.java`](./Day26_BitManipulationAndMath/CountPrimesSieve.java) |
+| 228 | Pow(x, n) | [LeetCode #50](https://leetcode.com/problems/powx-n/) | Binary Exponentiation | $O(\log |N|)$ | $O(1)$ | [`BinaryExponentiationPow.java`](./Day26_BitManipulationAndMath/BinaryExponentiationPow.java) |
 
 ---
 
