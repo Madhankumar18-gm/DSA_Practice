@@ -15,6 +15,18 @@ public class SingleNumberIII {
         return res;
     }
 
+    public static int[] singleNumberXOR(int[] nums) {
+        int xorAll = 0;
+        for (int x : nums) xorAll ^= x;
+        int diffBit = xorAll & (-xorAll);
+        int a = 0, b = 0;
+        for (int x : nums) {
+            if ((x & diffBit) != 0) a ^= x;
+            else b ^= x;
+        }
+        return new int[]{a, b};
+    }
+
     public static void main(String[] args) {
         int[] r1 = singleNumberHashSet(new int[]{1, 2, 1, 3, 2, 5});
         Arrays.sort(r1);
