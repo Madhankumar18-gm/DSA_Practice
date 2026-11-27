@@ -14,4 +14,10 @@ public class SingleNumberIII {
         for (int x : set) res[idx++] = x;
         return res;
     }
+
+    public static void main(String[] args) {
+        int[] r1 = singleNumberHashSet(new int[]{1, 2, 1, 3, 2, 5});
+        Arrays.sort(r1);
+        assert Arrays.equals(r1, new int[]{3, 5}) : "HashSet failed";
+    }
 }
