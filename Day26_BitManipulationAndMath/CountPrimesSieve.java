@@ -19,4 +19,8 @@ public class CountPrimesSieve {
         }
         return true;
     }
+
+    public static void main(String[] args) {
+        assert countPrimesTrial(10) == 4 : "Trial 10 failed";
+    }
 }
