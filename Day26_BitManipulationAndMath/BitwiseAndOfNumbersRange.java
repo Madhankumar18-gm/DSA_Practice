@@ -23,5 +23,7 @@ public class BitwiseAndOfNumbersRange {
         assert rangeBitwiseAndShift(5, 7) == 4 : "Shift [5,7] failed";
         assert rangeBitwiseAndKernighan(5, 7) == 4 : "Kernighan [5,7] failed";
         assert rangeBitwiseAndKernighan(1, 2147483647) == 0 : "Full range failed";
+        assert rangeBitwiseAndKernighan(0, 0) == 0 : "Zero range";
+        assert rangeBitwiseAndKernighan(12, 12) == 12 : "Equal bounds";
     }
 }
