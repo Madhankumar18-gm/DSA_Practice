@@ -24,5 +24,7 @@ public class ReverseBits {
         assert reverseBitsLoop(43261596) == 964176192 : "Loop reverse failed";
         assert reverseBitsMask(43261596) == 964176192 : "Mask reverse failed";
         assert reverseBitsMask(-3) == -1073741825 : "Negative unsigned failed";
+        assert reverseBitsMask(0) == 0 : "Zero";
+        assert reverseBitsMask(-1) == -1 : "All 1s";
     }
 }
