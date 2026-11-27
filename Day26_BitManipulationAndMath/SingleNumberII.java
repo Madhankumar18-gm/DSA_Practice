@@ -14,4 +14,8 @@ public class SingleNumberII {
         }
         return ans;
     }
+
+    public static void main(String[] args) {
+        assert singleNumberBitCount(new int[]{2, 2, 3, 2}) == 3 : "BitCount failed";
+    }
 }
