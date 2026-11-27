@@ -28,5 +28,6 @@ public class CountingBits {
     public static void main(String[] args) {
         assert Arrays.equals(countBitsNaive(2), new int[]{0, 1, 1}) : "Naive n=2 failed";
         assert Arrays.equals(countBitsDP(5), new int[]{0, 1, 1, 2, 1, 2}) : "DP n=5 failed";
+        assert Arrays.equals(countBitsDP(0), new int[]{0}) : "n=0 failed";
     }
 }
