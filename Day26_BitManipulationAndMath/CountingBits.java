@@ -2,6 +2,13 @@ package Day26_BitManipulationAndMath;
 
 import java.util.Arrays;
 
+/**
+ * LeetCode 338: Counting Bits
+ *
+ * Complexity:
+ * - Kernighan Loop per Number: O(N log N) time.
+ * - Bitwise DP dp[i] = dp[i >> 1] + (i & 1): O(N) time, O(N) output space.
+ */
 public class CountingBits {
 
     public static int[] countBitsNaive(int n) {
@@ -29,5 +36,7 @@ public class CountingBits {
         assert Arrays.equals(countBitsNaive(2), new int[]{0, 1, 1}) : "Naive n=2 failed";
         assert Arrays.equals(countBitsDP(5), new int[]{0, 1, 1, 2, 1, 2}) : "DP n=5 failed";
         assert Arrays.equals(countBitsDP(0), new int[]{0}) : "n=0 failed";
+
+        System.out.println("Execution completed successfully for CountingBits.");
     }
 }
