@@ -21,5 +21,7 @@ public class BitwiseAndOfNumbersRange {
 
     public static void main(String[] args) {
         assert rangeBitwiseAndShift(5, 7) == 4 : "Shift [5,7] failed";
+        assert rangeBitwiseAndKernighan(5, 7) == 4 : "Kernighan [5,7] failed";
+        assert rangeBitwiseAndKernighan(1, 2147483647) == 0 : "Full range failed";
     }
 }
