@@ -17,7 +17,24 @@ public class BinaryExponentiationPow {
         return (n % 2 == 0) ? half * half : half * half * x;
     }
 
+    public static double myPowIterative(double x, int n) {
+        long N = n;
+        if (N < 0) {
+            x = 1.0 / x;
+            N = -N;
+        }
+        double ans = 1.0, curr = x;
+        while (N > 0) {
+            if ((N & 1L) == 1L) ans *= curr;
+            curr *= curr;
+            N >>= 1;
+        }
+        return ans;
+    }
+
     public static void main(String[] args) {
         assert Math.abs(myPowRecursive(2.0, 10) - 1024.0) < 1e-9 : "Recursive failed";
+        assert Math.abs(myPowIterative(2.1, 3) - 9.261) < 1e-6 : "Iterative 2.1^3 failed";
+        assert Math.abs(myPowIterative(2.0, -2) - 0.25) < 1e-9 : "Negative exponent";
     }
 }
