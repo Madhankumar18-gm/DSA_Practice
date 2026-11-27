@@ -16,4 +16,8 @@ public class BinaryExponentiationPow {
         double half = fastPow(x, n / 2);
         return (n % 2 == 0) ? half * half : half * half * x;
     }
+
+    public static void main(String[] args) {
+        assert Math.abs(myPowRecursive(2.0, 10) - 1024.0) < 1e-9 : "Recursive failed";
+    }
 }
