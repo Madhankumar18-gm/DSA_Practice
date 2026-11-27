@@ -36,5 +36,7 @@ public class BinaryExponentiationPow {
         assert Math.abs(myPowRecursive(2.0, 10) - 1024.0) < 1e-9 : "Recursive failed";
         assert Math.abs(myPowIterative(2.1, 3) - 9.261) < 1e-6 : "Iterative 2.1^3 failed";
         assert Math.abs(myPowIterative(2.0, -2) - 0.25) < 1e-9 : "Negative exponent";
+        assert Math.abs(myPowIterative(1.0, Integer.MIN_VALUE) - 1.0) < 1e-9 : "MIN_VALUE exponent";
+        assert Math.abs(myPowIterative(5.0, 0) - 1.0) < 1e-9 : "Zero exponent";
     }
 }
