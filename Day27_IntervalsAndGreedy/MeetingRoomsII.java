@@ -2,6 +2,13 @@ package Day27_IntervalsAndGreedy;
 
 import java.util.*;
 
+/**
+ * LeetCode 253: Meeting Rooms II
+ *
+ * Complexity:
+ * - Min-Heap End Time Tracking: O(N log N) time, O(N) space.
+ * - Chronological Start/End Two-Pointers: O(N log N) time, O(N) space.
+ */
 public class MeetingRoomsII {
 
     public static int minMeetingRoomsHeap(int[][] intervals) {
@@ -44,5 +51,7 @@ public class MeetingRoomsII {
         assert minMeetingRoomsChronological(new int[][]{{0, 30}, {5, 10}, {15, 20}}) == 2 : "Chronological failed";
         assert minMeetingRoomsChronological(new int[][]{{7, 10}, {2, 4}}) == 1 : "Non-overlapping = 1";
         assert minMeetingRoomsChronological(null) == 0 : "Null input";
+
+        System.out.println("Execution completed successfully for MeetingRoomsII.");
     }
 }
