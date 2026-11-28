@@ -20,6 +20,20 @@ public class MinimumArrowsToBurstBalloons {
         return arrows;
     }
 
+    public static int findMinArrowShotsByEnd(int[][] points) {
+        if (points == null || points.length == 0) return 0;
+        int[][] arr = points.clone();
+        Arrays.sort(arr, (a, b) -> Integer.compare(a[1], b[1]));
+        int arrows = 1, arrowPos = arr[0][1];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i][0] > arrowPos) {
+                arrows++;
+                arrowPos = arr[i][1];
+            }
+        }
+        return arrows;
+    }
+
     public static void main(String[] args) {
         assert findMinArrowShotsByStart(new int[][]{{10,16},{2,8},{1,6},{7,12}}) == 2 : "Start failed";
     }
