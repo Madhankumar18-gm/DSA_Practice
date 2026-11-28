@@ -1,4 +1,22 @@
 package Day27_IntervalsAndGreedy;
 
+import java.util.Arrays;
+
 public class MinimumArrowsToBurstBalloons {
+
+    public static int findMinArrowShotsByStart(int[][] points) {
+        if (points == null || points.length == 0) return 0;
+        int[][] arr = points.clone();
+        Arrays.sort(arr, (a, b) -> Integer.compare(a[0], b[0]));
+        int arrows = 1, curEnd = arr[0][1];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i][0] > curEnd) {
+                arrows++;
+                curEnd = arr[i][1];
+            } else {
+                curEnd = Math.min(curEnd, arr[i][1]);
+            }
+        }
+        return arrows;
+    }
 }
