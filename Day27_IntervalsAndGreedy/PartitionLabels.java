@@ -22,4 +22,8 @@ public class PartitionLabels {
         }
         return res;
     }
+
+    public static void main(String[] args) {
+        assert Arrays.asList(9, 7, 8).equals(partitionLabelsSetCheck("ababcbacadefegdehijhklij")) : "SetCheck failed";
+    }
 }
