@@ -36,5 +36,6 @@ public class NonOverlappingIntervals {
 
     public static void main(String[] args) {
         assert eraseOverlapSortByStart(new int[][]{{1,2},{2,3},{3,4},{1,3}}) == 1 : "Start sort failed";
+        assert eraseOverlapSortByEnd(new int[][]{{1,2},{1,2},{1,2}}) == 2 : "Duplicate intervals failed";
     }
 }
