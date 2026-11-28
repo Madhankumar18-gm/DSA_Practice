@@ -37,5 +37,6 @@ public class MinimumArrowsToBurstBalloons {
     public static void main(String[] args) {
         assert findMinArrowShotsByStart(new int[][]{{10,16},{2,8},{1,6},{7,12}}) == 2 : "Start failed";
         assert findMinArrowShotsByEnd(new int[][]{{1,2},{3,4},{5,6},{7,8}}) == 4 : "Disjoint failed";
+        assert findMinArrowShotsByEnd(new int[][]{{-2147483646,-2147483645},{2147483646,2147483647}}) == 2 : "Integer overflow comparator safe";
     }
 }
