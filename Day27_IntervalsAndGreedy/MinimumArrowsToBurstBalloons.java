@@ -19,4 +19,8 @@ public class MinimumArrowsToBurstBalloons {
         }
         return arrows;
     }
+
+    public static void main(String[] args) {
+        assert findMinArrowShotsByStart(new int[][]{{10,16},{2,8},{1,6},{7,12}}) == 2 : "Start failed";
+    }
 }
