@@ -6,8 +6,8 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 
 ## 📊 Repository Summary
 
-- **Total Problems Solved**: `228 Problems`
-- **Total Git Commits**: `1,909+ Commits`
+- **Total Problems Solved**: `237 Problems`
+- **Total Git Commits**: `1,969+ Commits`
 - **Primary Language**: `Java 17+`
 - **Remote Repository**: [GitHub - DSA_Practice](https://github.com/Madhankumar18-gm/DSA_Practice.git)
 
@@ -41,6 +41,7 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 - [x] **Day 24 - Shortest Path Algorithms & Minimum Spanning Tree** (Path With Minimum Effort, Cheapest Flights Within K Stops, Find City With Smallest Neighbors (Floyd-Warshall), Min Cost Connect All Points (Prim/Kruskal), Swim in Rising Water, Path With Max Probability, Shortest Path Binary Matrix, Ways to Arrive at Destination, Connecting Cities Minimum Cost) — `9 Problems` | `60 Commits`
 - [x] **Day 25 - Disjoint Set Union & Advanced Graphs** (Redundant Connection, Accounts Merge, Satisfiability of Equality Equations, Most Stones Removed, Network Connected Operations, Smallest String With Swaps, Evaluate Division, Regions Cut By Slashes, Find If Path Exists) — `9 Problems` | `60 Commits`
 - [x] **Day 26 - Bit Manipulation & Number Theory** (Single Number II, Single Number III, Counting Bits, Reverse Bits, Bitwise AND Range, Sum of Two Integers, Divide Two Integers, Count Primes Sieve, Binary Exponentiation Pow(x, n)) — `9 Problems` | `60 Commits`
+- [x] **Day 27 - Intervals & Advanced Greedy** (Insert Interval, Non-overlapping Intervals, Minimum Arrows Balloons, Meeting Rooms II, Car Pooling, Jump Game II, Partition Labels, Candy Distribution, Minimum Platforms Sweep-Line) — `9 Problems` | `60 Commits`
 
 ---
 
@@ -172,6 +173,17 @@ DSA Practice/
 │   ├── DivideTwoIntegers.java
 │   ├── CountPrimesSieve.java
 │   └── BinaryExponentiationPow.java
+│
+├── Day27_IntervalsAndGreedy/          # Topic Folder Day 27 (9 problems)
+│   ├── InsertInterval.java
+│   ├── NonOverlappingIntervals.java
+│   ├── MinimumArrowsToBurstBalloons.java
+│   ├── MeetingRoomsII.java
+│   ├── CarPooling.java
+│   ├── JumpGameII.java
+│   ├── PartitionLabels.java
+│   ├── CandyDistribution.java
+│   └── MinimumPlatformsRequired.java
 │
 ├── LeetCode/                            # Daily Date Folders for LeetCode Problems
 │   ├── 2026-09-22/                      # 2026-09-22 Daily Log (7 problems)
@@ -507,6 +519,21 @@ DSA Practice/
 | 226 | Divide Two Integers | [LeetCode #29](https://leetcode.com/problems/divide-two-integers/) | Exponential Bit-Shift Doubling | $O(\log^2 N)$ | $O(1)$ | [`DivideTwoIntegers.java`](./Day26_BitManipulationAndMath/DivideTwoIntegers.java) |
 | 227 | Count Primes (Sieve of Eratosthenes) | [LeetCode #204](https://leetcode.com/problems/count-primes/) | Sieve of Eratosthenes | $O(N \log \log N)$ | $O(N)$ | [`CountPrimesSieve.java`](./Day26_BitManipulationAndMath/CountPrimesSieve.java) |
 | 228 | Pow(x, n) | [LeetCode #50](https://leetcode.com/problems/powx-n/) | Binary Exponentiation | $O(\log |N|)$ | $O(1)$ | [`BinaryExponentiationPow.java`](./Day26_BitManipulationAndMath/BinaryExponentiationPow.java) |
+
+---
+
+### Day 27: Intervals & Advanced Greedy (2026-11-28)
+| # | Problem Name | LeetCode Link | Topic Tag | Time | Space | Solution Code |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 229 | Insert Interval | [LeetCode #57](https://leetcode.com/problems/insert-interval/) | Three-Phase Linear Interval Merge | $O(N)$ | $O(N)$ | [`InsertInterval.java`](./Day27_IntervalsAndGreedy/InsertInterval.java) |
+| 230 | Non-overlapping Intervals | [LeetCode #435](https://leetcode.com/problems/non-overlapping-intervals/) | Greedy Interval Scheduling by End Time | $O(N \log N)$ | $O(1)$ | [`NonOverlappingIntervals.java`](./Day27_IntervalsAndGreedy/NonOverlappingIntervals.java) |
+| 231 | Minimum Number of Arrows to Burst Balloons | [LeetCode #452](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/) | Overflow-Safe Interval Intersection Greedy | $O(N \log N)$ | $O(1)$ | [`MinimumArrowsToBurstBalloons.java`](./Day27_IntervalsAndGreedy/MinimumArrowsToBurstBalloons.java) |
+| 232 | Meeting Rooms II | [LeetCode #253](https://leetcode.com/problems/meeting-rooms-ii/) | Min-Heap & Chronological Two-Pointer Sweep | $O(N \log N)$ | $O(N)$ | [`MeetingRoomsII.java`](./Day27_IntervalsAndGreedy/MeetingRoomsII.java) |
+| 233 | Car Pooling | [LeetCode #1094](https://leetcode.com/problems/car-pooling/) | Difference Array & TreeMap Sweep | $O(N + T)$ | $O(T)$ | [`CarPooling.java`](./Day27_IntervalsAndGreedy/CarPooling.java) |
+| 234 | Jump Game II | [LeetCode #45](https://leetcode.com/problems/jump-game-ii/) | Greedy BFS Window Levels | $O(N)$ | $O(1)$ | [`JumpGameII.java`](./Day27_IntervalsAndGreedy/JumpGameII.java) |
+| 235 | Partition Labels | [LeetCode #763](https://leetcode.com/problems/partition-labels/) | Last-Occurrence Greedy Partition | $O(N)$ | $O(1)$ | [`PartitionLabels.java`](./Day27_IntervalsAndGreedy/PartitionLabels.java) |
+| 236 | Candy | [LeetCode #135](https://leetcode.com/problems/candy/) | Two-Pass Greedy & Peak-Valley Slope | $O(N)$ | $O(1)$ | [`CandyDistribution.java`](./Day27_IntervalsAndGreedy/CandyDistribution.java) |
+| 237 | Minimum Platforms Required for Trains | Standard Algorithm (GFG) | Arrival-Departure Sweep-Line Greedy | $O(N \log N)$ | $O(1)$ | [`MinimumPlatformsRequired.java`](./Day27_IntervalsAndGreedy/MinimumPlatformsRequired.java) |
 
 ---
 
