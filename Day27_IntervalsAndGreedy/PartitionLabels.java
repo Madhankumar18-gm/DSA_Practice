@@ -1,4 +1,25 @@
 package Day27_IntervalsAndGreedy;
 
+import java.util.*;
+
 public class PartitionLabels {
+
+    public static List<Integer> partitionLabelsSetCheck(String s) {
+        List<Integer> res = new ArrayList<>();
+        if (s == null || s.isEmpty()) return res;
+        int[] total = new int[26];
+        for (char c : s.toCharArray()) total[c - 'a']++;
+        Set<Character> active = new HashSet<>();
+        int start = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            active.add(c);
+            if (--total[c - 'a'] == 0) active.remove(c);
+            if (active.isEmpty()) {
+                res.add(i - start + 1);
+                start = i + 1;
+            }
+        }
+        return res;
+    }
 }
