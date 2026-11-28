@@ -41,5 +41,7 @@ public class MinimumPlatformsRequired {
         int[] d1 = {910, 1200, 1120, 1130, 1900, 2000};
         assert minPlatformsNaive(a1, d1) == 3 : "Naive failed";
         assert minPlatformsSweep(a1, d1) == 3 : "Sweep failed";
+        assert minPlatformsSweep(new int[]{900, 1100}, new int[]{1000, 1200}) == 1 : "Disjoint trains = 1";
+        assert minPlatformsSweep(null, null) == 0 : "Null arrays";
     }
 }
