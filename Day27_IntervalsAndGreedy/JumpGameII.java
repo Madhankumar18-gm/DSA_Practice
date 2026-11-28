@@ -2,6 +2,13 @@ package Day27_IntervalsAndGreedy;
 
 import java.util.Arrays;
 
+/**
+ * LeetCode 45: Jump Game II
+ *
+ * Complexity:
+ * - Dynamic Programming: O(N^2) time, O(N) space.
+ * - Greedy Implicit BFS Range: O(N) time, O(1) space.
+ */
 public class JumpGameII {
 
     public static int jumpDP(int[] nums) {
@@ -35,5 +42,7 @@ public class JumpGameII {
         assert jumpDP(new int[]{2, 3, 1, 1, 4}) == 2 : "DP failed";
         assert jumpGreedy(new int[]{2, 3, 0, 1, 4}) == 2 : "Greedy failed";
         assert jumpGreedy(new int[]{0}) == 0 : "Single element = 0 jumps";
+
+        System.out.println("Execution completed successfully for JumpGameII.");
     }
 }
