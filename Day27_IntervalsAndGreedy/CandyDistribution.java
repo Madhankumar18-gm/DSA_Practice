@@ -47,5 +47,7 @@ public class CandyDistribution {
         assert candyTwoPass(new int[]{1, 0, 2}) == 5 : "TwoPass [1,0,2] failed";
         assert candyOnePass(new int[]{1, 0, 2}) == 5 : "OnePass [1,0,2] failed";
         assert candyOnePass(new int[]{1, 2, 2}) == 4 : "OnePass [1,2,2] failed";
+        assert candyOnePass(new int[]{1, 3, 2, 2, 1}) == 7 : "Plateau valley failed";
+        assert candyOnePass(new int[]{5}) == 1 : "Single child";
     }
 }
