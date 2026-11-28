@@ -2,6 +2,13 @@ package Day27_IntervalsAndGreedy;
 
 import java.util.*;
 
+/**
+ * LeetCode 1094: Car Pooling
+ *
+ * Complexity:
+ * - TreeMap Event Sweep: O(N log N) time, O(N) space.
+ * - Difference Bucket Array: O(N + maxStop) time, O(maxStop) space.
+ */
 public class CarPooling {
 
     public static boolean carPoolingTreeMap(int[][] trips, int capacity) {
@@ -36,5 +43,7 @@ public class CarPooling {
         assert !carPoolingTreeMap(new int[][]{{2, 1, 5}, {3, 3, 7}}, 4) : "TreeMap cap 4 false";
         assert carPoolingBucket(new int[][]{{2, 1, 5}, {3, 3, 7}}, 5) : "Bucket cap 5 true";
         assert carPoolingBucket(new int[][]{{2, 1, 5}, {3, 5, 7}}, 3) : "Drop-off before pickup";
+
+        System.out.println("Execution completed successfully for CarPooling.");
     }
 }
