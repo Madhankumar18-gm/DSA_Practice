@@ -21,4 +21,8 @@ public class CandyDistribution {
         }
         return total;
     }
+
+    public static void main(String[] args) {
+        assert candyTwoPass(new int[]{1, 0, 2}) == 5 : "TwoPass [1,0,2] failed";
+    }
 }
