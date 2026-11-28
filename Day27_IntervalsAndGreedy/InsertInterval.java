@@ -41,5 +41,7 @@ public class InsertInterval {
     public static void main(String[] args) {
         int[][] r1 = insertSortMerge(new int[][]{{1, 3}, {6, 9}}, new int[]{2, 5});
         assert r1.length == 2 && r1[0][1] == 5 : "SortMerge failed";
+        int[][] r2 = insertLinear(new int[][]{{1,2},{3,5},{6,7},{8,10},{12,16}}, new int[]{4,8});
+        assert r2.length == 3 && r2[1][0] == 3 && r2[1][1] == 10 : "Linear multi-merge failed";
     }
 }
