@@ -2,6 +2,13 @@ package Day27_IntervalsAndGreedy;
 
 import java.util.Arrays;
 
+/**
+ * LeetCode 435: Non-overlapping Intervals
+ *
+ * Complexity:
+ * - Sort by Start + Greedy End Minimization: O(N log N) time.
+ * - Classic Interval Scheduling (Sort by End): O(N log N) time, O(1) extra space.
+ */
 public class NonOverlappingIntervals {
 
     public static int eraseOverlapSortByStart(int[][] intervals) {
@@ -39,5 +46,7 @@ public class NonOverlappingIntervals {
         assert eraseOverlapSortByEnd(new int[][]{{1,2},{1,2},{1,2}}) == 2 : "Duplicate intervals failed";
         assert eraseOverlapSortByEnd(new int[][]{{1,2},{2,3}}) == 0 : "Touching endpoints do not overlap";
         assert eraseOverlapSortByEnd(null) == 0 : "Null input";
+
+        System.out.println("Execution completed successfully for NonOverlappingIntervals.");
     }
 }
