@@ -43,5 +43,7 @@ public class InsertInterval {
         assert r1.length == 2 && r1[0][1] == 5 : "SortMerge failed";
         int[][] r2 = insertLinear(new int[][]{{1,2},{3,5},{6,7},{8,10},{12,16}}, new int[]{4,8});
         assert r2.length == 3 && r2[1][0] == 3 && r2[1][1] == 10 : "Linear multi-merge failed";
+        int[][] r3 = insertLinear(new int[][]{}, new int[]{5, 7});
+        assert r3.length == 1 && r3[0][0] == 5 : "Empty intervals";
     }
 }
