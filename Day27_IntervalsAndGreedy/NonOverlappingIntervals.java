@@ -19,4 +19,8 @@ public class NonOverlappingIntervals {
         }
         return removals;
     }
+
+    public static void main(String[] args) {
+        assert eraseOverlapSortByStart(new int[][]{{1,2},{2,3},{3,4},{1,3}}) == 1 : "Start sort failed";
+    }
 }
