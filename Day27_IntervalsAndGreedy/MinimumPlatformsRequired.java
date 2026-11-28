@@ -16,4 +16,10 @@ public class MinimumPlatformsRequired {
         }
         return maxPlat;
     }
+
+    public static void main(String[] args) {
+        int[] a1 = {900, 940, 950, 1100, 1500, 1800};
+        int[] d1 = {910, 1200, 1120, 1130, 1900, 2000};
+        assert minPlatformsNaive(a1, d1) == 3 : "Naive failed";
+    }
 }
