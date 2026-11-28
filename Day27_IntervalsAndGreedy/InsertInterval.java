@@ -18,4 +18,9 @@ public class InsertInterval {
         }
         return merged.toArray(new int[0][]);
     }
+
+    public static void main(String[] args) {
+        int[][] r1 = insertSortMerge(new int[][]{{1, 3}, {6, 9}}, new int[]{2, 5});
+        assert r1.length == 2 && r1[0][1] == 5 : "SortMerge failed";
+    }
 }
