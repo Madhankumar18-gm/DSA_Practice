@@ -42,5 +42,6 @@ public class PartitionLabels {
     public static void main(String[] args) {
         assert Arrays.asList(9, 7, 8).equals(partitionLabelsSetCheck("ababcbacadefegdehijhklij")) : "SetCheck failed";
         assert Arrays.asList(9, 7, 8).equals(partitionLabelsGreedy("ababcbacadefegdehijhklij")) : "Greedy failed";
+        assert Collections.singletonList(10).equals(partitionLabelsGreedy("eccbbbbdec")) : "Single partition";
     }
 }
