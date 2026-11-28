@@ -2,6 +2,13 @@ package Day27_IntervalsAndGreedy;
 
 import java.util.Arrays;
 
+/**
+ * LeetCode 135: Candy
+ *
+ * Complexity:
+ * - Two-Pass Left & Right Array Greedy: O(N) time, O(N) space.
+ * - One-Pass Up/Down/Peak Slope Counting: O(N) time, O(1) space.
+ */
 public class CandyDistribution {
 
     public static int candyTwoPass(int[] ratings) {
@@ -49,5 +56,7 @@ public class CandyDistribution {
         assert candyOnePass(new int[]{1, 2, 2}) == 4 : "OnePass [1,2,2] failed";
         assert candyOnePass(new int[]{1, 3, 2, 2, 1}) == 7 : "Plateau valley failed";
         assert candyOnePass(new int[]{5}) == 1 : "Single child";
+
+        System.out.println("Execution completed successfully for CandyDistribution.");
     }
 }
