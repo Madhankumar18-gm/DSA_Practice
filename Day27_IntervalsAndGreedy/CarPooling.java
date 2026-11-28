@@ -18,6 +18,20 @@ public class CarPooling {
         return true;
     }
 
+    public static boolean carPoolingBucket(int[][] trips, int capacity) {
+        int[] stops = new int[1001];
+        for (int[] t : trips) {
+            stops[t[1]] += t[0];
+            stops[t[2]] -= t[0];
+        }
+        int load = 0;
+        for (int delta : stops) {
+            load += delta;
+            if (load > capacity) return false;
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
         assert !carPoolingTreeMap(new int[][]{{2, 1, 5}, {3, 3, 7}}, 4) : "TreeMap cap 4 false";
     }
