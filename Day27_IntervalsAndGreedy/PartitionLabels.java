@@ -2,6 +2,13 @@ package Day27_IntervalsAndGreedy;
 
 import java.util.*;
 
+/**
+ * LeetCode 763: Partition Labels
+ *
+ * Complexity:
+ * - Merge Intervals of Character Spans: O(N) time, O(26) space.
+ * - Greedy Last-Index Window Expansion: O(N) time, O(1) space.
+ */
 public class PartitionLabels {
 
     public static List<Integer> partitionLabelsSetCheck(String s) {
@@ -43,5 +50,7 @@ public class PartitionLabels {
         assert Arrays.asList(9, 7, 8).equals(partitionLabelsSetCheck("ababcbacadefegdehijhklij")) : "SetCheck failed";
         assert Arrays.asList(9, 7, 8).equals(partitionLabelsGreedy("ababcbacadefegdehijhklij")) : "Greedy failed";
         assert Collections.singletonList(10).equals(partitionLabelsGreedy("eccbbbbdec")) : "Single partition";
+
+        System.out.println("Execution completed successfully for PartitionLabels.");
     }
 }
