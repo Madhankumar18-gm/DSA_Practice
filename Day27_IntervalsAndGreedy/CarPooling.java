@@ -34,5 +34,6 @@ public class CarPooling {
 
     public static void main(String[] args) {
         assert !carPoolingTreeMap(new int[][]{{2, 1, 5}, {3, 3, 7}}, 4) : "TreeMap cap 4 false";
+        assert carPoolingBucket(new int[][]{{2, 1, 5}, {3, 3, 7}}, 5) : "Bucket cap 5 true";
     }
 }
