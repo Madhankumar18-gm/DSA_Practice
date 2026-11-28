@@ -34,5 +34,6 @@ public class JumpGameII {
     public static void main(String[] args) {
         assert jumpDP(new int[]{2, 3, 1, 1, 4}) == 2 : "DP failed";
         assert jumpGreedy(new int[]{2, 3, 0, 1, 4}) == 2 : "Greedy failed";
+        assert jumpGreedy(new int[]{0}) == 0 : "Single element = 0 jumps";
     }
 }
