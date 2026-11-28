@@ -2,6 +2,13 @@ package Day27_IntervalsAndGreedy;
 
 import java.util.Arrays;
 
+/**
+ * Minimum Platforms Required at a Railway Station
+ *
+ * Complexity:
+ * - Naive Overlap Check: O(N^2) time, O(1) space.
+ * - Sorted Arrival/Departure Two-Pointer Sweep: O(N log N) time, O(1) space.
+ */
 public class MinimumPlatformsRequired {
 
     public static int minPlatformsNaive(int[] arr, int[] dep) {
@@ -43,5 +50,7 @@ public class MinimumPlatformsRequired {
         assert minPlatformsSweep(a1, d1) == 3 : "Sweep failed";
         assert minPlatformsSweep(new int[]{900, 1100}, new int[]{1000, 1200}) == 1 : "Disjoint trains = 1";
         assert minPlatformsSweep(null, null) == 0 : "Null arrays";
+
+        System.out.println("Execution completed successfully for MinimumPlatformsRequired.");
     }
 }
