@@ -18,6 +18,27 @@ public class MeetingRoomsII {
         return minHeap.size();
     }
 
+    public static int minMeetingRoomsChronological(int[][] intervals) {
+        if (intervals == null || intervals.length == 0) return 0;
+        int n = intervals.length;
+        int[] starts = new int[n], ends = new int[n];
+        for (int i = 0; i < n; i++) {
+            starts[i] = intervals[i][0];
+            ends[i] = intervals[i][1];
+        }
+        Arrays.sort(starts);
+        Arrays.sort(ends);
+        int rooms = 0, ePtr = 0;
+        for (int sPtr = 0; sPtr < n; sPtr++) {
+            if (starts[sPtr] < ends[ePtr]) {
+                rooms++;
+            } else {
+                ePtr++;
+            }
+        }
+        return rooms;
+    }
+
     public static void main(String[] args) {
         assert minMeetingRoomsHeap(new int[][]{{0, 30}, {5, 10}, {15, 20}}) == 2 : "Heap failed";
     }
