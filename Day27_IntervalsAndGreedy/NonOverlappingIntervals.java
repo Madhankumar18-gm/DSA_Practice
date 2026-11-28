@@ -1,4 +1,22 @@
 package Day27_IntervalsAndGreedy;
 
+import java.util.Arrays;
+
 public class NonOverlappingIntervals {
+
+    public static int eraseOverlapSortByStart(int[][] intervals) {
+        if (intervals == null || intervals.length == 0) return 0;
+        int[][] arr = intervals.clone();
+        Arrays.sort(arr, (a, b) -> Integer.compare(a[0], b[0]));
+        int removals = 0, prevEnd = arr[0][1];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i][0] < prevEnd) {
+                removals++;
+                prevEnd = Math.min(prevEnd, arr[i][1]);
+            } else {
+                prevEnd = arr[i][1];
+            }
+        }
+        return removals;
+    }
 }
