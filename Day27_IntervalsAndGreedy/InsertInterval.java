@@ -19,6 +19,25 @@ public class InsertInterval {
         return merged.toArray(new int[0][]);
     }
 
+    public static int[][] insertLinear(int[][] intervals, int[] newInterval) {
+        List<int[]> res = new ArrayList<>();
+        int i = 0, n = intervals.length;
+        int start = newInterval[0], end = newInterval[1];
+        while (i < n && intervals[i][1] < start) {
+            res.add(intervals[i++]);
+        }
+        while (i < n && intervals[i][0] <= end) {
+            start = Math.min(start, intervals[i][0]);
+            end = Math.max(end, intervals[i][1]);
+            i++;
+        }
+        res.add(new int[]{start, end});
+        while (i < n) {
+            res.add(intervals[i++]);
+        }
+        return res.toArray(new int[0][]);
+    }
+
     public static void main(String[] args) {
         int[][] r1 = insertSortMerge(new int[][]{{1, 3}, {6, 9}}, new int[]{2, 5});
         assert r1.length == 2 && r1[0][1] == 5 : "SortMerge failed";
