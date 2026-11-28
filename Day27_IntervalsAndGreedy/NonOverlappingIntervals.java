@@ -20,6 +20,20 @@ public class NonOverlappingIntervals {
         return removals;
     }
 
+    public static int eraseOverlapSortByEnd(int[][] intervals) {
+        if (intervals == null || intervals.length == 0) return 0;
+        int[][] arr = intervals.clone();
+        Arrays.sort(arr, (a, b) -> Integer.compare(a[1], b[1]));
+        int keep = 1, lastEnd = arr[0][1];
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i][0] >= lastEnd) {
+                keep++;
+                lastEnd = arr[i][1];
+            }
+        }
+        return arr.length - keep;
+    }
+
     public static void main(String[] args) {
         assert eraseOverlapSortByStart(new int[][]{{1,2},{2,3},{3,4},{1,3}}) == 1 : "Start sort failed";
     }
