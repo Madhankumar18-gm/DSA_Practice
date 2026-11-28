@@ -17,4 +17,8 @@ public class CarPooling {
         }
         return true;
     }
+
+    public static void main(String[] args) {
+        assert !carPoolingTreeMap(new int[][]{{2, 1, 5}, {3, 3, 7}}, 4) : "TreeMap cap 4 false";
+    }
 }
