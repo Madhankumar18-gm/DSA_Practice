@@ -2,6 +2,12 @@ package Day27_IntervalsAndGreedy;
 
 import java.util.Arrays;
 
+/**
+ * LeetCode 452: Minimum Number of Arrows to Burst Balloons
+ *
+ * Complexity:
+ * - Greedy Intersection by End Time: O(N log N) time, O(1) space.
+ */
 public class MinimumArrowsToBurstBalloons {
 
     public static int findMinArrowShotsByStart(int[][] points) {
@@ -38,5 +44,7 @@ public class MinimumArrowsToBurstBalloons {
         assert findMinArrowShotsByStart(new int[][]{{10,16},{2,8},{1,6},{7,12}}) == 2 : "Start failed";
         assert findMinArrowShotsByEnd(new int[][]{{1,2},{3,4},{5,6},{7,8}}) == 4 : "Disjoint failed";
         assert findMinArrowShotsByEnd(new int[][]{{-2147483646,-2147483645},{2147483646,2147483647}}) == 2 : "Integer overflow comparator safe";
+
+        System.out.println("Execution completed successfully for MinimumArrowsToBurstBalloons.");
     }
 }
