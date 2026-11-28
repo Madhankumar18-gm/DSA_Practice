@@ -22,7 +22,30 @@ public class CandyDistribution {
         return total;
     }
 
+    public static int candyOnePass(int[] ratings) {
+        if (ratings == null || ratings.length == 0) return 0;
+        int total = 1, up = 0, down = 0, peak = 0;
+        for (int i = 1; i < ratings.length; i++) {
+            if (ratings[i] > ratings[i - 1]) {
+                up++;
+                peak = up;
+                down = 0;
+                total += 1 + up;
+            } else if (ratings[i] == ratings[i - 1]) {
+                up = down = peak = 0;
+                total += 1;
+            } else {
+                up = 0;
+                down++;
+                total += 1 + down + (peak >= down ? -1 : 0);
+            }
+        }
+        return total;
+    }
+
     public static void main(String[] args) {
         assert candyTwoPass(new int[]{1, 0, 2}) == 5 : "TwoPass [1,0,2] failed";
+        assert candyOnePass(new int[]{1, 0, 2}) == 5 : "OnePass [1,0,2] failed";
+        assert candyOnePass(new int[]{1, 2, 2}) == 4 : "OnePass [1,2,2] failed";
     }
 }
