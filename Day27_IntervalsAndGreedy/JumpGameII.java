@@ -17,4 +17,8 @@ public class JumpGameII {
         }
         return dp[n - 1];
     }
+
+    public static void main(String[] args) {
+        assert jumpDP(new int[]{2, 3, 1, 1, 4}) == 2 : "DP failed";
+    }
 }
