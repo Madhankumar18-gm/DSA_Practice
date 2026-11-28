@@ -42,5 +42,7 @@ public class MeetingRoomsII {
     public static void main(String[] args) {
         assert minMeetingRoomsHeap(new int[][]{{0, 30}, {5, 10}, {15, 20}}) == 2 : "Heap failed";
         assert minMeetingRoomsChronological(new int[][]{{0, 30}, {5, 10}, {15, 20}}) == 2 : "Chronological failed";
+        assert minMeetingRoomsChronological(new int[][]{{7, 10}, {2, 4}}) == 1 : "Non-overlapping = 1";
+        assert minMeetingRoomsChronological(null) == 0 : "Null input";
     }
 }
