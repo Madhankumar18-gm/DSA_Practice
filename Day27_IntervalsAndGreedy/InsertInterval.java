@@ -2,6 +2,13 @@ package Day27_IntervalsAndGreedy;
 
 import java.util.*;
 
+/**
+ * LeetCode 57: Insert Interval
+ *
+ * Complexity:
+ * - Append + Sort + Merge: O(N log N) time.
+ * - Three-Phase Linear Scan: O(N) time, O(N) output space.
+ */
 public class InsertInterval {
 
     public static int[][] insertSortMerge(int[][] intervals, int[] newInterval) {
@@ -45,5 +52,7 @@ public class InsertInterval {
         assert r2.length == 3 && r2[1][0] == 3 && r2[1][1] == 10 : "Linear multi-merge failed";
         int[][] r3 = insertLinear(new int[][]{}, new int[]{5, 7});
         assert r3.length == 1 && r3[0][0] == 5 : "Empty intervals";
+
+        System.out.println("Execution completed successfully for InsertInterval.");
     }
 }
