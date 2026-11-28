@@ -18,7 +18,21 @@ public class JumpGameII {
         return dp[n - 1];
     }
 
+    public static int jumpGreedy(int[] nums) {
+        if (nums == null || nums.length <= 1) return 0;
+        int jumps = 0, currentEnd = 0, farthest = 0;
+        for (int i = 0; i < nums.length - 1; i++) {
+            farthest = Math.max(farthest, i + nums[i]);
+            if (i == currentEnd) {
+                jumps++;
+                currentEnd = farthest;
+            }
+        }
+        return jumps;
+    }
+
     public static void main(String[] args) {
         assert jumpDP(new int[]{2, 3, 1, 1, 4}) == 2 : "DP failed";
+        assert jumpGreedy(new int[]{2, 3, 0, 1, 4}) == 2 : "Greedy failed";
     }
 }
