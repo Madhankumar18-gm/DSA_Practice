@@ -51,5 +51,6 @@ public class BinaryTreeMaximumPathSum {
         TreeNode r1 = new TreeNode(-10, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)));
         assert maxPathSumAllRoots(r1) == 42 : "AllRoots failed";
         assert maxPathSumOptimal(r1) == 42 : "Optimal failed";
+        assert maxPathSumOptimal(new TreeNode(-3)) == -3 : "Single negative node";
     }
 }
