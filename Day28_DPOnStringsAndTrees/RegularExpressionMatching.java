@@ -1,4 +1,22 @@
 package Day28_DPOnStringsAndTrees;
 
 public class RegularExpressionMatching {
+
+    public static boolean isMatchMemo(String s, String p) {
+        Boolean[][] memo = new Boolean[s.length() + 1][p.length() + 1];
+        return dfsMatch(0, 0, s, p, memo);
+    }
+
+    private static boolean dfsMatch(int i, int j, String s, String p, Boolean[][] memo) {
+        if (memo[i][j] != null) return memo[i][j];
+        if (j == p.length()) return memo[i][j] = (i == s.length());
+        boolean firstMatch = (i < s.length() && (p.charAt(j) == s.charAt(i) || p.charAt(j) == '.'));
+        boolean ans;
+        if (j + 1 < p.length() && p.charAt(j + 1) == '*') {
+            ans = dfsMatch(i, j + 2, s, p, memo) || (firstMatch && dfsMatch(i + 1, j, s, p, memo));
+        } else {
+            ans = firstMatch && dfsMatch(i + 1, j + 1, s, p, memo);
+        }
+        return memo[i][j] = ans;
+    }
 }
