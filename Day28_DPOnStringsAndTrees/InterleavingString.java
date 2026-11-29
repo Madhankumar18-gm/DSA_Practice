@@ -15,4 +15,8 @@ public class InterleavingString {
         }
         return dp[m][n];
     }
+
+    public static void main(String[] args) {
+        assert isInterleave2D("aabcc", "dbbca", "aadbbcbcac") : "2D interleave true";
+    }
 }
