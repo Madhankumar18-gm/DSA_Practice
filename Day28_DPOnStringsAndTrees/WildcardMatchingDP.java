@@ -1,5 +1,12 @@
 package Day28_DPOnStringsAndTrees;
 
+/**
+ * LeetCode 44: Wildcard Matching
+ *
+ * Complexity:
+ * - Bottom-Up 2D DP: O(M * N) time, O(M * N) space.
+ * - Greedy Two-Pointer Backtracking on '*': O(M * N) worst, O(M + N) average, O(1) space.
+ */
 public class WildcardMatchingDP {
 
     public static boolean isMatchDP(String s, String p) {
@@ -48,5 +55,7 @@ public class WildcardMatchingDP {
         assert isMatchGreedy("adceb", "*a*b") : "Greedy wildcard match";
         assert !isMatchGreedy("acdcb", "a*c?b") : "Greedy mismatch";
         assert isMatchGreedy("", "***") : "Empty vs stars";
+
+        System.out.println("Execution completed successfully for WildcardMatchingDP.");
     }
 }
