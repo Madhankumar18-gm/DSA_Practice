@@ -1,4 +1,34 @@
 package Day28_DPOnStringsAndTrees;
 
 public class BinaryTreeMaximumPathSum {
+
+    public static class TreeNode {
+        public int val;
+        public TreeNode left, right;
+        public TreeNode(int val) { this.val = val; }
+        public TreeNode(int val, TreeNode left, TreeNode right) {
+            this.val = val; this.left = left; this.right = right;
+        }
+    }
+
+    public static int maxPathSumAllRoots(TreeNode root) {
+        if (root == null) return 0;
+        int[] max = {Integer.MIN_VALUE};
+        visitAll(root, max);
+        return max[0];
+    }
+
+    private static void visitAll(TreeNode node, int[] max) {
+        if (node == null) return;
+        int left = Math.max(0, maxDownGain(node.left));
+        int right = Math.max(0, maxDownGain(node.right));
+        max[0] = Math.max(max[0], node.val + left + right);
+        visitAll(node.left, max);
+        visitAll(node.right, max);
+    }
+
+    private static int maxDownGain(TreeNode node) {
+        if (node == null) return 0;
+        return node.val + Math.max(0, Math.max(maxDownGain(node.left), maxDownGain(node.right)));
+    }
 }
