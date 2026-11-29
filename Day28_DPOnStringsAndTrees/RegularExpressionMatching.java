@@ -19,4 +19,9 @@ public class RegularExpressionMatching {
         }
         return memo[i][j] = ans;
     }
+
+    public static void main(String[] args) {
+        assert !isMatchMemo("aa", "a") : "Memo aa vs a";
+        assert isMatchMemo("ab", ".*") : "Memo .* failed";
+    }
 }
