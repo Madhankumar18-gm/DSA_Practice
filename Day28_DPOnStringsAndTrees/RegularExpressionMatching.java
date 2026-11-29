@@ -1,5 +1,12 @@
 package Day28_DPOnStringsAndTrees;
 
+/**
+ * LeetCode 10: Regular Expression Matching
+ *
+ * Complexity:
+ * - Top-Down Memoization: O(M * N) time, O(M * N) space.
+ * - Bottom-Up 2D DP: O(M * N) time, O(M * N) space.
+ */
 public class RegularExpressionMatching {
 
     public static boolean isMatchMemo(String s, String p) {
@@ -49,5 +56,7 @@ public class RegularExpressionMatching {
         assert isMatchMemo("ab", ".*") : "Memo .* failed";
         assert isMatchBottomUp("aab", "c*a*b") : "BottomUp c*a*b failed";
         assert !isMatchBottomUp("mississippi", "mis*is*p*.") : "Mississippi false";
+
+        System.out.println("Execution completed successfully for RegularExpressionMatching.");
     }
 }
