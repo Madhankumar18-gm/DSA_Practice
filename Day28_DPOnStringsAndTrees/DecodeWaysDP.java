@@ -1,5 +1,12 @@
 package Day28_DPOnStringsAndTrees;
 
+/**
+ * LeetCode 91: Decode Ways
+ *
+ * Complexity:
+ * - Top-Down Memoization: O(N) time, O(N) space.
+ * - Rolling Space-Optimized DP: O(N) time, O(1) space.
+ */
 public class DecodeWaysDP {
 
     public static int numDecodingsMemo(String s) {
@@ -40,5 +47,7 @@ public class DecodeWaysDP {
         assert numDecodingsOptimal("12") == 2 : "Optimal 12 failed";
         assert numDecodingsOptimal("06") == 0 : "Leading zero";
         assert numDecodingsOptimal("10") == 1 : "Single 10";
+
+        System.out.println("Execution completed successfully for DecodeWaysDP.");
     }
 }
