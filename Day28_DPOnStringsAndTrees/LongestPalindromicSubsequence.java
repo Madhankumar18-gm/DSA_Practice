@@ -18,4 +18,8 @@ public class LongestPalindromicSubsequence {
         }
         return dp[0][n - 1];
     }
+
+    public static void main(String[] args) {
+        assert longestPalindromeSubseq2D("bbbab") == 4 : "2D failed";
+    }
 }
