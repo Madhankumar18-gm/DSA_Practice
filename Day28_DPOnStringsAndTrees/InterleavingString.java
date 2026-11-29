@@ -36,5 +36,7 @@ public class InterleavingString {
 
     public static void main(String[] args) {
         assert isInterleave2D("aabcc", "dbbca", "aadbbcbcac") : "2D interleave true";
+        assert isInterleave1D("aabcc", "dbbca", "aadbbcbcac") : "1D interleave true";
+        assert !isInterleave1D("aabcc", "dbbca", "aadbbbaccc") : "1D interleave false";
     }
 }
