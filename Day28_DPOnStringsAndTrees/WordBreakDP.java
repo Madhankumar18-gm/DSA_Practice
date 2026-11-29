@@ -2,6 +2,13 @@ package Day28_DPOnStringsAndTrees;
 
 import java.util.*;
 
+/**
+ * LeetCode 139: Word Break
+ *
+ * Complexity:
+ * - Top-Down Memoization: O(N^2) time, O(N) space.
+ * - Bottom-Up 1D DP: O(N^2) time, O(N) space.
+ */
 public class WordBreakDP {
 
     public static boolean wordBreakMemo(String s, List<String> wordDict) {
@@ -45,5 +52,7 @@ public class WordBreakDP {
         assert !wordBreakDP("catsandog", Arrays.asList("cats", "dog", "sand", "and", "cat")) : "Impossible segmentation";
         assert wordBreakDP("", Collections.singletonList("a")) : "Empty string = true";
         assert !wordBreakDP("a", Collections.emptyList()) : "Empty dict";
+
+        System.out.println("Execution completed successfully for WordBreakDP.");
     }
 }
