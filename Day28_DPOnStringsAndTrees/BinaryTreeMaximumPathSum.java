@@ -32,8 +32,24 @@ public class BinaryTreeMaximumPathSum {
         return node.val + Math.max(0, Math.max(maxDownGain(node.left), maxDownGain(node.right)));
     }
 
+    public static int maxPathSumOptimal(TreeNode root) {
+        if (root == null) return 0;
+        int[] globalMax = {Integer.MIN_VALUE};
+        postOrderGain(root, globalMax);
+        return globalMax[0];
+    }
+
+    private static int postOrderGain(TreeNode node, int[] globalMax) {
+        if (node == null) return 0;
+        int left = Math.max(0, postOrderGain(node.left, globalMax));
+        int right = Math.max(0, postOrderGain(node.right, globalMax));
+        globalMax[0] = Math.max(globalMax[0], node.val + left + right);
+        return node.val + Math.max(left, right);
+    }
+
     public static void main(String[] args) {
         TreeNode r1 = new TreeNode(-10, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)));
         assert maxPathSumAllRoots(r1) == 42 : "AllRoots failed";
+        assert maxPathSumOptimal(r1) == 42 : "Optimal failed";
     }
 }
