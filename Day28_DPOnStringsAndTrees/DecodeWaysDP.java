@@ -38,5 +38,7 @@ public class DecodeWaysDP {
         assert numDecodingsMemo("226") == 3 : "Memo 226 failed";
         assert numDecodingsOptimal("226") == 3 : "Optimal 226 failed";
         assert numDecodingsOptimal("12") == 2 : "Optimal 12 failed";
+        assert numDecodingsOptimal("06") == 0 : "Leading zero";
+        assert numDecodingsOptimal("10") == 1 : "Single 10";
     }
 }
