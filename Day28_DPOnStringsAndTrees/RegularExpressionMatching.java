@@ -48,5 +48,6 @@ public class RegularExpressionMatching {
         assert !isMatchMemo("aa", "a") : "Memo aa vs a";
         assert isMatchMemo("ab", ".*") : "Memo .* failed";
         assert isMatchBottomUp("aab", "c*a*b") : "BottomUp c*a*b failed";
+        assert !isMatchBottomUp("mississippi", "mis*is*p*.") : "Mississippi false";
     }
 }
