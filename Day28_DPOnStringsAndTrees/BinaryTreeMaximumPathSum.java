@@ -1,5 +1,11 @@
 package Day28_DPOnStringsAndTrees;
 
+/**
+ * LeetCode 124: Binary Tree Maximum Path Sum
+ *
+ * Complexity:
+ * - Single-Pass Post-Order Branch Gain DP: O(N) time, O(H) stack space.
+ */
 public class BinaryTreeMaximumPathSum {
 
     public static class TreeNode {
@@ -52,5 +58,7 @@ public class BinaryTreeMaximumPathSum {
         assert maxPathSumAllRoots(r1) == 42 : "AllRoots failed";
         assert maxPathSumOptimal(r1) == 42 : "Optimal failed";
         assert maxPathSumOptimal(new TreeNode(-3)) == -3 : "Single negative node";
+
+        System.out.println("Execution completed successfully for BinaryTreeMaximumPathSum.");
     }
 }
