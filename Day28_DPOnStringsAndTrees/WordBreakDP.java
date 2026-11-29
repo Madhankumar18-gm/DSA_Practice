@@ -21,4 +21,8 @@ public class WordBreakDP {
         }
         return memo[idx] = false;
     }
+
+    public static void main(String[] args) {
+        assert wordBreakMemo("leetcode", Arrays.asList("leet", "code")) : "Memo failed";
+    }
 }
