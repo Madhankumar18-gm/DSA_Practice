@@ -43,5 +43,7 @@ public class WordBreakDP {
         assert wordBreakMemo("leetcode", Arrays.asList("leet", "code")) : "Memo failed";
         assert wordBreakDP("applepenapple", Arrays.asList("apple", "pen")) : "DP failed";
         assert !wordBreakDP("catsandog", Arrays.asList("cats", "dog", "sand", "and", "cat")) : "Impossible segmentation";
+        assert wordBreakDP("", Collections.singletonList("a")) : "Empty string = true";
+        assert !wordBreakDP("a", Collections.emptyList()) : "Empty dict";
     }
 }
