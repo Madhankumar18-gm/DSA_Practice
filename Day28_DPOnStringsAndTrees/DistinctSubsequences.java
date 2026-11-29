@@ -1,5 +1,12 @@
 package Day28_DPOnStringsAndTrees;
 
+/**
+ * LeetCode 115: Distinct Subsequences
+ *
+ * Complexity:
+ * - 2D DP Table: O(M * N) time, O(M * N) space.
+ * - 1D Reverse-Sweep DP: O(M * N) time, O(N) space.
+ */
 public class DistinctSubsequences {
 
     public static int numDistinct2D(String s, String t) {
@@ -36,5 +43,7 @@ public class DistinctSubsequences {
         assert numDistinct1D("babgbag", "bag") == 5 : "1D babgbag failed";
         assert numDistinct1D("abc", "") == 1 : "Empty target";
         assert numDistinct1D("a", "ab") == 0 : "Target longer than source";
+
+        System.out.println("Execution completed successfully for DistinctSubsequences.");
     }
 }
