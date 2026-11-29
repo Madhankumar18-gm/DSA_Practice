@@ -31,4 +31,9 @@ public class BinaryTreeMaximumPathSum {
         if (node == null) return 0;
         return node.val + Math.max(0, Math.max(maxDownGain(node.left), maxDownGain(node.right)));
     }
+
+    public static void main(String[] args) {
+        TreeNode r1 = new TreeNode(-10, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)));
+        assert maxPathSumAllRoots(r1) == 42 : "AllRoots failed";
+    }
 }
