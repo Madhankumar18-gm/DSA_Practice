@@ -6,8 +6,8 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 
 ## 📊 Repository Summary
 
-- **Total Problems Solved**: `237 Problems`
-- **Total Git Commits**: `1,969+ Commits`
+- **Total Problems Solved**: `246 Problems`
+- **Total Git Commits**: `2,029+ Commits`
 - **Primary Language**: `Java 17+`
 - **Remote Repository**: [GitHub - DSA_Practice](https://github.com/Madhankumar18-gm/DSA_Practice.git)
 
@@ -42,6 +42,7 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 - [x] **Day 25 - Disjoint Set Union & Advanced Graphs** (Redundant Connection, Accounts Merge, Satisfiability of Equality Equations, Most Stones Removed, Network Connected Operations, Smallest String With Swaps, Evaluate Division, Regions Cut By Slashes, Find If Path Exists) — `9 Problems` | `60 Commits`
 - [x] **Day 26 - Bit Manipulation & Number Theory** (Single Number II, Single Number III, Counting Bits, Reverse Bits, Bitwise AND Range, Sum of Two Integers, Divide Two Integers, Count Primes Sieve, Binary Exponentiation Pow(x, n)) — `9 Problems` | `60 Commits`
 - [x] **Day 27 - Intervals & Advanced Greedy** (Insert Interval, Non-overlapping Intervals, Minimum Arrows Balloons, Meeting Rooms II, Car Pooling, Jump Game II, Partition Labels, Candy Distribution, Minimum Platforms Sweep-Line) — `9 Problems` | `60 Commits`
+- [x] **Day 28 - Dynamic Programming on Strings & Trees** (Word Break, Decode Ways, Distinct Subsequences, Interleaving String, Wildcard Matching, Regular Expression Matching, House Robber III, Binary Tree Maximum Path Sum, Longest Palindromic Subsequence) — `9 Problems` | `60 Commits`
 
 ---
 
@@ -184,6 +185,17 @@ DSA Practice/
 │   ├── PartitionLabels.java
 │   ├── CandyDistribution.java
 │   └── MinimumPlatformsRequired.java
+│
+├── Day28_DPOnStringsAndTrees/         # Topic Folder Day 28 (9 problems)
+│   ├── WordBreakDP.java
+│   ├── DecodeWaysDP.java
+│   ├── DistinctSubsequences.java
+│   ├── InterleavingString.java
+│   ├── WildcardMatchingDP.java
+│   ├── RegularExpressionMatching.java
+│   ├── HouseRobberIII.java
+│   ├── BinaryTreeMaximumPathSum.java
+│   └── LongestPalindromicSubsequence.java
 │
 ├── LeetCode/                            # Daily Date Folders for LeetCode Problems
 │   ├── 2026-09-22/                      # 2026-09-22 Daily Log (7 problems)
@@ -534,6 +546,21 @@ DSA Practice/
 | 235 | Partition Labels | [LeetCode #763](https://leetcode.com/problems/partition-labels/) | Last-Occurrence Greedy Partition | $O(N)$ | $O(1)$ | [`PartitionLabels.java`](./Day27_IntervalsAndGreedy/PartitionLabels.java) |
 | 236 | Candy | [LeetCode #135](https://leetcode.com/problems/candy/) | Two-Pass Greedy & Peak-Valley Slope | $O(N)$ | $O(1)$ | [`CandyDistribution.java`](./Day27_IntervalsAndGreedy/CandyDistribution.java) |
 | 237 | Minimum Platforms Required for Trains | Standard Algorithm (GFG) | Arrival-Departure Sweep-Line Greedy | $O(N \log N)$ | $O(1)$ | [`MinimumPlatformsRequired.java`](./Day27_IntervalsAndGreedy/MinimumPlatformsRequired.java) |
+
+---
+
+### Day 28: Dynamic Programming on Strings & Trees (2026-11-29)
+| # | Problem Name | LeetCode Link | Topic Tag | Time | Space | Solution Code |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 238 | Word Break | [LeetCode #139](https://leetcode.com/problems/word-break/) | String Partition 1D DP | $O(N^2)$ | $O(N)$ | [`WordBreakDP.java`](./Day28_DPOnStringsAndTrees/WordBreakDP.java) |
+| 239 | Decode Ways | [LeetCode #91](https://leetcode.com/problems/decode-ways/) | Fibonacci-Style Conditional 1D DP | $O(N)$ | $O(1)$ | [`DecodeWaysDP.java`](./Day28_DPOnStringsAndTrees/DecodeWaysDP.java) |
+| 240 | Distinct Subsequences | [LeetCode #115](https://leetcode.com/problems/distinct-subsequences/) | 2D / Rolling 1D Subsequence Matching DP | $O(M \cdot N)$ | $O(N)$ | [`DistinctSubsequences.java`](./Day28_DPOnStringsAndTrees/DistinctSubsequences.java) |
+| 241 | Interleaving String | [LeetCode #97](https://leetcode.com/problems/interleaving-string/) | 2D Grid String DP | $O(M \cdot N)$ | $O(N)$ | [`InterleavingString.java`](./Day28_DPOnStringsAndTrees/InterleavingString.java) |
+| 242 | Wildcard Matching | [LeetCode #44](https://leetcode.com/problems/wildcard-matching/) | 2D Matching DP & Greedy Star Pointer | $O(M \cdot N)$ | $O(1)$ | [`WildcardMatchingDP.java`](./Day28_DPOnStringsAndTrees/WildcardMatchingDP.java) |
+| 243 | Regular Expression Matching | [LeetCode #10](https://leetcode.com/problems/regular-expression-matching/) | Regex Pattern 2D DP | $O(M \cdot N)$ | $O(M \cdot N)$ | [`RegularExpressionMatching.java`](./Day28_DPOnStringsAndTrees/RegularExpressionMatching.java) |
+| 244 | House Robber III | [LeetCode #337](https://leetcode.com/problems/house-robber-iii/) | Tree Post-Order State Pair DP | $O(N)$ | $O(H)$ | [`HouseRobberIII.java`](./Day28_DPOnStringsAndTrees/HouseRobberIII.java) |
+| 245 | Binary Tree Maximum Path Sum | [LeetCode #124](https://leetcode.com/problems/binary-tree-maximum-path-sum/) | Tree Post-Order Global Path DP | $O(N)$ | $O(H)$ | [`BinaryTreeMaximumPathSum.java`](./Day28_DPOnStringsAndTrees/BinaryTreeMaximumPathSum.java) |
+| 246 | Longest Palindromic Subsequence | [LeetCode #516](https://leetcode.com/problems/longest-palindromic-subsequence/) | Interval / Reverse 1D String DP | $O(N^2)$ | $O(N)$ | [`LongestPalindromicSubsequence.java`](./Day28_DPOnStringsAndTrees/LongestPalindromicSubsequence.java) |
 
 ---
 
