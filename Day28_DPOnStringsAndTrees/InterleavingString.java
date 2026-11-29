@@ -1,5 +1,12 @@
 package Day28_DPOnStringsAndTrees;
 
+/**
+ * LeetCode 97: Interleaving String
+ *
+ * Complexity:
+ * - 2D Boolean DP: O(M * N) time, O(M * N) space.
+ * - Rolling 1D Boolean DP: O(M * N) time, O(N) space.
+ */
 public class InterleavingString {
 
     public static boolean isInterleave2D(String s1, String s2, String s3) {
@@ -39,5 +46,7 @@ public class InterleavingString {
         assert isInterleave1D("aabcc", "dbbca", "aadbbcbcac") : "1D interleave true";
         assert !isInterleave1D("aabcc", "dbbca", "aadbbbaccc") : "1D interleave false";
         assert isInterleave1D("", "", "") : "All empty";
+
+        System.out.println("Execution completed successfully for InterleavingString.");
     }
 }
