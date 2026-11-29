@@ -1,4 +1,24 @@
 package Day28_DPOnStringsAndTrees;
 
+import java.util.*;
+
 public class WordBreakDP {
+
+    public static boolean wordBreakMemo(String s, List<String> wordDict) {
+        if (s == null || wordDict == null) return false;
+        Set<String> dict = new HashSet<>(wordDict);
+        Boolean[] memo = new Boolean[s.length()];
+        return canBreak(0, s, dict, memo);
+    }
+
+    private static boolean canBreak(int idx, String s, Set<String> dict, Boolean[] memo) {
+        if (idx == s.length()) return true;
+        if (memo[idx] != null) return memo[idx];
+        for (int end = idx + 1; end <= s.length(); end++) {
+            if (dict.contains(s.substring(idx, end)) && canBreak(end, s, dict, memo)) {
+                return memo[idx] = true;
+            }
+        }
+        return memo[idx] = false;
+    }
 }
