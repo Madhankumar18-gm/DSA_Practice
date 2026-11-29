@@ -41,5 +41,7 @@ public class WordBreakDP {
 
     public static void main(String[] args) {
         assert wordBreakMemo("leetcode", Arrays.asList("leet", "code")) : "Memo failed";
+        assert wordBreakDP("applepenapple", Arrays.asList("apple", "pen")) : "DP failed";
+        assert !wordBreakDP("catsandog", Arrays.asList("cats", "dog", "sand", "and", "cat")) : "Impossible segmentation";
     }
 }
