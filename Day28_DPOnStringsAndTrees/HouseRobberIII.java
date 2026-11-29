@@ -30,10 +30,26 @@ public class HouseRobberIII {
         return best;
     }
 
+    public static int robOptimal(TreeNode root) {
+        int[] res = dfsPair(root);
+        return Math.max(res[0], res[1]);
+    }
+
+    // Returns [maxWhenRobbingNode, maxWhenSkippingNode]
+    private static int[] dfsPair(TreeNode node) {
+        if (node == null) return new int[]{0, 0};
+        int[] left = dfsPair(node.left);
+        int[] right = dfsPair(node.right);
+        int rob = node.val + left[1] + right[1];
+        int skip = Math.max(left[0], left[1]) + Math.max(right[0], right[1]);
+        return new int[]{rob, skip};
+    }
+
     public static void main(String[] args) {
         TreeNode root1 = new TreeNode(3,
             new TreeNode(2, null, new TreeNode(3)),
             new TreeNode(3, null, new TreeNode(1)));
         assert robMemo(root1) == 7 : "Memo failed";
+        assert robOptimal(root1) == 7 : "Optimal failed";
     }
 }
