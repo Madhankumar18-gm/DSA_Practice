@@ -19,4 +19,8 @@ public class DecodeWaysDP {
         }
         return memo[i] = ways;
     }
+
+    public static void main(String[] args) {
+        assert numDecodingsMemo("226") == 3 : "Memo 226 failed";
+    }
 }
