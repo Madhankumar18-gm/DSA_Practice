@@ -21,4 +21,9 @@ public class WildcardMatchingDP {
         }
         return dp[m][n];
     }
+
+    public static void main(String[] args) {
+        assert !isMatchDP("aa", "a") : "DP aa vs a";
+        assert isMatchDP("adceb", "*a*b") : "DP wildcard match";
+    }
 }
