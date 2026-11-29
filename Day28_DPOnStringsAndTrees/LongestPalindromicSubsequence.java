@@ -1,5 +1,12 @@
 package Day28_DPOnStringsAndTrees;
 
+/**
+ * LeetCode 516: Longest Palindromic Subsequence
+ *
+ * Complexity:
+ * - Interval 2D DP: O(N^2) time, O(N^2) space.
+ * - Rolling 1D Interval DP: O(N^2) time, O(N) space.
+ */
 public class LongestPalindromicSubsequence {
 
     public static int longestPalindromeSubseq2D(String s) {
@@ -45,5 +52,7 @@ public class LongestPalindromicSubsequence {
         assert longestPalindromeSubseq1D("cbbd") == 2 : "1D cbbd failed";
         assert longestPalindromeSubseq1D("a") == 1 : "Single char";
         assert longestPalindromeSubseq1D(null) == 0 : "Null string";
+
+        System.out.println("Execution completed successfully for LongestPalindromicSubsequence.");
     }
 }
