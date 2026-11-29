@@ -47,5 +47,6 @@ public class WildcardMatchingDP {
         assert isMatchDP("adceb", "*a*b") : "DP wildcard match";
         assert isMatchGreedy("adceb", "*a*b") : "Greedy wildcard match";
         assert !isMatchGreedy("acdcb", "a*c?b") : "Greedy mismatch";
+        assert isMatchGreedy("", "***") : "Empty vs stars";
     }
 }
