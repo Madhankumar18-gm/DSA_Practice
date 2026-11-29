@@ -43,5 +43,7 @@ public class LongestPalindromicSubsequence {
         assert longestPalindromeSubseq2D("bbbab") == 4 : "2D failed";
         assert longestPalindromeSubseq1D("bbbab") == 4 : "1D bbbab failed";
         assert longestPalindromeSubseq1D("cbbd") == 2 : "1D cbbd failed";
+        assert longestPalindromeSubseq1D("a") == 1 : "Single char";
+        assert longestPalindromeSubseq1D(null) == 0 : "Null string";
     }
 }
