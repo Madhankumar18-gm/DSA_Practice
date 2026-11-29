@@ -29,4 +29,11 @@ public class HouseRobberIII {
         memo.put(node, best);
         return best;
     }
+
+    public static void main(String[] args) {
+        TreeNode root1 = new TreeNode(3,
+            new TreeNode(2, null, new TreeNode(3)),
+            new TreeNode(3, null, new TreeNode(1)));
+        assert robMemo(root1) == 7 : "Memo failed";
+    }
 }
