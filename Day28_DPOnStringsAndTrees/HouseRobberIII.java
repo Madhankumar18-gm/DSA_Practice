@@ -3,6 +3,13 @@ package Day28_DPOnStringsAndTrees;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * LeetCode 337: House Robber III
+ *
+ * Complexity:
+ * - Memoized Tree Recursion: O(N) time, O(N) HashMap space.
+ * - Bottom-Up Post-Order Pair [rob, skip]: O(N) time, O(H) recursion space.
+ */
 public class HouseRobberIII {
 
     public static class TreeNode {
@@ -52,5 +59,7 @@ public class HouseRobberIII {
         assert robMemo(root1) == 7 : "Memo failed";
         assert robOptimal(root1) == 7 : "Optimal failed";
         assert robOptimal(null) == 0 : "Null root";
+
+        System.out.println("Execution completed successfully for HouseRobberIII.");
     }
 }
