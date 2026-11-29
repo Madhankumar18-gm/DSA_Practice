@@ -34,5 +34,7 @@ public class DistinctSubsequences {
     public static void main(String[] args) {
         assert numDistinct2D("rabbbit", "rabbit") == 3 : "2D failed";
         assert numDistinct1D("babgbag", "bag") == 5 : "1D babgbag failed";
+        assert numDistinct1D("abc", "") == 1 : "Empty target";
+        assert numDistinct1D("a", "ab") == 0 : "Target longer than source";
     }
 }
