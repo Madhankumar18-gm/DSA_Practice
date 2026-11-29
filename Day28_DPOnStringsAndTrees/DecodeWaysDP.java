@@ -36,5 +36,7 @@ public class DecodeWaysDP {
 
     public static void main(String[] args) {
         assert numDecodingsMemo("226") == 3 : "Memo 226 failed";
+        assert numDecodingsOptimal("226") == 3 : "Optimal 226 failed";
+        assert numDecodingsOptimal("12") == 2 : "Optimal 12 failed";
     }
 }
