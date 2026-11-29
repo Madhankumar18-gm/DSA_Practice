@@ -45,5 +45,7 @@ public class WildcardMatchingDP {
     public static void main(String[] args) {
         assert !isMatchDP("aa", "a") : "DP aa vs a";
         assert isMatchDP("adceb", "*a*b") : "DP wildcard match";
+        assert isMatchGreedy("adceb", "*a*b") : "Greedy wildcard match";
+        assert !isMatchGreedy("acdcb", "a*c?b") : "Greedy mismatch";
     }
 }
