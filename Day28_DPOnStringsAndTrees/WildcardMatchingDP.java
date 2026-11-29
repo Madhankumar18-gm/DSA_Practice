@@ -22,6 +22,26 @@ public class WildcardMatchingDP {
         return dp[m][n];
     }
 
+    public static boolean isMatchGreedy(String s, String p) {
+        int si = 0, pi = 0, starIdx = -1, matchIdx = 0;
+        while (si < s.length()) {
+            if (pi < p.length() && (p.charAt(pi) == '?' || p.charAt(pi) == s.charAt(si))) {
+                si++;
+                pi++;
+            } else if (pi < p.length() && p.charAt(pi) == '*') {
+                starIdx = pi++;
+                matchIdx = si;
+            } else if (starIdx != -1) {
+                pi = starIdx + 1;
+                si = ++matchIdx;
+            } else {
+                return false;
+            }
+        }
+        while (pi < p.length() && p.charAt(pi) == '*') pi++;
+        return pi == p.length();
+    }
+
     public static void main(String[] args) {
         assert !isMatchDP("aa", "a") : "DP aa vs a";
         assert isMatchDP("adceb", "*a*b") : "DP wildcard match";
