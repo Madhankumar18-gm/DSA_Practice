@@ -16,4 +16,8 @@ public class DistinctSubsequences {
         }
         return dp[m][n];
     }
+
+    public static void main(String[] args) {
+        assert numDistinct2D("rabbbit", "rabbit") == 3 : "2D failed";
+    }
 }
