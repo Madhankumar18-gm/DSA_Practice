@@ -51,5 +51,6 @@ public class HouseRobberIII {
             new TreeNode(3, null, new TreeNode(1)));
         assert robMemo(root1) == 7 : "Memo failed";
         assert robOptimal(root1) == 7 : "Optimal failed";
+        assert robOptimal(null) == 0 : "Null root";
     }
 }
