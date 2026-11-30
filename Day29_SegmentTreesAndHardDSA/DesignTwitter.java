@@ -2,6 +2,13 @@ package Day29_SegmentTreesAndHardDSA;
 
 import java.util.*;
 
+/**
+ * LeetCode 355: Design Twitter
+ *
+ * Complexity:
+ * - postTweet / follow / unfollow: O(1) time.
+ * - getNewsFeed: O(F log F + 10 log F) time merging top 10 tweets from F followed users.
+ */
 public class DesignTwitter {
 
     private static int globalTime = 0;
@@ -59,5 +66,7 @@ public class DesignTwitter {
         tw.unfollow(1, 2);
         assert Collections.singletonList(5).equals(tw.getNewsFeed(1)) : "Unfollow feed failed";
         assert tw.getNewsFeed(999).isEmpty() : "Empty user feed";
+
+        System.out.println("Execution completed successfully for DesignTwitter.");
     }
 }
