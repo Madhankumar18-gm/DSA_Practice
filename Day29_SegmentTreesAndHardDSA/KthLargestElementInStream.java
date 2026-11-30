@@ -30,5 +30,7 @@ public class KthLargestElementInStream {
         assert kl.add(5) == 5 : "Add 5 -> 5";
         assert kl.add(10) == 5 : "Add 10 -> 5";
         assert kl.add(9) == 8 : "Add 9 -> 8";
+        assert kl.add(4) == 8 : "Add 4 -> 8";
+        assert kl.currentSize() == 3 : "Heap size bounded by K";
     }
 }
