@@ -19,4 +19,10 @@ public class KthLargestElementInStream {
         if (minHeap.size() > k) minHeap.poll();
         return minHeap.peek();
     }
+
+    public static void main(String[] args) {
+        KthLargestElementInStream kl = new KthLargestElementInStream(3, new int[]{4, 5, 8, 2});
+        assert kl.add(3) == 4 : "Add 3 -> 4";
+        assert kl.add(5) == 5 : "Add 5 -> 5";
+    }
 }
