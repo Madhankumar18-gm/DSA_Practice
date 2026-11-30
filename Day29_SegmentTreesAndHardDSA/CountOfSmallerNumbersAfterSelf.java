@@ -16,4 +16,8 @@ public class CountOfSmallerNumbersAfterSelf {
         }
         return res;
     }
+
+    public static void main(String[] args) {
+        assert Arrays.asList(2, 1, 1, 0).equals(countSmallerNaive(new int[]{5, 2, 6, 1})) : "Naive failed";
+    }
 }
