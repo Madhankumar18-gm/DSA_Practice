@@ -33,9 +33,30 @@ public class DesignTwitter {
         if (set != null) set.remove(followeeId);
     }
 
+    public List<Integer> getNewsFeed(int userId) {
+        PriorityQueue<Tweet> maxHeap = new PriorityQueue<>((a, b) -> Integer.compare(b.time, a.time));
+        if (userHead.containsKey(userId)) maxHeap.offer(userHead.get(userId));
+        for (int followee : following.getOrDefault(userId, Collections.emptySet())) {
+            Tweet head = userHead.get(followee);
+            if (head != null) maxHeap.offer(head);
+        }
+        List<Integer> feed = new ArrayList<>();
+        while (!maxHeap.isEmpty() && feed.size() < 10) {
+            Tweet top = maxHeap.poll();
+            feed.add(top.id);
+            if (top.next != null) maxHeap.offer(top.next);
+        }
+        return feed;
+    }
+
     public static void main(String[] args) {
         DesignTwitter tw = new DesignTwitter();
         tw.postTweet(1, 5);
         assert Collections.singletonList(5).equals(tw.getNewsFeed(1)) : "Own tweet failed";
+        tw.follow(1, 2);
+        tw.postTweet(2, 6);
+        assert Arrays.asList(6, 5).equals(tw.getNewsFeed(1)) : "Followed feed failed";
+        tw.unfollow(1, 2);
+        assert Collections.singletonList(5).equals(tw.getNewsFeed(1)) : "Unfollow feed failed";
     }
 }
