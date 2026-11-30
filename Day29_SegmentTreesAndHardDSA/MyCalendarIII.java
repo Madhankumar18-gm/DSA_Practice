@@ -16,4 +16,11 @@ public class MyCalendarIII {
         }
         return maxK;
     }
+
+    public static void main(String[] args) {
+        MyCalendarIII cal = new MyCalendarIII();
+        assert cal.book(10, 20) == 1 : "Booking 1";
+        assert cal.book(50, 60) == 1 : "Booking 2";
+        assert cal.book(10, 40) == 2 : "Booking 3";
+    }
 }
