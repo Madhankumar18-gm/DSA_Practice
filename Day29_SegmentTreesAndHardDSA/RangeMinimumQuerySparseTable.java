@@ -1,5 +1,12 @@
 package Day29_SegmentTreesAndHardDSA;
 
+/**
+ * Range Minimum Query using Sparse Table
+ *
+ * Complexity:
+ * - Preprocessing Build: O(N log N) time and space.
+ * - Static RMQ Query: O(1) time via overlapping power-of-two blocks.
+ */
 public class RangeMinimumQuerySparseTable {
 
     public static int queryNaive(int[] arr, int l, int r) {
@@ -40,5 +47,7 @@ public class RangeMinimumQuerySparseTable {
         assert st.queryMin(4, 7) == 3 : "RMQ [4,7] failed";
         assert st.queryMin(7, 8) == 12 : "RMQ [7,8] failed";
         assert st.queryMin(1, 1) == 2 : "Single element interval";
+
+        System.out.println("Execution completed successfully for RangeMinimumQuerySparseTable.");
     }
 }
