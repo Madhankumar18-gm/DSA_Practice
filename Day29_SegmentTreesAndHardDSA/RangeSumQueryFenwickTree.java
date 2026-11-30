@@ -20,6 +20,39 @@ public class RangeSumQueryFenwickTree {
         }
     }
 
+    public static class FenwickTree {
+        private final int[] bit;
+        private final int[] nums;
+        private final int n;
+
+        public FenwickTree(int[] nums) {
+            this.n = nums.length;
+            this.nums = new int[n];
+            this.bit = new int[n + 1];
+            for (int i = 0; i < n; i++) update(i, nums[i]);
+        }
+
+        public void update(int index, int val) {
+            int delta = val - nums[index];
+            nums[index] = val;
+            for (int i = index + 1; i <= n; i += (i & -i)) {
+                bit[i] += delta;
+            }
+        }
+
+        private int prefixSum(int idx) {
+            int sum = 0;
+            for (int i = idx + 1; i > 0; i -= (i & -i)) {
+                sum += bit[i];
+            }
+            return sum;
+        }
+
+        public int sumRange(int left, int right) {
+            return prefixSum(right) - (left > 0 ? prefixSum(left - 1) : 0);
+        }
+    }
+
     public static void main(String[] args) {
         NaiveArray na = new NaiveArray(new int[]{1, 3, 5});
         assert na.sumRange(0, 2) == 9 : "Naive sum failed";
