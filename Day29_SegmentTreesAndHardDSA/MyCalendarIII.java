@@ -33,5 +33,6 @@ public class MyCalendarIII {
         assert cal.book(5, 15) == 3 : "Triple overlap";
         assert cal.book(5, 10) == 3 : "Half-open touch";
         assert cal.book(25, 55) == 3 : "Wide overlap";
+        assert cal.getCurrentActiveEventsCount(12) == 3 : "Point query active events";
     }
 }
