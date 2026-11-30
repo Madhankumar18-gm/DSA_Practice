@@ -87,5 +87,9 @@ public class RangeSumQuerySegmentTree {
         assert rst.query(1, 3) == 18 : "Recursive range [1,3] failed";
         rst.update(2, 10);
         assert rst.query(1, 3) == 22 : "Recursive updated range failed";
+        IterativeSegmentTree ist = new IterativeSegmentTree(new int[]{2, 4, 6, 8, 10});
+        assert ist.query(0, 4) == 30 : "Iterative full range failed";
+        ist.update(2, 10);
+        assert ist.query(1, 3) == 22 : "Iterative updated range failed";
     }
 }
