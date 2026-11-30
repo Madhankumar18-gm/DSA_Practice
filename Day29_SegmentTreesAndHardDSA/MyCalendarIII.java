@@ -30,5 +30,8 @@ public class MyCalendarIII {
         assert cal.book(10, 20) == 1 : "Booking 1";
         assert cal.book(50, 60) == 1 : "Booking 2";
         assert cal.book(10, 40) == 2 : "Booking 3";
+        assert cal.book(5, 15) == 3 : "Triple overlap";
+        assert cal.book(5, 10) == 3 : "Half-open touch";
+        assert cal.book(25, 55) == 3 : "Wide overlap";
     }
 }
