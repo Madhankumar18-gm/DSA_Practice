@@ -2,6 +2,13 @@ package Day29_SegmentTreesAndHardDSA;
 
 import java.util.*;
 
+/**
+ * LeetCode 2034: Stock Price Fluctuation
+ *
+ * Complexity:
+ * - update(): O(log N) via HashMap + TreeMap price frequency table.
+ * - current(), maximum(), minimum(): O(1) time.
+ */
 public class StockPriceFluctuation {
 
     private int latestTimestamp = 0;
@@ -41,5 +48,7 @@ public class StockPriceFluctuation {
         assert sp.maximum() == 5 && sp.minimum() == 3 : "Correction overwrite failed";
         sp.update(4, 2);
         assert sp.current() == 2 && sp.minimum() == 2 : "Latest and min update";
+
+        System.out.println("Execution completed successfully for StockPriceFluctuation.");
     }
 }
