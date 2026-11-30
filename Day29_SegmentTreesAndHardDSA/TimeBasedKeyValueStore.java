@@ -51,5 +51,10 @@ public class TimeBasedKeyValueStore {
         tm.setTreeMap("foo", "bar", 1);
         assert "bar".equals(tm.getTreeMap("foo", 1)) : "TreeMap t=1";
         assert "bar".equals(tm.getTreeMap("foo", 3)) : "TreeMap t=3 floor";
+        tm.set("foo", "bar", 1);
+        assert "bar".equals(tm.get("foo", 3)) : "BinarySearch t=3";
+        tm.set("foo", "bar2", 4);
+        assert "bar2".equals(tm.get("foo", 4)) : "BinarySearch t=4";
+        assert "bar2".equals(tm.get("foo", 5)) : "BinarySearch t=5";
     }
 }
