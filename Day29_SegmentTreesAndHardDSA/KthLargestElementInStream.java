@@ -20,9 +20,15 @@ public class KthLargestElementInStream {
         return minHeap.peek();
     }
 
+    public int currentSize() {
+        return minHeap.size();
+    }
+
     public static void main(String[] args) {
         KthLargestElementInStream kl = new KthLargestElementInStream(3, new int[]{4, 5, 8, 2});
         assert kl.add(3) == 4 : "Add 3 -> 4";
         assert kl.add(5) == 5 : "Add 5 -> 5";
+        assert kl.add(10) == 5 : "Add 10 -> 5";
+        assert kl.add(9) == 8 : "Add 9 -> 8";
     }
 }
