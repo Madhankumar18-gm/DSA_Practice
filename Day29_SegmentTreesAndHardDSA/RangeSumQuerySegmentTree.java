@@ -91,5 +91,7 @@ public class RangeSumQuerySegmentTree {
         assert ist.query(0, 4) == 30 : "Iterative full range failed";
         ist.update(2, 10);
         assert ist.query(1, 3) == 22 : "Iterative updated range failed";
+        IterativeSegmentTree single = new IterativeSegmentTree(new int[]{99});
+        assert single.query(0, 0) == 99 : "Single element query";
     }
 }
