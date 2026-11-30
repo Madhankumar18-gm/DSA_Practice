@@ -58,5 +58,6 @@ public class DesignTwitter {
         assert Arrays.asList(6, 5).equals(tw.getNewsFeed(1)) : "Followed feed failed";
         tw.unfollow(1, 2);
         assert Collections.singletonList(5).equals(tw.getNewsFeed(1)) : "Unfollow feed failed";
+        assert tw.getNewsFeed(999).isEmpty() : "Empty user feed";
     }
 }
