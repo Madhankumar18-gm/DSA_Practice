@@ -2,6 +2,13 @@ package Day29_SegmentTreesAndHardDSA;
 
 import java.util.*;
 
+/**
+ * LeetCode 315: Count of Smaller Numbers After Self
+ *
+ * Complexity:
+ * - Brute Force Double Loop: O(N^2) time, O(1) space.
+ * - Merge Sort with Index Tracking: O(N log N) time, O(N) space.
+ */
 public class CountOfSmallerNumbersAfterSelf {
 
     public static List<Integer> countSmallerNaive(int[] nums) {
@@ -57,5 +64,7 @@ public class CountOfSmallerNumbersAfterSelf {
         assert Arrays.asList(2, 1, 1, 0).equals(countSmallerNaive(new int[]{5, 2, 6, 1})) : "Naive failed";
         assert Arrays.asList(2, 1, 1, 0).equals(countSmallerMergeSort(new int[]{5, 2, 6, 1})) : "MergeSort failed";
         assert Arrays.asList(0, 0).equals(countSmallerMergeSort(new int[]{-1, -1})) : "Duplicates";
+
+        System.out.println("Execution completed successfully for CountOfSmallerNumbersAfterSelf.");
     }
 }
