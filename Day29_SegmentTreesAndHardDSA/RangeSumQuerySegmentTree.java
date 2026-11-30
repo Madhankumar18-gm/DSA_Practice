@@ -1,5 +1,12 @@
 package Day29_SegmentTreesAndHardDSA;
 
+/**
+ * Iterative & Recursive Segment Tree for Range Sum Queries and Point Updates
+ *
+ * Complexity:
+ * - Build Tree: O(N) time, O(2N) / O(4N) space.
+ * - Point Update & Range Sum Query: O(log N) time.
+ */
 public class RangeSumQuerySegmentTree {
 
     public static class RecursiveSegmentTree {
@@ -93,5 +100,7 @@ public class RangeSumQuerySegmentTree {
         assert ist.query(1, 3) == 22 : "Iterative updated range failed";
         IterativeSegmentTree single = new IterativeSegmentTree(new int[]{99});
         assert single.query(0, 0) == 99 : "Single element query";
+
+        System.out.println("Execution completed successfully for RangeSumQuerySegmentTree.");
     }
 }
