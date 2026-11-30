@@ -50,6 +50,38 @@ public class RangeSumQuerySegmentTree {
         }
     }
 
+    public static class IterativeSegmentTree {
+        private final int[] tree;
+        private final int n;
+
+        public IterativeSegmentTree(int[] nums) {
+            n = nums.length;
+            tree = new int[2 * n];
+            System.arraycopy(nums, 0, tree, n, n);
+            for (int i = n - 1; i > 0; i--) {
+                tree[i] = tree[2 * i] + tree[2 * i + 1];
+            }
+        }
+
+        public void update(int idx, int val) {
+            idx += n;
+            tree[idx] = val;
+            while (idx > 1) {
+                idx /= 2;
+                tree[idx] = tree[2 * idx] + tree[2 * idx + 1];
+            }
+        }
+
+        public int query(int l, int r) {
+            int sum = 0;
+            for (l += n, r += n; l <= r; l /= 2, r /= 2) {
+                if ((l & 1) == 1) sum += tree[l++];
+                if ((r & 1) == 0) sum += tree[r--];
+            }
+            return sum;
+        }
+    }
+
     public static void main(String[] args) {
         RecursiveSegmentTree rst = new RecursiveSegmentTree(new int[]{2, 4, 6, 8, 10});
         assert rst.query(1, 3) == 18 : "Recursive range [1,3] failed";
