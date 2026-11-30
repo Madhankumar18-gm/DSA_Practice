@@ -63,5 +63,7 @@ public class RangeSumQueryFenwickTree {
         bit.update(1, 2);
         assert bit.sumRange(0, 2) == 8 : "BIT updated sum failed";
         assert bit.sumRange(1, 2) == 7 : "BIT subrange failed";
+        FenwickTree single = new FenwickTree(new int[]{42});
+        assert single.sumRange(0, 0) == 42 : "Single element query";
     }
 }
