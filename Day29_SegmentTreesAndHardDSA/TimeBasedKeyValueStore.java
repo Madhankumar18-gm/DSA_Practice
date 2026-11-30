@@ -17,6 +17,35 @@ public class TimeBasedKeyValueStore {
         return entry == null ? "" : entry.getValue();
     }
 
+    private static class TimeVal {
+        final int ts;
+        final String val;
+        TimeVal(int ts, String val) { this.ts = ts; this.val = val; }
+    }
+
+    private final Map<String, List<TimeVal>> listStore = new HashMap<>();
+
+    public void set(String key, String value, int timestamp) {
+        listStore.computeIfAbsent(key, k -> new ArrayList<>()).add(new TimeVal(timestamp, value));
+    }
+
+    public String get(String key, int timestamp) {
+        List<TimeVal> list = listStore.get(key);
+        if (list == null || list.isEmpty()) return "";
+        int left = 0, right = list.size() - 1;
+        String ans = "";
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (list.get(mid).ts <= timestamp) {
+                ans = list.get(mid).val;
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+        return ans;
+    }
+
     public static void main(String[] args) {
         TimeBasedKeyValueStore tm = new TimeBasedKeyValueStore();
         tm.setTreeMap("foo", "bar", 1);
