@@ -19,4 +19,11 @@ public class RangeSumQueryFenwickTree {
             return sum;
         }
     }
+
+    public static void main(String[] args) {
+        NaiveArray na = new NaiveArray(new int[]{1, 3, 5});
+        assert na.sumRange(0, 2) == 9 : "Naive sum failed";
+        na.update(1, 2);
+        assert na.sumRange(0, 2) == 8 : "Naive updated sum failed";
+    }
 }
