@@ -39,5 +39,7 @@ public class StockPriceFluctuation {
         assert sp.current() == 5 && sp.maximum() == 10 && sp.minimum() == 5 : "Basic checks";
         sp.update(1, 3);
         assert sp.maximum() == 5 && sp.minimum() == 3 : "Correction overwrite failed";
+        sp.update(4, 2);
+        assert sp.current() == 2 && sp.minimum() == 2 : "Latest and min update";
     }
 }
