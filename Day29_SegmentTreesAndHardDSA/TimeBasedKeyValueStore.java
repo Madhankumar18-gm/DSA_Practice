@@ -2,6 +2,13 @@ package Day29_SegmentTreesAndHardDSA;
 
 import java.util.*;
 
+/**
+ * LeetCode 981: Time Based Key-Value Store
+ *
+ * Complexity:
+ * - set(): O(1) amortized time.
+ * - get() via Binary Search: O(log N) time, TreeMap floorEntry: O(log N) time.
+ */
 public class TimeBasedKeyValueStore {
 
     private final Map<String, TreeMap<Integer, String>> treeStore = new HashMap<>();
@@ -58,5 +65,7 @@ public class TimeBasedKeyValueStore {
         assert "bar2".equals(tm.get("foo", 5)) : "BinarySearch t=5";
         assert "".equals(tm.get("foo", 0)) : "Before first timestamp";
         assert "".equals(tm.get("missing", 10)) : "Missing key";
+
+        System.out.println("Execution completed successfully for TimeBasedKeyValueStore.");
     }
 }
