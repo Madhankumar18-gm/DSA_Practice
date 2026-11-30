@@ -1,5 +1,12 @@
 package Day29_SegmentTreesAndHardDSA;
 
+/**
+ * LeetCode 307: Range Sum Query - Mutable (Fenwick Tree / Binary Indexed Tree)
+ *
+ * Complexity:
+ * - Build BIT: O(N log N) time, O(N) space.
+ * - Point Update & Prefix/Range Sum Query: O(log N) time.
+ */
 public class RangeSumQueryFenwickTree {
 
     public static class NaiveArray {
@@ -65,5 +72,7 @@ public class RangeSumQueryFenwickTree {
         assert bit.sumRange(1, 2) == 7 : "BIT subrange failed";
         FenwickTree single = new FenwickTree(new int[]{42});
         assert single.sumRange(0, 0) == 42 : "Single element query";
+
+        System.out.println("Execution completed successfully for RangeSumQueryFenwickTree.");
     }
 }
