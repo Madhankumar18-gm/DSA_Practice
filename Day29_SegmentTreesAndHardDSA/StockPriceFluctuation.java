@@ -1,4 +1,22 @@
 package Day29_SegmentTreesAndHardDSA;
 
+import java.util.*;
+
 public class StockPriceFluctuation {
+
+    private int latestTimestamp = 0;
+    private final Map<Integer, Integer> tsToPrice = new HashMap<>();
+    private final TreeMap<Integer, Integer> priceFreq = new TreeMap<>();
+
+    public void update(int timestamp, int price) {
+        latestTimestamp = Math.max(latestTimestamp, timestamp);
+        if (tsToPrice.containsKey(timestamp)) {
+            int oldPrice = tsToPrice.get(timestamp);
+            int cnt = priceFreq.get(oldPrice) - 1;
+            if (cnt == 0) priceFreq.remove(oldPrice);
+            else priceFreq.put(oldPrice, cnt);
+        }
+        tsToPrice.put(timestamp, price);
+        priceFreq.put(price, priceFreq.getOrDefault(price, 0) + 1);
+    }
 }
