@@ -2,6 +2,12 @@ package Day29_SegmentTreesAndHardDSA;
 
 import java.util.*;
 
+/**
+ * LeetCode 703: Kth Largest Element in a Stream
+ *
+ * Complexity:
+ * - Min-Heap of Size K: O(N log K) constructor, O(log K) per add(), O(K) space.
+ */
 public class KthLargestElementInStream {
 
     private final int k;
@@ -32,5 +38,7 @@ public class KthLargestElementInStream {
         assert kl.add(9) == 8 : "Add 9 -> 8";
         assert kl.add(4) == 8 : "Add 4 -> 8";
         assert kl.currentSize() == 3 : "Heap size bounded by K";
+
+        System.out.println("Execution completed successfully for KthLargestElementInStream.");
     }
 }
