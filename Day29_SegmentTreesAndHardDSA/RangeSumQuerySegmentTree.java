@@ -49,4 +49,11 @@ public class RangeSumQuerySegmentTree {
             return queryHelper(2 * node, start, mid, l, r) + queryHelper(2 * node + 1, mid + 1, end, l, r);
         }
     }
+
+    public static void main(String[] args) {
+        RecursiveSegmentTree rst = new RecursiveSegmentTree(new int[]{2, 4, 6, 8, 10});
+        assert rst.query(1, 3) == 18 : "Recursive range [1,3] failed";
+        rst.update(2, 10);
+        assert rst.query(1, 3) == 22 : "Recursive updated range failed";
+    }
 }
