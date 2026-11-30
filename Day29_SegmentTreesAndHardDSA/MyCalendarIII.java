@@ -2,6 +2,12 @@ package Day29_SegmentTreesAndHardDSA;
 
 import java.util.*;
 
+/**
+ * LeetCode 732: My Calendar III
+ *
+ * Complexity:
+ * - TreeMap Sweep-Line Delta Booking: O(N) per book() call, O(N^2) overall across N bookings.
+ */
 public class MyCalendarIII {
 
     private final TreeMap<Integer, Integer> timeline = new TreeMap<>();
@@ -34,5 +40,7 @@ public class MyCalendarIII {
         assert cal.book(5, 10) == 3 : "Half-open touch";
         assert cal.book(25, 55) == 3 : "Wide overlap";
         assert cal.getCurrentActiveEventsCount(12) == 3 : "Point query active events";
+
+        System.out.println("Execution completed successfully for MyCalendarIII.");
     }
 }
