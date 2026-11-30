@@ -58,5 +58,10 @@ public class RangeSumQueryFenwickTree {
         assert na.sumRange(0, 2) == 9 : "Naive sum failed";
         na.update(1, 2);
         assert na.sumRange(0, 2) == 8 : "Naive updated sum failed";
+        FenwickTree bit = new FenwickTree(new int[]{1, 3, 5});
+        assert bit.sumRange(0, 2) == 9 : "BIT initial sum failed";
+        bit.update(1, 2);
+        assert bit.sumRange(0, 2) == 8 : "BIT updated sum failed";
+        assert bit.sumRange(1, 2) == 7 : "BIT subrange failed";
     }
 }
