@@ -56,5 +56,7 @@ public class TimeBasedKeyValueStore {
         tm.set("foo", "bar2", 4);
         assert "bar2".equals(tm.get("foo", 4)) : "BinarySearch t=4";
         assert "bar2".equals(tm.get("foo", 5)) : "BinarySearch t=5";
+        assert "".equals(tm.get("foo", 0)) : "Before first timestamp";
+        assert "".equals(tm.get("missing", 10)) : "Missing key";
     }
 }
