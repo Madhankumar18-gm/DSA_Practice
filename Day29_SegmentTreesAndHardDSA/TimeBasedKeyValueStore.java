@@ -16,4 +16,11 @@ public class TimeBasedKeyValueStore {
         Map.Entry<Integer, String> entry = map.floorEntry(timestamp);
         return entry == null ? "" : entry.getValue();
     }
+
+    public static void main(String[] args) {
+        TimeBasedKeyValueStore tm = new TimeBasedKeyValueStore();
+        tm.setTreeMap("foo", "bar", 1);
+        assert "bar".equals(tm.getTreeMap("foo", 1)) : "TreeMap t=1";
+        assert "bar".equals(tm.getTreeMap("foo", 3)) : "TreeMap t=3 floor";
+    }
 }
