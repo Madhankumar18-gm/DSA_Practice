@@ -39,5 +39,6 @@ public class RangeMinimumQuerySparseTable {
         assert st.queryMin(0, 4) == 0 : "RMQ [0,4] failed";
         assert st.queryMin(4, 7) == 3 : "RMQ [4,7] failed";
         assert st.queryMin(7, 8) == 12 : "RMQ [7,8] failed";
+        assert st.queryMin(1, 1) == 2 : "Single element interval";
     }
 }
