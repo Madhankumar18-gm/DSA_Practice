@@ -17,6 +17,14 @@ public class MyCalendarIII {
         return maxK;
     }
 
+    public int getCurrentActiveEventsCount(int point) {
+        int active = 0;
+        for (Map.Entry<Integer, Integer> entry : timeline.headMap(point, true).entrySet()) {
+            active += entry.getValue();
+        }
+        return active;
+    }
+
     public static void main(String[] args) {
         MyCalendarIII cal = new MyCalendarIII();
         assert cal.book(10, 20) == 1 : "Booking 1";
