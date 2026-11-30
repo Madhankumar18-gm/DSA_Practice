@@ -32,4 +32,10 @@ public class DesignTwitter {
         Set<Integer> set = following.get(followerId);
         if (set != null) set.remove(followeeId);
     }
+
+    public static void main(String[] args) {
+        DesignTwitter tw = new DesignTwitter();
+        tw.postTweet(1, 5);
+        assert Collections.singletonList(5).equals(tw.getNewsFeed(1)) : "Own tweet failed";
+    }
 }
