@@ -6,8 +6,8 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 
 ## 📊 Repository Summary
 
-- **Total Problems Solved**: `246 Problems`
-- **Total Git Commits**: `2,029+ Commits`
+- **Total Problems Solved**: `255 Problems`
+- **Total Git Commits**: `2,089+ Commits`
 - **Primary Language**: `Java 17+`
 - **Remote Repository**: [GitHub - DSA_Practice](https://github.com/Madhankumar18-gm/DSA_Practice.git)
 
@@ -43,6 +43,7 @@ Welcome to the **DSA Practice Repository**. This repository contains a structure
 - [x] **Day 26 - Bit Manipulation & Number Theory** (Single Number II, Single Number III, Counting Bits, Reverse Bits, Bitwise AND Range, Sum of Two Integers, Divide Two Integers, Count Primes Sieve, Binary Exponentiation Pow(x, n)) — `9 Problems` | `60 Commits`
 - [x] **Day 27 - Intervals & Advanced Greedy** (Insert Interval, Non-overlapping Intervals, Minimum Arrows Balloons, Meeting Rooms II, Car Pooling, Jump Game II, Partition Labels, Candy Distribution, Minimum Platforms Sweep-Line) — `9 Problems` | `60 Commits`
 - [x] **Day 28 - Dynamic Programming on Strings & Trees** (Word Break, Decode Ways, Distinct Subsequences, Interleaving String, Wildcard Matching, Regular Expression Matching, House Robber III, Binary Tree Maximum Path Sum, Longest Palindromic Subsequence) — `9 Problems` | `60 Commits`
+- [x] **Day 29 - Segment Trees, Fenwick Trees & Design DSA** (Fenwick Tree Range Sum, Segment Tree Range Sum, Count Smaller After Self, My Calendar III, Time Based Key-Value Store, Design Twitter, Kth Largest Stream, Stock Price Fluctuation, Sparse Table RMQ) — `9 Problems` | `60 Commits`
 
 ---
 
@@ -196,6 +197,17 @@ DSA Practice/
 │   ├── HouseRobberIII.java
 │   ├── BinaryTreeMaximumPathSum.java
 │   └── LongestPalindromicSubsequence.java
+│
+├── Day29_SegmentTreesAndHardDSA/      # Topic Folder Day 29 (9 problems)
+│   ├── RangeSumQueryFenwickTree.java
+│   ├── RangeSumQuerySegmentTree.java
+│   ├── CountOfSmallerNumbersAfterSelf.java
+│   ├── MyCalendarIII.java
+│   ├── TimeBasedKeyValueStore.java
+│   ├── DesignTwitter.java
+│   ├── KthLargestElementInStream.java
+│   ├── StockPriceFluctuation.java
+│   └── RangeMinimumQuerySparseTable.java
 │
 ├── LeetCode/                            # Daily Date Folders for LeetCode Problems
 │   ├── 2026-09-22/                      # 2026-09-22 Daily Log (7 problems)
@@ -561,6 +573,21 @@ DSA Practice/
 | 244 | House Robber III | [LeetCode #337](https://leetcode.com/problems/house-robber-iii/) | Tree Post-Order State Pair DP | $O(N)$ | $O(H)$ | [`HouseRobberIII.java`](./Day28_DPOnStringsAndTrees/HouseRobberIII.java) |
 | 245 | Binary Tree Maximum Path Sum | [LeetCode #124](https://leetcode.com/problems/binary-tree-maximum-path-sum/) | Tree Post-Order Global Path DP | $O(N)$ | $O(H)$ | [`BinaryTreeMaximumPathSum.java`](./Day28_DPOnStringsAndTrees/BinaryTreeMaximumPathSum.java) |
 | 246 | Longest Palindromic Subsequence | [LeetCode #516](https://leetcode.com/problems/longest-palindromic-subsequence/) | Interval / Reverse 1D String DP | $O(N^2)$ | $O(N)$ | [`LongestPalindromicSubsequence.java`](./Day28_DPOnStringsAndTrees/LongestPalindromicSubsequence.java) |
+
+---
+
+### Day 29: Segment Trees, Fenwick Trees & Design DSA (2026-11-30)
+| # | Problem Name | LeetCode Link | Topic Tag | Time | Space | Solution Code |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 247 | Range Sum Query - Mutable (Fenwick Tree / BIT) | [LeetCode #307](https://leetcode.com/problems/range-sum-query-mutable/) | Binary Indexed Tree (Fenwick Tree) | $O(\log N)$ | $O(N)$ | [`RangeSumQueryFenwickTree.java`](./Day29_SegmentTreesAndHardDSA/RangeSumQueryFenwickTree.java) |
+| 248 | Segment Tree Range Sum & Update | [LeetCode #307 SegTree](https://leetcode.com/problems/range-sum-query-mutable/) | Recursive & Iterative Segment Tree | $O(\log N)$ | $O(N)$ | [`RangeSumQuerySegmentTree.java`](./Day29_SegmentTreesAndHardDSA/RangeSumQuerySegmentTree.java) |
+| 249 | Count of Smaller Numbers After Self | [LeetCode #315](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) | Merge Sort Index Inversion Tracking | $O(N \log N)$ | $O(N)$ | [`CountOfSmallerNumbersAfterSelf.java`](./Day29_SegmentTreesAndHardDSA/CountOfSmallerNumbersAfterSelf.java) |
+| 250 | My Calendar III | [LeetCode #732](https://leetcode.com/problems/my-calendar-iii/) | TreeMap Boundary Sweep-Line | $O(N^2)$ | $O(N)$ | [`MyCalendarIII.java`](./Day29_SegmentTreesAndHardDSA/MyCalendarIII.java) |
+| 251 | Time Based Key-Value Store | [LeetCode #981](https://leetcode.com/problems/time-based-key-value-store/) | HashMap + Binary Search Timestamp | $O(\log N)$ | $O(N)$ | [`TimeBasedKeyValueStore.java`](./Day29_SegmentTreesAndHardDSA/TimeBasedKeyValueStore.java) |
+| 252 | Design Twitter | [LeetCode #355](https://leetcode.com/problems/design-twitter/) | Follow Graph + K-Way Max-Heap Merge | $O(F \log F)$ | $O(U + T)$ | [`DesignTwitter.java`](./Day29_SegmentTreesAndHardDSA/DesignTwitter.java) |
+| 253 | Kth Largest Element in a Stream | [LeetCode #703](https://leetcode.com/problems/kth-largest-element-in-a-stream/) | Fixed-Size K Min-Heap Stream | $O(\log K)$ | $O(K)$ | [`KthLargestElementInStream.java`](./Day29_SegmentTreesAndHardDSA/KthLargestElementInStream.java) |
+| 254 | Stock Price Fluctuation | [LeetCode #2034](https://leetcode.com/problems/stock-price-fluctuation/) | HashMap + TreeMap Frequency Multiset | $O(\log N)$ | $O(N)$ | [`StockPriceFluctuation.java`](./Day29_SegmentTreesAndHardDSA/StockPriceFluctuation.java) |
+| 255 | Range Minimum Query (Sparse Table RMQ) | Standard Algorithm | Sparse Table O(1) Idempotent RMQ | $O(1)$ query | $O(N \log N)$ | [`RangeMinimumQuerySparseTable.java`](./Day29_SegmentTreesAndHardDSA/RangeMinimumQuerySparseTable.java) |
 
 ---
 
