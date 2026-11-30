@@ -20,10 +20,24 @@ public class StockPriceFluctuation {
         priceFreq.put(price, priceFreq.getOrDefault(price, 0) + 1);
     }
 
+    public int current() {
+        return tsToPrice.get(latestTimestamp);
+    }
+
+    public int maximum() {
+        return priceFreq.lastKey();
+    }
+
+    public int minimum() {
+        return priceFreq.firstKey();
+    }
+
     public static void main(String[] args) {
         StockPriceFluctuation sp = new StockPriceFluctuation();
         sp.update(1, 10);
         sp.update(2, 5);
         assert sp.current() == 5 && sp.maximum() == 10 && sp.minimum() == 5 : "Basic checks";
+        sp.update(1, 3);
+        assert sp.maximum() == 5 && sp.minimum() == 3 : "Correction overwrite failed";
     }
 }
